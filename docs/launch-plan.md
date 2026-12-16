@@ -1,0 +1,52 @@
+# Tuxie launch plan
+
+Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `knowledge/reference/launching.md` (Jakub's past launches), marketing playbook. Task: Beacon "Tuxie: launch plan with channels and only Jakub's steps".
+
+## What we know
+- Jakub has no audience, and friends are not the target. Every channel has to borrow someone else's audience (launching.md rules 0–2).
+- B2 First candidates are already watching "spot the mistake" and Use of English short videos. Creators with 15K–364K followers post exactly Tuxie's format, and none of them is Czech.
+- The 2027 B2 First paper dates start on 27 Feb and 12 Mar, so people revise in January and February. **Launch the first week of January.**
+- Generic outreach gets about 0% replies, because vibe coders flood DMs. Every message is personal, short, true, and asks before it pitches (The Mom Test).
+- The true story: Jakub passed C1 at 17 and still misses subtle slips. Don't invent a retake.
+
+## Before anything goes out (agent work)
+1. A trustworthy link (Beacon "trustworthy domain") with `?src=` tags per channel, so every visit is counted by source. Counting is live already.
+2. The success target is agreed (Beacon "success target"): 20 strangers who finish a round and come back on a later day, within 14 days.
+3. The offer text matches reality. The daily drill email is either built or no longer promised.
+
+## Channels, in order of expected strangers per hour of Jakub's time
+
+### 1. Short videos ("spot the mistake")
+- Why: TikTok and Reels push posts to strangers without followers. The format is proven on B2 First accounts (launch-channels §2, §5).
+- 🤖 Agents render 15 vertical 10-second clips straight from bank sentences: the sentence appears, then a pause with "spot the slip", then the reveal and Tuxie. Each comes with a caption, B2 First hashtags (#b2first #fce #cambridgeexams #useofenglish) and a link-in-bio `?src=tiktok`.
+- 👤 Jakub: create the TikTok and Instagram accounts (his login), then post 1 a day for 14 days. Agents prepare everything, so posting is a 1-minute job.
+- A series, not one post (rule 3). Measure visits from `src=tiktok`.
+
+### 2. Creators who already have the audience
+- Targets (launch-channels §2): @b2.first.c1.advan (15.5K, Use of English drills, closest format), @englishbysteph (76.4K, FCE), @robinlingoelevator (17.4K, Cambridge quizzes), @learningenglishwithmax (364K, FCE trainer).
+- 🤖 Per creator: watch their last 10 videos and note one specific video Jakub genuinely liked and why, then draft a 3-line message. Example: "Your key-word-transformation series is the clearest I've seen. I built a free 90-second slip-spotting game for B2 First; would your students find it useful? Happy to make a version with your examples." No ask for a post in the first message.
+- 👤 Jakub: read, tweak, send from his account (4 messages, about 10 minutes).
+
+### 3. Teachers and schools in Czechia
+- One teacher reaches a whole class. London Institute starts its winter FCE course on 11 Jan 2027, so timing fits.
+- 🤖 Shortlist the schools that confirm FCE prep, with a business contact, and draft a Czech email in Mom Test style. Ask first how students practise Use of English between lessons, then offer Tuxie free for their class, with class-specific `?src=`. Check the Czech rules on unsolicited email first (cold-email skill: 480/2004 §7).
+- 👤 Jakub: send 5 personalised emails a day (Czech, his voice).
+
+### 4. Communities (Reddit, Facebook groups, Czech forums)
+- Gap-fill research is running (sizes, rules, Czech groups).
+- 🤖 Draft a finding-first post (rule 4), for example: "I tracked which B2 First slips people miss most in 500 answers: here are the top 5". This needs real answer data first, so it comes after channels 1–3 bring traffic. Check account karma and rules before writing (rule 9).
+- 👤 Jakub: post from his accounts; agents answer comments with him.
+
+### 5. Search pages (slow, compounding)
+- 🤖 2–3 pages such as "Most common B2 First grammar mistakes (with practice)", built from bank sentences and answer data. Later, not week 1.
+
+## Jakub's steps only (the cards he'll get)
+1. Agree the success target (one tap).
+2. Pick the link domain (one tap; a subdomain is free).
+3. Create TikTok and Instagram accounts for Tuxie (about 10 minutes).
+4. Post one prepared clip a day (1 minute a day, 14 days).
+5. Send 4 prepared creator messages (10 minutes).
+6. Send 5 prepared school emails a day for a week (10 minutes a day).
+
+## Not doing
+- Messaging friends as the launch. Paid ads before the funnel converts (rule 15). Mass DMs. Invented stories.
