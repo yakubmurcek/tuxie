@@ -86,7 +86,12 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .fixed-line s { color: var(--bad); font-weight: 500; }
 .fixed-line b { color: var(--good); background: var(--good-bg); border-radius: 8px; padding: 0 4px; }
 .rule { font-weight: 600; }
-.pair { color: var(--muted); font-size: 15px; }
+.pair { display: flex; flex-direction: column; gap: 4px; background: var(--card); border-radius: 12px; padding: 10px 12px; font-size: 15px; }
+.pair-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.pair p { display: flex; gap: 8px; align-items: baseline; }
+.pair i { font-style: normal; font-weight: 800; width: 14px; flex: none; }
+.pair-wrong { color: var(--bad); }
+.pair-right { color: var(--good); font-weight: 600; }
 
 .summary { align-items: center; text-align: center; }
 .big { font-size: 56px; font-weight: 800; margin: 0; letter-spacing: -0.03em; }

@@ -133,9 +133,15 @@ function Reveal({ item, ok, picked, onNext, last }: { item: Item; ok: boolean; p
       {picked && item.kind === 'error' && picked !== item.fix && <p className="yours">You picked “{picked}”.</p>}
       <p className="rule">{item.rule}</p>
       {item.kind === 'error' && (
-        <p className="pair">
-          <s>{item.example.wrong}</s> → <b>{item.example.right}</b>
-        </p>
+        <div className="pair">
+          <span className="pair-label">Another example</span>
+          <p className="pair-wrong">
+            <i aria-label="wrong">✕</i> {item.example.wrong}
+          </p>
+          <p className="pair-right">
+            <i aria-label="right">✓</i> {item.example.right}
+          </p>
+        </div>
       )}
       <button className="primary" onClick={onNext} autoFocus>
         {last ? 'See my round' : 'Next'}
