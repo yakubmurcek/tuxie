@@ -1,3 +1,5 @@
+import { phCapture } from './posthog'
+
 /** Anonymous funnel counting: no IDs, no cookies, nothing personal. Sent to /api/event. */
 type EventName = 'visit' | 'comeback' | 'round_start' | 'round_done'
 
@@ -13,7 +15,10 @@ export interface AnswerStats {
 }
 
 /** Counts one answered sentence (anonymous), to find items that confuse people. */
-export const trackAnswer = (a: AnswerStats) => send({ e: 'answer', src: visitSource(), a })
+export const trackAnswer = (a: AnswerStats) => {
+  send({ e: 'answer', src: visitSource(), a })
+  phCapture('answer', { ...a, src: visitSource() })
+}
 
 /** Set on Jakub's and the agents' own browsers by opening the app once with ?team=1 (?team=0 clears it). */
 const TEAM_KEY = 'tuxie.team'
@@ -42,7 +47,10 @@ export function visitSource(search = location.search): string {
   return params.get('src') ?? params.get('utm_source') ?? ''
 }
 
-export const track = (e: EventName) => send({ e, src: visitSource() })
+export const track = (e: EventName) => {
+  send({ e, src: visitSource() })
+  if (e !== 'visit') phCapture(e, { src: visitSource() })
+}
 
 function send(payload: object) {
   if (import.meta.env.DEV) return

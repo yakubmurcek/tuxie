@@ -342,3 +342,20 @@ main { gap: 16px; padding-top: 12px; }
 .lk-reveal .pair { padding: 10px 14px; gap: 4px; }
 /* Tuxie stands at the top right when he cheers, so the stamp moves to the bottom corner */
 .side-right .lk-stamp { top: auto; bottom: -14px; right: 16px; rotate: 12deg; }
+
+/* The one consent question after a round (src/ConsentAsk.tsx): quiet card, below "Another 5". */
+.consent-ask {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 14px;
+  align-items: center;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.consent-ask p { margin: 0; line-height: 1.45; color: var(--ink); }
+.consent-ask p b { display: block; font-family: var(--display); font-weight: 900; }
+.consent-btns { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.consent-btns .ghost { min-height: 48px; padding: 10px; font-size: 16px; }
+.consent-btns .quiet { color: var(--muted, #64748b); }
