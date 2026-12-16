@@ -12,7 +12,7 @@ Drafted 2026-12-16 for `docs/launch-plan.md`. Nothing here has been sent or post
 - Post 1 a day. Clips 1 and 6 are a contrast pair: "the number of" (singular) vs "a number of" (plural).
 - Caption on every clip: hook line + "Answer in the comments 👇" + "Free 90-second B2 First round: link in bio". Hashtags: `#b2first #fce #cambridgeexams #useofenglish #englishgrammar`.
 - Link in bio: `{LINK}?src=tiktok` on TikTok, `{LINK}?src=instagram` on Instagram.
-- These are scripts only: Jakub said "don't build anything yet" (2026-12-16), so no video files are rendered.
+- These are text scripts only: Jakub decided on 2026-12-16 that no finished videos or assets get made while the app's design still changes.
 
 | # | Hook (on screen) | Sentence shown | Reveal | Rule (bank) | Bank id |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Send the first one by 2026-12-18 (the task's Done-test: first message within 48 
 - `cold-outreach.md`: law blogs report ČTÚ calls that guidance non-binding and fined such calls twice; that note says "treat B2B cold calls in CZ as needing consent". We have not read the decisions themselves.
 - Default until Jakub decides: no calls. If he says go: only numbers on the school's own website, skip any marked "only for clients", and skip a number that is clearly someone's personal mobile (GDPR).
 
-Who: the schools in `docs/launch-channels.md` §3 that confirm FCE prep (rows 1–8 and 12). London Institute starts its winter FCE course on 11 Jan 2027, so calls on 4–8 Jan land before it; Bohemia Institut starts 8 Feb 2027.
+Who: the schools in `docs/launch-channels.md` §3 that confirm FCE prep (rows 1–8 and 12). Their contact pages are in §3a; take the phone number from the school's own page. London Institute starts its winter FCE course on 11 Jan 2027, so calls on 4–8 Jan land before it; Bohemia Institut starts 8 Feb 2027.
 
 Tags (fixed ASCII, because `worker/events.ts` strips everything outside a–z, 0–9, `-`, `_`): `cz-london-institute`, `cz-bohemia-institut`, `cz-akcent`, `cz-englishstay`, `cz-skolapark`, `cz-muni`, `cz-sjs-brno`, `cz-ilc-brno`, `cz-zcu`.
 
@@ -111,6 +111,5 @@ Váš e-mail mám jen kvůli tomuto odkazu, jak jsme se dnes domluvili. Pokud u�
 
 ## 4. Not drafted yet, and why
 
-- **Communities (Reddit, Facebook, Czech forums):** the post leads with a finding from real answer data ("which B2 First slips people miss most"), and there's no traffic yet. Reddit rules and account karma weren't readable from here (`docs/launch-channels.md` §1).
+- **Communities:** the FCE crowd is in private Facebook groups where posting needs admin approval, and Reddit is weak (`docs/launch-channels.md` §1a–1c). Next: a Mom Test message to group admins, then a finding-first post from real answer data once there is traffic.
 - **Search pages:** after the first weeks of answer data.
-- **Czech teacher groups:** which groups exist hasn't been checked yet.
