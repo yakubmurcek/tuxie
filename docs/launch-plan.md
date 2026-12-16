@@ -49,5 +49,13 @@ Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `kno
 5. Send 4 prepared creator messages (10 minutes).
 6. Send 5 prepared school emails a day for a week (10 minutes a day).
 
+## Money (draft, 2026-12-16; price needs Jakub's OK)
+Jakub's goal: earn something, not a big business. Nothing paid until the success target is met (20 returning strangers), because his last four launches got 0–3 strangers and a paywall would test nothing.
+- Model: a one-time "exam pass" (all topics until your exam date), not a subscription, because candidates leave after the exam. Free: the first topics or one round a day.
+- Price anchor (App Store snapshots, 2026-12-16, unverified per region): Cambridge's own self-study tool US$7 for 1 month; "English B2 FCE" lifetime $10–25; "Cambridge B2 First Practice" one-time $20–23; "Use of English PRO" lifetime $40. Draft pick: about €9.
+- Needs first: more content (80 sentences in 4 topics today; Beacon "8 new grammar topics") and a checkout through a seller that handles EU VAT.
+- Second line: a class pack for teachers from channel 3, priced after the first teacher uses it.
+- Rough math: €500 a month ≈ 55 passes ≈ 1,100–2,750 players a month at a 2–5 % buy rate (typical freemium range, not measured for Tuxie).
+
 ## Not doing
 - Messaging friends as the launch. Paid ads before the funnel converts (rule 15). Mass DMs. Invented stories.
