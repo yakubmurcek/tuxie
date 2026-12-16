@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { BANK } from './items/bank'
 import type { PatternId } from './items/types'
 import {
-  MAX_LEVEL,
+  spotOf,
   PATTERN_NAMES,
   daysThisWeek,
   finishRound,
@@ -134,26 +134,24 @@ function Week({ progress }: { progress: Progress }) {
   )
 }
 
-/** Where the learner slips: one bar per grammar pattern, coloured by level. */
+/** Where the learner slips: one bar per grammar pattern = share answered right, weakest first. */
 function BlindSpots({ progress }: { progress: Progress }) {
   const ids = [...new Set(BANK.map((i) => i.pattern))] as PatternId[]
+  const rows = ids
+    .map((id) => ({ id, ...spotOf(progress.patterns[id]) }))
+    .sort((a, b) => (a.rate ?? 2) - (b.rate ?? 2))
   return (
     <section className="card spots">
       <h2>Your blind spots</h2>
-      {ids.map((id) => {
-        const s = progress.patterns[id]
-        const level = s ? s.level : -1
-        const label = level < 0 ? 'not tried' : level <= 1 ? 'weak' : level <= 3 ? 'getting there' : 'solid'
-        return (
-          <div className="spot" key={id}>
-            <span>{PATTERN_NAMES[id]}</span>
-            <span className={`meter l${Math.max(0, level)}`}>
-              <i style={{ width: level < 0 ? '0%' : `${((level + 1) / (MAX_LEVEL + 1)) * 100}%` }} />
-            </span>
-            <small>{label}</small>
-          </div>
-        )
-      })}
+      {rows.map((r) => (
+        <div className="spot" key={r.id}>
+          <span>{PATTERN_NAMES[r.id]}</span>
+          <span className={`meter ${r.tone}`}>
+            <i style={{ width: `${Math.max(r.rate === null ? 0 : 6, (r.rate ?? 0) * 100)}%` }} />
+          </span>
+          <small>{r.label}</small>
+        </div>
+      ))}
     </section>
   )
 }

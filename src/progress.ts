@@ -128,3 +128,11 @@ export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random): 
   const theme = themes[p.rounds % themes.length]
   return { theme, items: pickRound(bank.filter((i) => themeOf(i.context) === theme.id), p, 5, rand) }
 }
+
+/** How one pattern shows on the blind-spot map: share right, a colour and a short label. */
+export function spotOf(s: PatternStat | undefined): { rate: number | null; tone: 'none' | 'bad' | 'mid' | 'good'; label: string } {
+  if (!s || s.tries === 0) return { rate: null, tone: 'none', label: 'not tried' }
+  const rate = s.right / s.tries
+  const tone = rate >= 0.8 ? 'good' : rate >= 0.5 ? 'mid' : 'bad'
+  return { rate, tone, label: `${s.right} of ${s.tries} right` }
+}

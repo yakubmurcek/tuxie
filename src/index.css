@@ -106,8 +106,8 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .spot small { color: var(--muted); text-align: right; }
 .meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 99px; background: var(--bad); }
-.meter.l2 i, .meter.l3 i { background: var(--warn); }
-.meter.l4 i { background: var(--good); }
+.meter.mid i { background: var(--warn); }
+.meter.good i { background: var(--good); }
 
 .waitlist { background: var(--card); border: 2px solid var(--brand); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .waitlist p { margin: 0; color: var(--muted); line-height: 1.45; }
