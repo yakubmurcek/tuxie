@@ -7,3 +7,4 @@ Decided by Jakub, 2026-12-16. Change only with his OK.
 - No system emojis in the UI: custom SVG icons in one style. Show a round's theme visually, never as a label.
 - Each scene looks like its real setting (phone chat, team chat, email, interview).
 - Generous, consistent spacing; nothing touches an edge. Keep the segmented progress bar.
+- Nothing may look interactive unless it is: no mic icons, fake inputs, send arrows or back buttons in scenes; scene chrome is decoration.
