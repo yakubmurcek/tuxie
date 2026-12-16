@@ -5,6 +5,7 @@ import { CoachMoment, LookSummary } from './LookScreens'
 import { finishRound, loadProgress, pickThemedRound, recordAnswer, saveProgress, type Progress } from './progress'
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
+import { track } from './track'
 import { loadScreen, saveScreen, type Screen } from './session'
 import { Tuxie } from './Tuxie'
 
@@ -39,6 +40,7 @@ export default function App() {
     const onDone = (ok: boolean) => {
       let p = recordAnswer(progress, item, ok)
       const results = [...screen.results, ok]
+      if (screen.index === 0) track('round_start')
       if (screen.index + 1 < screen.items.length) {
         update(p)
         setScreen({ ...screen, index: screen.index + 1, results })
@@ -48,6 +50,7 @@ export default function App() {
       } else {
         p = finishRound(p)
         update(p)
+        track('round_done')
         setScreen({ name: 'summary', items: screen.items, results })
       }
     }

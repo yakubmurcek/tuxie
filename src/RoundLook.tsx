@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { HINT_DELAY_MS, hintFor } from './coach'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
@@ -7,6 +7,7 @@ import { lineFor } from './lines'
 import { reducedMotion } from './look'
 import { PATTERN_NAMES } from './progress'
 import { RichScene } from './Scene'
+import { trackAnswer, type AnswerStats } from './track'
 import type { Pose } from './Tuxie'
 import { useRound } from './useRound'
 
@@ -38,6 +39,37 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
   const { phase, tapped, words, inSpan, options, tapWord, looksGood, pick, clear } = useRound(item)
   const [hint, setHint] = useState(false)
   const [leaving, setLeaving] = useState(false)
+
+  // Anonymous per-sentence stats: how it was answered and how long it took (sent once, on the final answer).
+  const shownAt = useRef(0)
+  const spotted = useRef<{ spot: AnswerStats['spot']; tapped: string; ms: number } | null>(null)
+  useEffect(() => {
+    shownAt.current = performance.now()
+  }, [])
+  const since = () => Math.round(performance.now() - shownAt.current)
+  const send = (picked: string, ok: boolean) => {
+    const s = spotted.current
+    if (s) trackAnswer({ item: item.id, spot: s.spot, tapped: s.tapped, picked, ok, msSpot: s.ms, msTotal: since() })
+  }
+  const onWord = (i: number) => {
+    if (phase.step !== 'spot') return
+    const clean = item.kind === 'clean'
+    spotted.current = { spot: clean ? 'clean-wrong' : inSpan(i) ? 'found' : 'missed', tapped: words[i], ms: since() }
+    if (clean) send('', false)
+    tapWord(i)
+  }
+  const onLooksGood = () => {
+    if (phase.step !== 'spot') return
+    const clean = item.kind === 'clean'
+    spotted.current = { spot: clean ? 'clean-ok' : 'looks-good-wrong', tapped: '', ms: since() }
+    if (clean) send('', true)
+    looksGood()
+  }
+  const onPick = (option: string) => {
+    if (phase.step !== 'fix' || item.kind !== 'error') return
+    send(option, phase.foundIt && option === item.fix)
+    pick(option)
+  }
 
   useEffect(() => {
     if (phase.step !== 'spot' || paused) return
@@ -145,7 +177,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
                     <button
                       key={i}
                       className={cls}
-                      onClick={() => tapWord(i)}
+                      onClick={() => onWord(i)}
                       disabled={phase.step !== 'spot'}
                       style={{ '--w': i } as React.CSSProperties}
                     >
@@ -161,14 +193,14 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
 
       <div className="lk-actions">
         {phase.step === 'spot' && (
-          <button className="ghost lk-ok" onClick={looksGood}>
+          <button className="ghost lk-ok" onClick={onLooksGood}>
             <Icon name="ok" size={22} /> Looks good
           </button>
         )}
         {phase.step === 'fix' && item.kind === 'error' && (
           <div className="pills">
             {options.map((o, n) => (
-              <button key={o} className="pill" onClick={() => pick(o)} style={{ '--n': n } as React.CSSProperties}>
+              <button key={o} className="pill" onClick={() => onPick(o)} style={{ '--n': n } as React.CSSProperties}>
                 {o}
               </button>
             ))}

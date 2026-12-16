@@ -27,8 +27,10 @@ Three stages, one branch each. Keep it this light until there are real users.
 | Stage | Branch | Where | Who sees it |
 |---|---|---|---|
 | Dev | `dev` | http://tuxie (Vite dev server on atlas, hot reload) | Jakub, on the tailnet |
-| Preview | a PR from `dev` into `main` | Vercel preview link of that PR (to set up) | friends, testers |
-| Production | `main` | the public site (host to decide: commercial, so not Vercel Hobby) | everyone |
+| Preview | `dev` | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev | friends, testers |
+| Production | `main` | `npm run deploy` → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone |
+
+Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Both deploy scripts run `npm run check` first. Auth: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the env (from `secrets`). Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`). Roll back: `wrangler rollback`.
 
 - All work lands on `dev` in small commits; each message says what changed for the player and why.
 - `.github/workflows/check.yml` runs `npm run check` on every push and PR. Red means it does not go to `main`.
