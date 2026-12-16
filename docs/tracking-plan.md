@@ -25,13 +25,14 @@ Ask once, after the first round, one line, Accept / No; measure the accept rate 
 
 ## Success target (proposal, waiting for Jakub's OK)
 **20 strangers who finish a round, then finish another round on a later day, within 14 days of launch** (launch: first week of January 2027, see `docs/launch-plan.md`).
-- Stranger = any visit not tagged `?src=team` or `?src=friends`. Our own links always carry one of these tags. Friend previews (`wrangler versions upload`) write to the same `tuxie_events` dataset, so the tag is the only filter.
+- Stranger = a device never opened through a `?src=team` or `?src=friends` link. Friend previews (`wrangler versions upload`) write to the same `tuxie_events` dataset, and today the tag lives only in `sessionStorage`, so a tester who comes back by typing the address sends an empty source and would count. Step 3 keeps the tag in `localStorage` (a yes/no device flag, not an ID) and sends it with every event.
+- Each tester opens our link once on every device before launch; devices that played before launch day don't count (the counter starts at launch, and a pre-launch `comeback` already fired).
 - Counted per device, not per person: one person on a phone and a laptop counts twice, and clearing the browser resets them. Without an ID this is the closest honest count.
 - Below 20 after 14 days: the round or the channel doesn't work yet. Read the funnel below to see which.
 
 ### Why today's events can't count it yet (fix in step 3, before launch)
 - `return` fires on every page load once any earlier day has a finished round (`src/main.tsx`). Reloads and several visits on one day all count, and the person doesn't have to finish a round on the later day. It counts return *visits*, not people.
-- Fix: a new anonymous `comeback` event, sent once per device on the `round_done` that first makes a second distinct day in `progress.days`. It reuses the progress the app already keeps for the weekly goal, so it needs no ID, no new storage and no consent. The target = sum of `comeback` rows.
+- Fix: a new anonymous `comeback` event, sent once per device: in `finishRound`, when `progress.days` goes from exactly 1 to 2 entries (not "2 or more and today is new", which would fire every new day). Days must be the player's local date; today `progress.ts` uses the UTC date, so a Czech round at 00:30 and another at 01:10 would count as two days. No backfill: devices already past 2 days when it ships never fire, which is fine before launch. It reuses the progress the app already keeps for the weekly goal, so it needs no ID, no new storage and no consent. The target = sum of `comeback` rows.
 - `signup` is written by the worker with an empty source, so the funnel per source stops before sign-up. Fix: the client sends its source with the waitlist request.
 - A returning player who types the address has no `?src=`, so `return` and `comeback` per source are mostly blank. Real per-channel return needs the tier-2 install ID; until then return is read in total, not per channel.
 
@@ -54,6 +55,8 @@ GROUP BY source
 ORDER BY visits DESC
 FORMAT JSON
 ```
+
+Known gap: an answer is lost if the player reloads during the fix step (`RoundLook.tsx` restores the step but not the first tap), which hides some confusing sentences; fix in step 3.
 
 The 10 most-missed sentences, last 7 days. Ranked by miss share, not raw misses, because sentence 1 of a round gets the most answers (people drop off later). At least 10 answers, so one confused player can't top the list:
 ```sql
