@@ -82,6 +82,9 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .fixed s { color: var(--bad); }
 .fixed b { color: var(--good); }
 .yours { color: var(--muted); font-size: 14px; }
+.fixed-line span { padding: 6px 4px; }
+.fixed-line s { color: var(--bad); font-weight: 500; }
+.fixed-line b { color: var(--good); background: var(--good-bg); border-radius: 8px; padding: 0 4px; }
 .rule { font-weight: 600; }
 .pair { color: var(--muted); font-size: 15px; }
 

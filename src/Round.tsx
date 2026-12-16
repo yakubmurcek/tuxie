@@ -56,7 +56,6 @@ export function Round({ item, index, total, onDone }: Props) {
   }
 
   const showSpan = phase.step !== 'spot' && item.kind === 'error'
-  const ok = phase.step === 'reveal' && phase.ok
 
   return (
     <div className="card" key={item.id}>
@@ -72,23 +71,27 @@ export function Round({ item, index, total, onDone }: Props) {
       <p className="prompt">
         {phase.step === 'spot' && 'Tap the mistake, or say it looks good.'}
         {phase.step === 'fix' && (phase.foundIt ? 'Found it. Now fix it:' : 'The mistake is here. Fix it:')}
-        {phase.step === 'reveal' && (ok ? 'Nice.' : 'Not quite.')}
+        {phase.step === 'reveal' && (phase.ok ? 'Nice.' : 'Not quite.')}
       </p>
 
-      <p className="sentence" aria-live="polite">
-        {words.map((w, i) => {
-          const cls = [
-            'word',
-            showSpan && inSpan(i) ? (ok || (phase.step === 'fix' && phase.foundIt) ? 'hit' : 'miss') : '',
-            tapped === i && !inSpan(i) && phase.step !== 'spot' ? 'wrongtap' : '',
-          ].join(' ')
-          return (
-            <button key={i} className={cls} onClick={() => tapWord(i)} disabled={phase.step !== 'spot'}>
-              {w}
-            </button>
-          )
-        })}
-      </p>
+      {phase.step === 'reveal' && item.kind === 'error' ? (
+        <Fixed item={item} ok={phase.ok} />
+      ) : (
+        <p className="sentence" aria-live="polite">
+          {words.map((w, i) => {
+            const cls = [
+              'word',
+              showSpan && inSpan(i) ? (phase.step === 'fix' && phase.foundIt ? 'hit' : 'miss') : '',
+              tapped === i && !inSpan(i) && phase.step !== 'spot' ? 'wrongtap' : '',
+            ].join(' ')
+            return (
+              <button key={i} className={cls} onClick={() => tapWord(i)} disabled={phase.step !== 'spot'}>
+                {w}
+              </button>
+            )
+          })}
+        </p>
+      )}
 
       {phase.step === 'spot' && (
         <button className="ghost" onClick={looksGood}>
@@ -117,7 +120,8 @@ function Reveal({ item, ok, picked, onNext, last }: { item: Item; ok: boolean; p
   return (
     <div className={`reveal ${ok ? 'good' : 'bad'}`}>
       <span className="tag">{PATTERN_NAMES[item.pattern]}</span>
-      {item.kind === 'error' ? <Fixed item={item} picked={picked} /> : <p className="fixed">✅ This one was already correct.</p>}
+      {item.kind === 'clean' && <p className="fixed">✅ This one was already correct.</p>}
+      {picked && item.kind === 'error' && picked !== item.fix && <p className="yours">You picked “{picked}”.</p>}
       <p className="rule">{item.rule}</p>
       {item.kind === 'error' && (
         <p className="pair">
@@ -131,14 +135,16 @@ function Reveal({ item, ok, picked, onNext, last }: { item: Item; ok: boolean; p
   )
 }
 
-function Fixed({ item, picked }: { item: ErrorItem; picked?: string }) {
+/** The sentence after answering: the wrong words struck through, the fix in green, shown once. */
+function Fixed({ item, ok }: { item: ErrorItem; ok: boolean }) {
   const [before, after] = item.wrong.split(item.error)
   return (
-    <p className="fixed">
-      {before}
-      <s>{item.error}</s> <b>{item.fix}</b>
-      {after}
-      {picked && picked !== item.fix && <span className="yours"> (you picked “{picked}”)</span>}
+    <p className="sentence fixed-line" aria-live="polite">
+      <span>
+        {before}
+        <s>{item.error}</s> <b className={ok ? 'good' : ''}>{item.fix}</b>
+        {after}
+      </span>
     </p>
   )
 }
