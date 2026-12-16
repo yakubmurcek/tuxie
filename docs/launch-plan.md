@@ -18,7 +18,7 @@ Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `kno
 
 ### 1. Short videos ("spot the mistake")
 - Why: TikTok and Reels push posts to strangers without followers. The format is proven on B2 First accounts (launch-channels §2, §5).
-- 🤖 Agents render 15 vertical 10-second clips straight from bank sentences: the sentence appears, then a pause with "spot the slip", then the reveal and Tuxie. Each comes with a caption, B2 First hashtags (#b2first #fce #cambridgeexams #useofenglish) and a link-in-bio `?src=tiktok`.
+- ⏸️ Not now (Jakub 2026-12-16): no finished videos or assets while the app's design still changes; at most a rough wireframe of the clip format. Later: 🤖 agents render 15 vertical 10-second clips straight from bank sentences: the sentence appears, then a pause with "spot the slip", then the reveal and Tuxie. Each comes with a caption, B2 First hashtags (#b2first #fce #cambridgeexams #useofenglish) and a link-in-bio `?src=tiktok`.
 - 👤 Jakub: create the TikTok and Instagram accounts (his login), then post 1 a day for 14 days. Agents prepare everything, so posting is a 1-minute job.
 - A series, not one post (rule 3). Measure visits from `src=tiktok`.
 
