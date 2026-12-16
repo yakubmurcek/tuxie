@@ -5,13 +5,21 @@ import '@fontsource-variable/nunito'
 import './index.css'
 import './looks.css'
 import App from './App.tsx'
-import { loadProgress } from './progress.ts'
+import { loadProgress, localDay } from './progress.ts'
 import { track } from './track.ts'
 
-// Anonymous counts: a visit, and a return visit by someone who finished a round on an earlier day.
+// Anonymous counts: a visit, and (at most once a day) a return visit by someone who finished a round
+// on an earlier day. The success target counts 'comeback' instead (App.tsx), which needs a finished round.
 track('visit')
-const today = new Date().toISOString().slice(0, 10)
-if (loadProgress().days.some((d) => d < today)) track('return')
+const today = localDay()
+try {
+  if (loadProgress().days.some((d) => d < today) && localStorage.getItem('tuxie.returned') !== today) {
+    localStorage.setItem('tuxie.returned', today)
+    track('return')
+  }
+} catch {
+  // Storage off: no return count, the app still works.
+}
 
 /**
  * Dev only: if a render throws, show the error instead of a blank page, and reload the whole page

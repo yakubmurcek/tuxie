@@ -57,8 +57,17 @@ export function recordAnswer(p: Progress, item: Item, ok: boolean): Progress {
   }
 }
 
+/** The player's own calendar date (yyyy-mm-dd, local time), so a round at 00:30 in Prague counts for that day. */
+export function localDay(d = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+/** True exactly once per device: the finished round that adds the player's second day. This is the success target's count. */
+export const isComeback = (before: Progress, after: Progress) => before.days.length === 1 && after.days.length === 2
+
 export function finishRound(p: Progress, today = new Date()): Progress {
-  const day = today.toISOString().slice(0, 10)
+  const day = localDay(today)
   return { ...p, rounds: p.rounds + 1, days: p.days.includes(day) ? p.days : [...p.days, day].slice(-60) }
 }
 
@@ -66,7 +75,7 @@ export function finishRound(p: Progress, today = new Date()): Progress {
 export function daysThisWeek(p: Progress, today = new Date()): number {
   const from = new Date(today)
   from.setDate(from.getDate() - 6)
-  const start = from.toISOString().slice(0, 10)
+  const start = localDay(from)
   return p.days.filter((d) => d >= start).length
 }
 

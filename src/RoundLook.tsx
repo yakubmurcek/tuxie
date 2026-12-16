@@ -9,6 +9,7 @@ import { PATTERN_NAMES } from './progress'
 import { RichScene } from './Scene'
 import { trackAnswer, type AnswerStats } from './track'
 import type { Pose } from './Tuxie'
+import { clearStep, loadStep, saveStep } from './session'
 import { useRound } from './useRound'
 
 const CONFETTI = Array.from({ length: 14 }, (_, i) => i)
@@ -42,9 +43,12 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
 
   // Anonymous per-sentence stats: how it was answered and how long it took (sent once, on the final answer).
   const shownAt = useRef(0)
-  const spotted = useRef<{ spot: AnswerStats['spot']; tapped: string; ms: number } | null>(null)
+  // The first tap is kept per sentence for the tab, so a reload during the fix step still sends this answer.
+  const spotted = useRef<{ spot: AnswerStats['spot']; tapped: string; ms: number } | null>(
+    loadStep<{ spot: AnswerStats['spot']; tapped: string; ms: number } | null>(`${item.id}.spotted`, null),
+  )
   useEffect(() => {
-    shownAt.current = performance.now()
+    shownAt.current = performance.now() - (spotted.current?.ms ?? 0)
   }, [])
   const since = () => Math.round(performance.now() - shownAt.current)
   const send = (picked: string, ok: boolean) => {
@@ -55,6 +59,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
     if (phase.step !== 'spot') return
     const clean = item.kind === 'clean'
     spotted.current = { spot: clean ? 'clean-wrong' : inSpan(i) ? 'found' : 'missed', tapped: words[i], ms: since() }
+    saveStep(`${item.id}.spotted`, spotted.current)
     if (clean) send('', false)
     tapWord(i)
   }
@@ -62,6 +67,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
     if (phase.step !== 'spot') return
     const clean = item.kind === 'clean'
     spotted.current = { spot: clean ? 'clean-ok' : 'looks-good-wrong', tapped: '', ms: since() }
+    saveStep(`${item.id}.spotted`, spotted.current)
     if (clean) send('', true)
     looksGood()
   }
@@ -82,6 +88,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
     const ok = phase.ok
     const go = () => {
       clear()
+      clearStep(`${item.id}.spotted`)
       onDone(ok)
     }
     if (reducedMotion()) return go()

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { visitSource } from './track'
 import { Tuxie } from './Tuxie'
 
 /** Version of the notice shown next to the form; stored with each sign-up as proof of what they agreed to. */
@@ -18,7 +19,7 @@ export function Waitlist() {
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, noticeVersion: NOTICE_VERSION, source: 'round-summary' }),
+        body: JSON.stringify({ email, noticeVersion: NOTICE_VERSION, source: 'round-summary', channel: visitSource() }),
       })
       const body = (await res.json().catch(() => ({}))) as { error?: string }
       if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.')

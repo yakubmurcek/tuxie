@@ -31,3 +31,31 @@ describe('worker routing', () => {
     expect((await worker.fetch(req, env)).status).toBe(503)
   })
 })
+
+describe('event sources', () => {
+  const capture = () => {
+    const points: { blobs?: string[] }[] = []
+    return { points, env: { ASSETS: assets, EVENTS: { writeDataPoint: (p: { blobs?: string[] }) => void points.push(p) } } as Env }
+  }
+  const post = (host: string, src: string) =>
+    new Request(`https://${host}/api/event`, { method: 'POST', body: JSON.stringify({ e: 'visit', src }) })
+
+  it('keeps the channel on production', async () => {
+    const { points, env } = capture()
+    await worker.fetch(post('tuxie.jakubmurcek-com.workers.dev', 'tiktok'), env)
+    expect(points[0].blobs?.[1]).toBe('tiktok')
+  })
+
+  it('tags every preview link as friends, so testers never count as strangers', async () => {
+    const { points, env } = capture()
+    await worker.fetch(post('friends-tuxie.jakubmurcek-com.workers.dev', 'tiktok'), env)
+    await worker.fetch(post('a1b2c3d4-tuxie.jakubmurcek-com.workers.dev', ''), env)
+    expect(points.map((p) => p.blobs?.[1])).toEqual(['friends', 'friends'])
+  })
+
+  it('keeps team visits as team everywhere', async () => {
+    const { points, env } = capture()
+    await worker.fetch(post('friends-tuxie.jakubmurcek-com.workers.dev', 'team'), env)
+    expect(points[0].blobs?.[1]).toBe('team')
+  })
+})
