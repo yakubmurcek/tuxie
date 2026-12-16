@@ -33,7 +33,7 @@ export function Waitlist() {
     return (
       <div className="waitlist done">
         <Tuxie mood="cheer" size={56} className="wl-tux" />
-        <b>You're on the list. 🎉</b>
+        <b>You're on the list.</b>
         <p>You'll get the first drills as soon as they start.</p>
       </div>
     )
