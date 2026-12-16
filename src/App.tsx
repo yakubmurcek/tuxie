@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BANK } from './items/bank'
-import type { Item, PatternId } from './items/types'
+import type { PatternId } from './items/types'
 import {
   MAX_LEVEL,
   PATTERN_NAMES,
@@ -14,15 +14,14 @@ import {
 } from './progress'
 import { Round } from './Round'
 import { Waitlist } from './Waitlist'
-import type { Theme } from './themes'
-
-type Screen = { name: 'home' } | { name: 'round'; theme: Theme | null; items: Item[]; index: number; results: boolean[] } | { name: 'summary'; items: Item[]; results: boolean[] }
+import { loadScreen, saveScreen, type Screen } from './session'
 
 const WEEK_GOAL = 4
 
 export default function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress())
-  const [screen, setScreen] = useState<Screen>({ name: 'home' })
+  const [screen, setScreen] = useState<Screen>(() => loadScreen(BANK))
+  useEffect(() => saveScreen(screen), [screen])
 
   const update = (p: Progress) => {
     setProgress(p)

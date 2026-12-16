@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ErrorItem, Item } from './items/types'
 import { spanOf, tokenize } from './items/validate'
 import { PATTERN_NAMES } from './progress'
 import { Scene } from './Scene'
 import type { Theme } from './themes'
+import { clearStep, loadStep, saveStep } from './session'
 
 type Phase =
   | { step: 'spot' }
@@ -18,25 +19,31 @@ interface Props {
   onDone: (ok: boolean) => void
 }
 
-function shuffle<T>(xs: T[]): T[] {
+/** Same order every time for the same sentence, so a reload doesn't move the options around. */
+function stableShuffle<T>(xs: T[], seed: string): T[] {
+  let h = 2166136261
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   const a = [...xs]
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    h = Math.imul(h ^ (h >>> 13), 0x5bd1e995)
+    const j = (h >>> 0) % (i + 1)
     ;[a[i], a[j]] = [a[j], a[i]]
   }
   return a
 }
 
 export function Round({ item, theme, index, total, onDone }: Props) {
-  const [phase, setPhase] = useState<Phase>({ step: 'spot' })
-  const [tapped, setTapped] = useState<number | null>(null)
+  const [phase, setPhase] = useState<Phase>(() => loadStep(item.id, { step: 'spot' } as Phase))
+  const [tapped, setTapped] = useState<number | null>(() => loadStep<number | null>(`${item.id}.tap`, null))
+  useEffect(() => saveStep(item.id, phase), [item.id, phase])
+  useEffect(() => saveStep(`${item.id}.tap`, tapped), [item.id, tapped])
 
   const sentence = item.kind === 'error' ? item.wrong : item.sentence
   const words = tokenize(sentence)
   const span = item.kind === 'error' ? spanOf(item.wrong, item.error) : null
   const inSpan = (i: number) => !!span && i >= span[0] && i <= span[1]
   const options = useMemo(
-    () => (item.kind === 'error' ? shuffle([item.fix, ...item.distractors]) : []),
+    () => (item.kind === 'error' ? stableShuffle([item.fix, ...item.distractors], item.id) : []),
     [item],
   )
 
@@ -119,7 +126,11 @@ export function Round({ item, theme, index, total, onDone }: Props) {
       )}
 
       {phase.step === 'reveal' && (
-        <Reveal item={item} ok={phase.ok} picked={phase.picked} onNext={() => onDone(phase.ok)} last={index === total - 1} />
+        <Reveal item={item} ok={phase.ok} picked={phase.picked} onNext={() => {
+            clearStep(item.id)
+            clearStep(`${item.id}.tap`)
+            onDone(phase.ok)
+          }} last={index === total - 1} />
       )}
     </div>
   )
