@@ -13,7 +13,9 @@ Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `kno
 1. A trustworthy link (Beacon "trustworthy domain") with `?src=` tags per channel, so every visit is counted by source. Counting is live already.
 2. The success target is agreed (Beacon "success target"): 20 strangers who finish a round and come back on a later day, within 14 days.
 3. Every team browser is excluded on the domain strangers get: open it once with `?team=1` on Jakub's Mac Chrome, iPhone and hal3000, and in every agent browser profile. The flag is per domain, so a new custom domain needs this again.
-4. The offer text matches reality. The daily drill email is either built or no longer promised.
+4. PostHog project settings (Jakub's login): cookieless tracking on, session replay on, "Discard client IP data" on, data retention at most 12 months, all as the privacy notice says; production build has `VITE_POSTHOG_KEY` (`npm run deploy` refuses without it).
+5. Open risk, not solved: many B2 First candidates are under 15, the Czech age to consent alone (GDPR Art. 8, Czech law 110/2019 §7); the replay yes may need a parent's yes for them.
+6. The offer text matches reality. The daily drill email is either built or no longer promised.
 
 ## Channels, in order of expected strangers per hour of Jakub's time
 

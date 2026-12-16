@@ -51,6 +51,7 @@ export async function startAnalytics(team: boolean) {
     lib.init(KEY, {
     api_host: HOST,
     cookieless_mode: 'always',
+    persistence: 'memory',
     capture_pageview: true,
     capture_pageleave: true,
     autocapture: true,
@@ -69,6 +70,14 @@ export function setConsent(answer: 'yes' | 'no') {
     // Storage off: we just ask again next visit.
   }
   active?.capture('consent_answer', { answer })
+  if (answer === 'no' && active && active !== lib) {
+    // Withdrawn: stop recording, forget the device ID, send nothing more from the full layer.
+    active.stopSessionRecording()
+    active.reset()
+    active.opt_out_capturing()
+    active = null
+    return
+  }
   if (answer !== 'yes' || !lib || active !== lib) return
   lib.set_config({ capture_pageleave: false, autocapture: false })
   initFull()
