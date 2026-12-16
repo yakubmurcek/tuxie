@@ -15,6 +15,7 @@ import {
 import { Round } from './Round'
 import { Waitlist } from './Waitlist'
 import { loadScreen, saveScreen, type Screen } from './session'
+import { Tuxie } from './Tuxie'
 
 const WEEK_GOAL = 4
 
@@ -64,12 +65,25 @@ export default function App() {
       <main>
         <Header />
         <section className="card summary">
-          <p className="big">
-            {score}/{screen.results.length}
+          <div className="summary-hero">
+            <Tuxie mood="cheer" size={112} />
+            <div className="sparkles" aria-hidden>
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+          <h2 className="summary-title">{cheerFor(score, screen.results.length)}</h2>
+          <p className="big" aria-label={`${score} of ${screen.results.length} right`}>
+            <CountUp to={score} />
+            <span>/{screen.results.length}</span>
           </p>
           <p className="dots big-dots">
             {screen.results.map((ok, i) => (
-              <i key={i} className={ok ? 'ok' : 'no'} title={PATTERN_NAMES[screen.items[i].pattern]} />
+              <i key={i} className={ok ? 'ok' : 'no'} title={PATTERN_NAMES[screen.items[i].pattern]} style={{ '--n': i } as React.CSSProperties}>
+                {ok ? '✓' : '✕'}
+              </i>
             ))}
           </p>
           <button className="primary wide" onClick={start}>
@@ -87,10 +101,24 @@ export default function App() {
     <main>
       <Header />
       <section className="hero">
+        <div className="hero-art">
+          <Tuxie mood="happy" size={120} />
+        </div>
         <h1>Find the mistake.</h1>
         <p>5 everyday English sentences. Spot the slip, fix it, learn the rule. About 90 seconds.</p>
         <Demo />
-        <button className="primary wide" onClick={start}>
+        <ol className="steps" aria-label="How it works">
+          <li>
+            <b>1</b> Spot
+          </li>
+          <li>
+            <b>2</b> Fix
+          </li>
+          <li>
+            <b>3</b> Learn
+          </li>
+        </ol>
+        <button className="primary wide dock" onClick={start}>
           {progress.rounds ? '▶ Next round' : '▶ Start'}
         </button>
         <small>For B1–B2 learners · free · no account</small>
@@ -103,7 +131,10 @@ export default function App() {
 function Header() {
   return (
     <header>
-      <span className="logo">🐧 Tuxie</span>
+      <span className="logo">
+        <Tuxie size={34} />
+        Tuxie
+      </span>
     </header>
   )
 }
@@ -112,9 +143,11 @@ function Header() {
 function Demo() {
   return (
     <div className="demo" aria-hidden>
-      <span>She</span> <span className="miss">work</span> <span>from home on Fridays.</span>
+      <div className="demo-bubble">
+        <span>She</span> <span className="miss">work</span> <span>from home on Fridays.</span>
+      </div>
       <div className="demo-fix">
-        <s>work</s> → <b>works</b>
+        <s>work</s> <span className="arrow">→</span> <b>works</b>
       </div>
     </div>
   )
@@ -122,13 +155,30 @@ function Demo() {
 
 function Week({ progress }: { progress: Progress }) {
   const n = daysThisWeek(progress)
+  const share = Math.min(1, n / WEEK_GOAL)
+  const R = 30
+  const C = 2 * Math.PI * R
   return (
     <div className="week">
+      <svg className="ring" viewBox="0 0 72 72" width="72" height="72" aria-hidden>
+        <circle className="ring-track" cx="36" cy="36" r={R} />
+        <circle
+          className="ring-fill"
+          cx="36"
+          cy="36"
+          r={R}
+          strokeDasharray={C}
+          style={{ '--off': C * (1 - share), '--c': C } as React.CSSProperties}
+        />
+        <text x="36" y="42" textAnchor="middle">
+          {share >= 1 ? '🔥' : `${Math.min(n, 7)}/${WEEK_GOAL}`}
+        </text>
+      </svg>
       <span>
-        This week: <b>{Math.min(n, 7)}</b> of {WEEK_GOAL} days
-      </span>
-      <span className="bar">
-        <i style={{ width: `${Math.min(100, (n / WEEK_GOAL) * 100)}%` }} />
+        <b className="week-title">Weekly goal</b>
+        <span>
+          This week: <b>{Math.min(n, 7)}</b> of {WEEK_GOAL} days
+        </span>
       </span>
     </div>
   )
@@ -142,16 +192,42 @@ function BlindSpots({ progress }: { progress: Progress }) {
     .sort((a, b) => (a.rate ?? 2) - (b.rate ?? 2))
   return (
     <section className="card spots">
-      <h2>Your blind spots</h2>
-      {rows.map((r) => (
-        <div className="spot" key={r.id}>
-          <span>{PATTERN_NAMES[r.id]}</span>
-          <span className={`meter ${r.tone}`}>
-            <i style={{ width: `${Math.max(r.rate === null ? 0 : 6, (r.rate ?? 0) * 100)}%` }} />
-          </span>
-          <small>{r.label}</small>
-        </div>
-      ))}
+      <div className="spots-head">
+        <h2>Your blind spots</h2>
+        <small>Weakest first</small>
+      </div>
+      <div className="spot-grid">
+        {rows.map((r, n) => (
+          <div className={`spot ${r.tone}`} key={r.id} style={{ '--n': n } as React.CSSProperties}>
+            <span className="spot-pct">{r.rate === null ? '–' : `${Math.round(r.rate * 100)}%`}</span>
+            <span className="spot-name">{PATTERN_NAMES[r.id]}</span>
+            <span className={`meter ${r.tone}`}>
+              <i style={{ width: `${Math.max(r.rate === null ? 0 : 6, (r.rate ?? 0) * 100)}%` }} />
+            </span>
+            <small>{r.label}</small>
+          </div>
+        ))}
+      </div>
     </section>
   )
+}
+
+function cheerFor(score: number, total: number) {
+  if (score === total) return 'Perfect round!'
+  if (score >= total - 1) return 'Great round!'
+  if (score >= total / 2) return 'Nice work!'
+  return 'Good practice!'
+}
+
+/** The score ticks up from 0 once, unless the reader asked for less motion. */
+function CountUp({ to }: { to: number }) {
+  const [n, setN] = useState(() =>
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? to : 0,
+  )
+  useEffect(() => {
+    if (n >= to) return
+    const t = setTimeout(() => setN((x) => Math.min(to, x + 1)), n === 0 ? 450 : 160)
+    return () => clearTimeout(t)
+  }, [n, to])
+  return <span className="count">{n}</span>
 }

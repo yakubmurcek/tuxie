@@ -5,6 +5,18 @@ import { PATTERN_NAMES } from './progress'
 import { Scene } from './Scene'
 import type { Theme } from './themes'
 import { clearStep, loadStep, saveStep } from './session'
+import { Tuxie, type Mood } from './Tuxie'
+
+/** A short buzz on phones that support it: one tap for right, two for wrong. */
+function buzz(ok: boolean) {
+  try {
+    navigator.vibrate?.(ok ? 25 : [40, 60, 40])
+  } catch {
+    // Not supported or blocked: no buzz.
+  }
+}
+
+const CONFETTI = Array.from({ length: 16 }, (_, i) => i)
 
 type Phase =
   | { step: 'spot' }
@@ -50,25 +62,34 @@ export function Round({ item, theme, index, total, onDone }: Props) {
   const tapWord = (i: number) => {
     if (phase.step !== 'spot') return
     setTapped(i)
-    if (item.kind === 'clean') setPhase({ step: 'reveal', ok: false })
-    else setPhase({ step: 'fix', foundIt: inSpan(i) })
+    if (item.kind === 'clean') {
+      buzz(false)
+      setPhase({ step: 'reveal', ok: false })
+    } else setPhase({ step: 'fix', foundIt: inSpan(i) })
   }
 
   const looksGood = () => {
     if (phase.step !== 'spot') return
-    if (item.kind === 'clean') setPhase({ step: 'reveal', ok: true })
-    else setPhase({ step: 'fix', foundIt: false })
+    if (item.kind === 'clean') {
+      buzz(true)
+      setPhase({ step: 'reveal', ok: true })
+    } else setPhase({ step: 'fix', foundIt: false })
   }
 
   const pick = (option: string) => {
     if (phase.step !== 'fix' || item.kind !== 'error') return
-    setPhase({ step: 'reveal', ok: phase.foundIt && option === item.fix, picked: option, foundIt: phase.foundIt })
+    const ok = phase.foundIt && option === item.fix
+    buzz(ok)
+    setPhase({ step: 'reveal', ok, picked: option, foundIt: phase.foundIt })
   }
 
   const showSpan = phase.step !== 'spot' && item.kind === 'error'
+  const mood: Mood =
+    phase.step === 'spot' ? 'idle' : phase.step === 'fix' ? (phase.foundIt ? 'happy' : 'think') : phase.ok ? 'happy' : 'sad'
+  const result = phase.step === 'reveal' ? (phase.ok ? 'is-right' : 'is-wrong') : ''
 
   return (
-    <div className="card" key={item.id}>
+    <>
       <div className="meta">
         <span className="dots" aria-label={`Sentence ${index + 1} of ${total}`}>
           {Array.from({ length: total }, (_, i) => (
@@ -82,11 +103,23 @@ export function Round({ item, theme, index, total, onDone }: Props) {
         )}
       </div>
 
+    <div className={`card play ${result}`} key={item.id}>
+      <div className="coach">
+        <Tuxie mood={mood} size={56} key={mood} />
       <p className="prompt">
         {phase.step === 'spot' && 'Tap the mistake, or say it looks good.'}
         {phase.step === 'fix' && (phase.foundIt ? 'Found it. Now fix it:' : 'The mistake is here. Fix it:')}
         {phase.step === 'reveal' && (phase.ok ? 'Nice.' : 'Not quite.')}
       </p>
+      </div>
+
+      {phase.step === 'reveal' && phase.ok && (
+        <div className="confetti" aria-hidden>
+          {CONFETTI.map((i) => (
+            <i key={i} style={{ '--i': i } as React.CSSProperties} />
+          ))}
+        </div>
+      )}
 
       <Scene context={item.context}>
       {phase.step === 'reveal' && item.kind === 'error' ? (
@@ -110,15 +143,15 @@ export function Round({ item, theme, index, total, onDone }: Props) {
       </Scene>
 
       {phase.step === 'spot' && (
-        <button className="ghost" onClick={looksGood}>
+        <button className="ghost dock" onClick={looksGood}>
           👍 Looks good
         </button>
       )}
 
       {phase.step === 'fix' && item.kind === 'error' && (
         <div className="pills">
-          {options.map((o) => (
-            <button key={o} className="pill" onClick={() => pick(o)}>
+          {options.map((o, n) => (
+            <button key={o} className="pill" onClick={() => pick(o)} style={{ '--n': n } as React.CSSProperties}>
               {o}
             </button>
           ))}
@@ -133,6 +166,7 @@ export function Round({ item, theme, index, total, onDone }: Props) {
           }} last={index === total - 1} />
       )}
     </div>
+    </>
   )
 }
 
@@ -154,7 +188,7 @@ function Reveal({ item, ok, picked, onNext, last }: { item: Item; ok: boolean; p
           </p>
         </div>
       )}
-      <button className="primary" onClick={onNext} autoFocus>
+      <button className="primary dock" onClick={onNext} autoFocus>
         {last ? 'See my round' : 'Next'}
       </button>
     </div>
