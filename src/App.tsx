@@ -21,7 +21,13 @@ const WEEK_GOAL = 4
 
 export default function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress())
-  const [screen, setScreen] = useState<Screen>(() => loadScreen(BANK))
+  // New visitors skip the start screen and land straight on their first sentence.
+  const [screen, setScreen] = useState<Screen>(() => {
+    const saved = loadScreen(BANK)
+    return saved.name === 'home' && progress.rounds === 0
+      ? { name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] }
+      : saved
+  })
   useEffect(() => saveScreen(screen), [screen])
 
   const update = (p: Progress) => {
@@ -40,6 +46,7 @@ export default function App() {
           key={item.id}
           item={item}
           theme={screen.theme}
+          firstEver={progress.rounds === 0 && screen.index === 0}
           index={screen.index}
           total={screen.items.length}
           onDone={(ok) => {
@@ -104,8 +111,8 @@ export default function App() {
         <div className="hero-art">
           <Tuxie mood="happy" size={120} />
         </div>
-        <h1>Find the mistake.</h1>
-        <p>5 everyday English sentences. Spot the slip, fix it, learn the rule. About 90 seconds.</p>
+        <h1>Fewer slips on exam day.</h1>
+        <p>5 real-world sentences. Spot the grammar slip examiners mark down, fix it, learn the rule. About 90 seconds.</p>
         <Demo />
         <ol className="steps" aria-label="How it works">
           <li>
@@ -121,7 +128,7 @@ export default function App() {
         <button className="primary wide dock" onClick={start}>
           {progress.rounds ? '▶ Next round' : '▶ Start'}
         </button>
-        <small>For B1–B2 learners · free · no account</small>
+        <small>For Cambridge B2 First candidates · free · no account</small>
       </section>
       {progress.rounds > 0 && <BlindSpots progress={progress} />}
     </main>

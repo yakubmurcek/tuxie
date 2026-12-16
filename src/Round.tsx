@@ -26,6 +26,8 @@ type Phase =
 interface Props {
   item: Item
   theme?: Theme | null
+  /** The very first sentence a new visitor sees: the prompt also says what Tuxie is for. */
+  firstEver?: boolean
   index: number
   total: number
   onDone: (ok: boolean) => void
@@ -44,7 +46,7 @@ function stableShuffle<T>(xs: T[], seed: string): T[] {
   return a
 }
 
-export function Round({ item, theme, index, total, onDone }: Props) {
+export function Round({ item, theme, firstEver, index, total, onDone }: Props) {
   const [phase, setPhase] = useState<Phase>(() => loadStep(item.id, { step: 'spot' } as Phase))
   const [tapped, setTapped] = useState<number | null>(() => loadStep<number | null>(`${item.id}.tap`, null))
   useEffect(() => saveStep(item.id, phase), [item.id, phase])
@@ -107,7 +109,8 @@ export function Round({ item, theme, index, total, onDone }: Props) {
       <div className="coach">
         <Tuxie mood={mood} size={56} key={mood} />
       <p className="prompt">
-        {phase.step === 'spot' && 'Tap the mistake, or say it looks good.'}
+        {phase.step === 'spot' &&
+          (firstEver ? 'B2 First coming up? Tap the slip an examiner would mark, or say it looks good.' : 'Tap the mistake, or say it looks good.')}
         {phase.step === 'fix' && (phase.foundIt ? 'Found it. Now fix it:' : 'The mistake is here. Fix it:')}
         {phase.step === 'reveal' && (phase.ok ? 'Nice.' : 'Not quite.')}
       </p>

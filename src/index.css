@@ -247,11 +247,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 
 /* ───────────── Round: card ───────────── */
 /* On a phone the round fills the screen, so the answer buttons sit under the thumb. */
-main:has(.play) { min-height: 100dvh; }
-.play { flex: 1; }
 .play > .ghost.dock, .play > .pills { margin-top: auto; }
-.play:not(.is-right, .is-wrong) > .scene { margin-block: auto; }
-.play > .reveal { flex: 1; }
 .reveal > .primary.dock { margin-top: auto; }
 .play { animation: slide-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
 .coach { display: flex; align-items: center; gap: 8px; margin-bottom: -4px; }
