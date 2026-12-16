@@ -28,3 +28,4 @@ dist-ssr
 !.env.example
 .vercel
 .wip
+CLAUDE.local.md
