@@ -1,0 +1,78 @@
+import type { Item } from './types'
+
+const PATTERNS = new Set([
+  'sva',
+  'past-vs-perfect',
+  'preposition',
+  'article',
+  'verb-pattern',
+  'countable',
+  'question-order',
+  'comparative',
+])
+
+/** Split a sentence into word tokens the learner can tap (punctuation stays attached to its word). */
+export function tokenize(sentence: string): string[] {
+  return sentence.split(/\s+/).filter(Boolean)
+}
+
+/** Start/end word index of `phrase` inside `sentence`, or null if it is not whole words. */
+export function spanOf(sentence: string, phrase: string): [number, number] | null {
+  const start = sentence.indexOf(phrase)
+  if (start < 0) return null
+  const before = sentence[start - 1]
+  const after = sentence[start + phrase.length]
+  const boundary = (c: string | undefined) => c === undefined || /[\s.,!?;:"')]/.test(c)
+  if (!(before === undefined || /[\s"(]/.test(before)) || !boundary(after)) return null
+  const firstWord = tokenize(sentence.slice(0, start)).length
+  const words = tokenize(phrase).length
+  return [firstWord, firstWord + words - 1]
+}
+
+const norm = (s: string) => s.trim().replace(/\s+/g, ' ')
+
+/** Every problem with one item; an empty list means the item may ship. */
+export function problems(item: Item): string[] {
+  const out: string[] = []
+  if (!item.id) out.push('missing id')
+  if (!PATTERNS.has(item.pattern)) out.push(`unknown pattern ${item.pattern}`)
+  if (!item.context?.trim()) out.push('missing context')
+  if (!item.rule?.trim()) out.push('missing rule')
+  if (item.rule && item.rule.length > 180) out.push('rule longer than 180 chars')
+
+  if (item.kind === 'clean') {
+    if (!item.sentence?.trim()) out.push('missing sentence')
+    return out
+  }
+
+  const { wrong, correct, error, fix, distractors, example } = item
+  if (!wrong || !correct || !error || !fix) return [...out, 'missing wrong/correct/error/fix']
+  if (wrong.split(error).length !== 2) out.push(`error "${error}" must occur exactly once in wrong`)
+  if (!spanOf(wrong, error)) out.push(`error "${error}" is not whole words`)
+  if (norm(wrong.replace(error, fix)) !== norm(correct))
+    out.push(`applying fix gives "${norm(wrong.replace(error, fix))}", not correct`)
+  if (norm(wrong) === norm(correct)) out.push('wrong equals correct')
+  const options = [fix, ...(distractors ?? [])].map((o) => o.toLowerCase().trim())
+  if (distractors?.length !== 2) out.push('need exactly 2 distractors')
+  if (new Set(options).size !== 3) out.push('fix and distractors must be 3 distinct options')
+  if (options.includes(error.toLowerCase().trim())) out.push('a distractor repeats the error itself')
+  if (!example?.wrong?.trim() || !example?.right?.trim()) out.push('missing example pair')
+  if (example && norm(example.right) === norm(correct)) out.push('example repeats the item sentence')
+  return out
+}
+
+/** Problems across a whole bank, including duplicate ids and sentences. */
+export function bankProblems(items: Item[]): string[] {
+  const out: string[] = []
+  const ids = new Set<string>()
+  const sentences = new Set<string>()
+  for (const item of items) {
+    for (const p of problems(item)) out.push(`${item.id}: ${p}`)
+    if (ids.has(item.id)) out.push(`${item.id}: duplicate id`)
+    ids.add(item.id)
+    const s = (item.kind === 'error' ? item.correct : item.sentence).toLowerCase()
+    if (sentences.has(s)) out.push(`${item.id}: duplicate sentence`)
+    sentences.add(s)
+  }
+  return out
+}

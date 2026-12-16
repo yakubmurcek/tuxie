@@ -1,0 +1,338 @@
+[
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-01",
+    "pattern": "past-vs-perfect",
+    "context": "Text to a friend",
+    "wrong": "I have seen my cousin in Lisbon last week.",
+    "correct": "I saw my cousin in Lisbon last week.",
+    "error": "have seen",
+    "fix": "saw",
+    "distractors": [
+      "had seen",
+      "see"
+    ],
+    "rule": "'Last week' is a finished time, so use the past simple: saw, not have seen.",
+    "example": {
+      "wrong": "I have called her last night.",
+      "right": "I called her last night."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-02",
+    "pattern": "past-vs-perfect",
+    "context": "Email to a landlord",
+    "wrong": "We have moved to this flat in 2019, and the rent hasn't changed.",
+    "correct": "We moved to this flat in 2019, and the rent hasn't changed.",
+    "error": "have moved",
+    "fix": "moved",
+    "distractors": [
+      "had moved",
+      "are moving"
+    ],
+    "rule": "'In 2019' is a finished time, so use the past simple: moved, not have moved.",
+    "example": {
+      "wrong": "She has joined us in May.",
+      "right": "She joined us in May."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-03",
+    "pattern": "past-vs-perfect",
+    "context": "Slack message",
+    "wrong": "Ines has called me yesterday about the invoice.",
+    "correct": "Ines called me yesterday about the invoice.",
+    "error": "has called",
+    "fix": "called",
+    "distractors": [
+      "had called",
+      "calls"
+    ],
+    "rule": "'Yesterday' is a finished time, so use the past simple: called, not has called.",
+    "example": {
+      "wrong": "He has emailed me on Monday.",
+      "right": "He emailed me on Monday."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-04",
+    "pattern": "past-vs-perfect",
+    "context": "Chat with a new colleague",
+    "wrong": "Alex, how long do you work in this department?",
+    "correct": "Alex, how long have you worked in this department?",
+    "error": "do you work",
+    "fix": "have you worked",
+    "distractors": [
+      "have you work",
+      "are you working"
+    ],
+    "rule": "'How long' about a situation that continues now needs the present perfect: have you worked.",
+    "example": {
+      "wrong": "How long do you know Ana?",
+      "right": "How long have you known Ana?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-05",
+    "pattern": "past-vs-perfect",
+    "context": "Job interview",
+    "wrong": "I live in Madrid since 2021, so I know the city well.",
+    "correct": "I have lived in Madrid since 2021, so I know the city well.",
+    "error": "live",
+    "fix": "have lived",
+    "distractors": [
+      "lived",
+      "am living"
+    ],
+    "rule": "'Since 2021' links the past to now, so use the present perfect: have lived.",
+    "example": {
+      "wrong": "She works here since May.",
+      "right": "She has worked here since May."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-06",
+    "pattern": "past-vs-perfect",
+    "context": "Text to a friend",
+    "wrong": "Our flight has landed two hours ago, but we're still waiting for our bags.",
+    "correct": "Our flight landed two hours ago, but we're still waiting for our bags.",
+    "error": "has landed",
+    "fix": "landed",
+    "distractors": [
+      "had landed",
+      "lands"
+    ],
+    "rule": "'Two hours ago' is a finished time, so use the past simple: landed, not has landed.",
+    "example": {
+      "wrong": "The bus has left ten minutes ago.",
+      "right": "The bus left ten minutes ago."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-07",
+    "pattern": "past-vs-perfect",
+    "context": "Slack message",
+    "wrong": "Have you finished the budget report yesterday?",
+    "correct": "Did you finish the budget report yesterday?",
+    "error": "Have you finished",
+    "fix": "Did you finish",
+    "distractors": [
+      "Had you finished",
+      "Are you finishing"
+    ],
+    "rule": "'Yesterday' is a finished time, so ask in the past simple: Did you finish?",
+    "example": {
+      "wrong": "Have you seen him last night?",
+      "right": "Did you see him last night?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-08",
+    "pattern": "past-vs-perfect",
+    "context": "Job interview",
+    "wrong": "I taught English at a language school since 2018.",
+    "correct": "I have taught English at a language school since 2018.",
+    "error": "taught",
+    "fix": "have taught",
+    "distractors": [
+      "teach",
+      "was teaching"
+    ],
+    "rule": "'Since 2018' means up to now, so use the present perfect: have taught.",
+    "example": {
+      "wrong": "I worked here since 2020.",
+      "right": "I have worked here since 2020."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-09",
+    "pattern": "past-vs-perfect",
+    "context": "Message to a coworker",
+    "wrong": "Last summer we have visited Croatia, and the beaches were amazing.",
+    "correct": "Last summer we visited Croatia, and the beaches were amazing.",
+    "error": "have visited",
+    "fix": "visited",
+    "distractors": [
+      "had visited",
+      "visit"
+    ],
+    "rule": "'Last summer' is a finished time, so use the past simple: visited.",
+    "example": {
+      "wrong": "Last winter I have been ill.",
+      "right": "Last winter I was ill."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-10",
+    "pattern": "past-vs-perfect",
+    "context": "Complaint to a shop",
+    "wrong": "I have bought these trainers three weeks ago, and they're already falling apart.",
+    "correct": "I bought these trainers three weeks ago, and they're already falling apart.",
+    "error": "have bought",
+    "fix": "bought",
+    "distractors": [
+      "had bought",
+      "buy"
+    ],
+    "rule": "'Three weeks ago' is a finished time, so use the past simple: bought.",
+    "example": {
+      "wrong": "I have ordered it two days ago.",
+      "right": "I ordered it two days ago."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-11",
+    "pattern": "past-vs-perfect",
+    "context": "Text to a friend",
+    "wrong": "When have you started your new job?",
+    "correct": "When did you start your new job?",
+    "error": "have you started",
+    "fix": "did you start",
+    "distractors": [
+      "did you started",
+      "you have started"
+    ],
+    "rule": "'When' asks about a finished moment, so use the past simple: did you start?",
+    "example": {
+      "wrong": "When have they arrived?",
+      "right": "When did they arrive?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-12",
+    "pattern": "past-vs-perfect",
+    "context": "Job interview",
+    "wrong": "I have worked as a chef in Dublin between 2018 and 2022.",
+    "correct": "I worked as a chef in Dublin between 2018 and 2022.",
+    "error": "have worked",
+    "fix": "worked",
+    "distractors": [
+      "work",
+      "am working"
+    ],
+    "rule": "'Between 2018 and 2022' is a finished period, so use the past simple: worked.",
+    "example": {
+      "wrong": "We have lived there from 2010 to 2015.",
+      "right": "We lived there from 2010 to 2015."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-13",
+    "pattern": "past-vs-perfect",
+    "context": "Slack message",
+    "wrong": "Dev has left the company in March, so please ask Ana instead.",
+    "correct": "Dev left the company in March, so please ask Ana instead.",
+    "error": "has left",
+    "fix": "left",
+    "distractors": [
+      "had left",
+      "leaves"
+    ],
+    "rule": "'In March' (a finished month) needs the past simple: left, not has left.",
+    "example": {
+      "wrong": "Mia has quit in April.",
+      "right": "Mia quit in April."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-14",
+    "pattern": "past-vs-perfect",
+    "context": "Slack message",
+    "wrong": "Our team has launched the app last Friday, and the feedback has been great.",
+    "correct": "Our team launched the app last Friday, and the feedback has been great.",
+    "error": "has launched",
+    "fix": "launched",
+    "distractors": [
+      "had launched",
+      "launches"
+    ],
+    "rule": "'Last Friday' is a finished time, so use the past simple: launched.",
+    "example": {
+      "wrong": "We have met last Friday.",
+      "right": "We met last Friday."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-15",
+    "pattern": "past-vs-perfect",
+    "context": "Text to a friend",
+    "wrong": "I didn't see Marco since the wedding, so I'm excited for Saturday.",
+    "correct": "I haven't seen Marco since the wedding, so I'm excited for Saturday.",
+    "error": "didn't see",
+    "fix": "haven't seen",
+    "distractors": [
+      "don't see",
+      "hadn't seen"
+    ],
+    "rule": "'Since the wedding' means up to now, so use the present perfect: haven't seen.",
+    "example": {
+      "wrong": "I didn't eat since breakfast.",
+      "right": "I haven't eaten since breakfast."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-16",
+    "pattern": "past-vs-perfect",
+    "context": "Chat with a colleague",
+    "wrong": "My grandmother has told me this story when I was ten.",
+    "correct": "My grandmother told me this story when I was ten.",
+    "error": "has told",
+    "fix": "told",
+    "distractors": [
+      "tells",
+      "tell"
+    ],
+    "rule": "'When I was ten' is a finished time, so use the past simple: told.",
+    "example": {
+      "wrong": "He has fallen when he was six.",
+      "right": "He fell when he was six."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "past-vs-perfect-17",
+    "pattern": "past-vs-perfect",
+    "context": "Job interview",
+    "sentence": "I have lived in Leeds since 2021, and I love it here.",
+    "rule": "'Since 2021' links the past to now, so the present perfect is correct."
+  },
+  {
+    "kind": "clean",
+    "id": "past-vs-perfect-18",
+    "pattern": "past-vs-perfect",
+    "context": "Message to a colleague",
+    "sentence": "We went to the Louvre last Saturday, and the queue was huge.",
+    "rule": "'Last Saturday' is finished, so the past simple 'went' is correct."
+  },
+  {
+    "kind": "clean",
+    "id": "past-vs-perfect-19",
+    "pattern": "past-vs-perfect",
+    "context": "Chat with a colleague",
+    "sentence": "Have you ever tried the soup at the corner café?",
+    "rule": "'Ever' asks about your whole life up to now, so the present perfect is correct."
+  },
+  {
+    "kind": "clean",
+    "id": "past-vs-perfect-20",
+    "pattern": "past-vs-perfect",
+    "context": "Message to a landlord",
+    "sentence": "How long have you known your landlord?",
+    "rule": "'How long' about a situation that continues now takes the present perfect, so it is correct."
+  }
+]

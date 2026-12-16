@@ -1,0 +1,144 @@
+import { useMemo, useState } from 'react'
+import type { ErrorItem, Item } from './items/types'
+import { spanOf, tokenize } from './items/validate'
+import { PATTERN_NAMES } from './progress'
+
+type Phase =
+  | { step: 'spot' }
+  | { step: 'fix'; foundIt: boolean } // error item: choose the repair
+  | { step: 'reveal'; ok: boolean; picked?: string; foundIt?: boolean }
+
+interface Props {
+  item: Item
+  index: number
+  total: number
+  onDone: (ok: boolean) => void
+}
+
+function shuffle<T>(xs: T[]): T[] {
+  const a = [...xs]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+export function Round({ item, index, total, onDone }: Props) {
+  const [phase, setPhase] = useState<Phase>({ step: 'spot' })
+  const [tapped, setTapped] = useState<number | null>(null)
+
+  const sentence = item.kind === 'error' ? item.wrong : item.sentence
+  const words = tokenize(sentence)
+  const span = item.kind === 'error' ? spanOf(item.wrong, item.error) : null
+  const inSpan = (i: number) => !!span && i >= span[0] && i <= span[1]
+  const options = useMemo(
+    () => (item.kind === 'error' ? shuffle([item.fix, ...item.distractors]) : []),
+    [item],
+  )
+
+  const tapWord = (i: number) => {
+    if (phase.step !== 'spot') return
+    setTapped(i)
+    if (item.kind === 'clean') setPhase({ step: 'reveal', ok: false })
+    else setPhase({ step: 'fix', foundIt: inSpan(i) })
+  }
+
+  const looksGood = () => {
+    if (phase.step !== 'spot') return
+    if (item.kind === 'clean') setPhase({ step: 'reveal', ok: true })
+    else setPhase({ step: 'fix', foundIt: false })
+  }
+
+  const pick = (option: string) => {
+    if (phase.step !== 'fix' || item.kind !== 'error') return
+    setPhase({ step: 'reveal', ok: phase.foundIt && option === item.fix, picked: option, foundIt: phase.foundIt })
+  }
+
+  const showSpan = phase.step !== 'spot' && item.kind === 'error'
+  const ok = phase.step === 'reveal' && phase.ok
+
+  return (
+    <div className="card" key={item.id}>
+      <div className="meta">
+        <span className="dots" aria-label={`Sentence ${index + 1} of ${total}`}>
+          {Array.from({ length: total }, (_, i) => (
+            <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
+          ))}
+        </span>
+        <span className="chip">{item.context}</span>
+      </div>
+
+      <p className="prompt">
+        {phase.step === 'spot' && 'Tap the mistake, or say it looks good.'}
+        {phase.step === 'fix' && (phase.foundIt ? 'Found it. Now fix it:' : 'The mistake is here. Fix it:')}
+        {phase.step === 'reveal' && (ok ? 'Nice.' : 'Not quite.')}
+      </p>
+
+      <p className="sentence" aria-live="polite">
+        {words.map((w, i) => {
+          const cls = [
+            'word',
+            showSpan && inSpan(i) ? (ok || (phase.step === 'fix' && phase.foundIt) ? 'hit' : 'miss') : '',
+            tapped === i && !inSpan(i) && phase.step !== 'spot' ? 'wrongtap' : '',
+          ].join(' ')
+          return (
+            <button key={i} className={cls} onClick={() => tapWord(i)} disabled={phase.step !== 'spot'}>
+              {w}
+            </button>
+          )
+        })}
+      </p>
+
+      {phase.step === 'spot' && (
+        <button className="ghost" onClick={looksGood}>
+          👍 Looks good
+        </button>
+      )}
+
+      {phase.step === 'fix' && item.kind === 'error' && (
+        <div className="pills">
+          {options.map((o) => (
+            <button key={o} className="pill" onClick={() => pick(o)}>
+              {o}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {phase.step === 'reveal' && (
+        <Reveal item={item} ok={phase.ok} picked={phase.picked} onNext={() => onDone(phase.ok)} last={index === total - 1} />
+      )}
+    </div>
+  )
+}
+
+function Reveal({ item, ok, picked, onNext, last }: { item: Item; ok: boolean; picked?: string; onNext: () => void; last: boolean }) {
+  return (
+    <div className={`reveal ${ok ? 'good' : 'bad'}`}>
+      <span className="tag">{PATTERN_NAMES[item.pattern]}</span>
+      {item.kind === 'error' ? <Fixed item={item} picked={picked} /> : <p className="fixed">✅ This one was already correct.</p>}
+      <p className="rule">{item.rule}</p>
+      {item.kind === 'error' && (
+        <p className="pair">
+          <s>{item.example.wrong}</s> → <b>{item.example.right}</b>
+        </p>
+      )}
+      <button className="primary" onClick={onNext} autoFocus>
+        {last ? 'See my round' : 'Next'}
+      </button>
+    </div>
+  )
+}
+
+function Fixed({ item, picked }: { item: ErrorItem; picked?: string }) {
+  const [before, after] = item.wrong.split(item.error)
+  return (
+    <p className="fixed">
+      {before}
+      <s>{item.error}</s> <b>{item.fix}</b>
+      {after}
+      {picked && picked !== item.fix && <span className="yours"> (you picked “{picked}”)</span>}
+    </p>
+  )
+}

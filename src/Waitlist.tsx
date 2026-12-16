@@ -1,0 +1,64 @@
+import { useState } from 'react'
+
+/** Version of the notice shown next to the form; stored with each sign-up as proof of what they agreed to. */
+export const NOTICE_VERSION = '2026-12-16'
+
+type State = 'idle' | 'sending' | 'done' | 'error'
+
+export function Waitlist() {
+  const [email, setEmail] = useState('')
+  const [state, setState] = useState<State>('idle')
+  const [message, setMessage] = useState('')
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setState('sending')
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, noticeVersion: NOTICE_VERSION, source: 'round-summary' }),
+      })
+      const body = (await res.json().catch(() => ({}))) as { error?: string }
+      if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.')
+      setState('done')
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+      setState('error')
+    }
+  }
+
+  if (state === 'done')
+    return (
+      <div className="waitlist done">
+        <b>You're on the list. 🎉</b>
+        <p>We'll email you when new rounds and the app are ready.</p>
+      </div>
+    )
+
+  return (
+    <form className="waitlist" onSubmit={submit}>
+      <b>Want more rounds?</b>
+      <p>Tuxie is new. Leave your email and we'll tell you when the full app is out.</p>
+      <div className="row">
+        <input
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@example.com"
+          aria-label="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <button className="primary" disabled={state === 'sending'}>
+          {state === 'sending' ? '…' : 'Join'}
+        </button>
+      </div>
+      {state === 'error' && <p className="err">{message}</p>}
+      <small>
+        Only for Tuxie launch news. Unsubscribe any time. <a href="/privacy.html">Privacy</a>
+      </small>
+    </form>
+  )
+}

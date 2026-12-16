@@ -1,0 +1,338 @@
+[
+  {
+    "kind": "error",
+    "id": "verb-pattern-01",
+    "pattern": "verb-pattern",
+    "context": "Text to a flatmate",
+    "wrong": "I really enjoy to cook for friends on Sundays.",
+    "correct": "I really enjoy cooking for friends on Sundays.",
+    "error": "to cook",
+    "fix": "cooking",
+    "distractors": [
+      "cook",
+      "cooked"
+    ],
+    "rule": "After 'enjoy', use the -ing form: enjoy cooking.",
+    "example": {
+      "wrong": "She enjoys to swim.",
+      "right": "She enjoys swimming."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-02",
+    "pattern": "verb-pattern",
+    "context": "Email to a landlord",
+    "wrong": "We decided moving out at the end of March.",
+    "correct": "We decided to move out at the end of March.",
+    "error": "moving out",
+    "fix": "to move out",
+    "distractors": [
+      "move out",
+      "moved out"
+    ],
+    "rule": "After 'decide', use to + infinitive: decided to move.",
+    "example": {
+      "wrong": "He decided buying a car.",
+      "right": "He decided to buy a car."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-03",
+    "pattern": "verb-pattern",
+    "context": "Slack message",
+    "wrong": "Please avoid to send files through the old channel.",
+    "correct": "Please avoid sending files through the old channel.",
+    "error": "to send",
+    "fix": "sending",
+    "distractors": [
+      "send",
+      "sent"
+    ],
+    "rule": "After 'avoid', use the -ing form: avoid sending.",
+    "example": {
+      "wrong": "Try to avoid to be late.",
+      "right": "Try to avoid being late."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-04",
+    "pattern": "verb-pattern",
+    "context": "Text to a friend",
+    "wrong": "I'm looking forward to see you on Friday!",
+    "correct": "I'm looking forward to seeing you on Friday!",
+    "error": "see",
+    "fix": "seeing",
+    "distractors": [
+      "seen",
+      "saw"
+    ],
+    "rule": "In 'look forward to', the 'to' is a preposition, so use -ing: seeing.",
+    "example": {
+      "wrong": "We look forward to hear from you.",
+      "right": "We look forward to hearing from you."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-05",
+    "pattern": "verb-pattern",
+    "context": "Job interview",
+    "wrong": "My manager made me to redo the whole report.",
+    "correct": "My manager made me redo the whole report.",
+    "error": "to redo",
+    "fix": "redo",
+    "distractors": [
+      "redoing",
+      "redid"
+    ],
+    "rule": "After 'made me', use the bare infinitive: made me redo.",
+    "example": {
+      "wrong": "They made us to wait outside.",
+      "right": "They made us wait outside."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-06",
+    "pattern": "verb-pattern",
+    "context": "Message to a gym buddy",
+    "wrong": "You should to warm up before lifting heavy weights.",
+    "correct": "You should warm up before lifting heavy weights.",
+    "error": "to warm up",
+    "fix": "warm up",
+    "distractors": [
+      "warming up",
+      "warmed up"
+    ],
+    "rule": "After the modal 'should', use the bare infinitive: should warm up.",
+    "example": {
+      "wrong": "I must to leave now.",
+      "right": "I must leave now."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-07",
+    "pattern": "verb-pattern",
+    "context": "Email to a customer",
+    "wrong": "The airline refused refunding our tickets after the strike.",
+    "correct": "The airline refused to refund our tickets after the strike.",
+    "error": "refunding",
+    "fix": "to refund",
+    "distractors": [
+      "refund",
+      "refunded"
+    ],
+    "rule": "After 'refuse', use to + infinitive: refused to refund.",
+    "example": {
+      "wrong": "She refused answering my question.",
+      "right": "She refused to answer my question."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-08",
+    "pattern": "verb-pattern",
+    "context": "Message to a colleague",
+    "wrong": "Would you mind to close the window? It's freezing.",
+    "correct": "Would you mind closing the window? It's freezing.",
+    "error": "to close",
+    "fix": "closing",
+    "distractors": [
+      "close",
+      "closed"
+    ],
+    "rule": "After 'mind', use the -ing form: Would you mind closing...?",
+    "example": {
+      "wrong": "Do you mind to wait here?",
+      "right": "Do you mind waiting here?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-09",
+    "pattern": "verb-pattern",
+    "context": "Text to a friend",
+    "wrong": "My landlord let us to keep a cat in the flat.",
+    "correct": "My landlord let us keep a cat in the flat.",
+    "error": "to keep",
+    "fix": "keep",
+    "distractors": [
+      "keeping",
+      "kept"
+    ],
+    "rule": "After 'let someone', use the bare infinitive: let us keep.",
+    "example": {
+      "wrong": "Let me to help you.",
+      "right": "Let me help you."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-10",
+    "pattern": "verb-pattern",
+    "context": "Chat with a colleague",
+    "wrong": "Ravi suggested to take the earlier train to Leeds.",
+    "correct": "Ravi suggested taking the earlier train to Leeds.",
+    "error": "to take",
+    "fix": "taking",
+    "distractors": [
+      "take",
+      "took"
+    ],
+    "rule": "After 'suggest', use the -ing form: suggested taking.",
+    "example": {
+      "wrong": "I suggest to leave early.",
+      "right": "I suggest leaving early."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-11",
+    "pattern": "verb-pattern",
+    "context": "Email to a client",
+    "wrong": "I hope seeing you at the conference in June.",
+    "correct": "I hope to see you at the conference in June.",
+    "error": "seeing",
+    "fix": "to see",
+    "distractors": [
+      "see",
+      "saw"
+    ],
+    "rule": "After 'hope', use to + infinitive: hope to see.",
+    "example": {
+      "wrong": "We hope meeting you soon.",
+      "right": "We hope to meet you soon."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-12",
+    "pattern": "verb-pattern",
+    "context": "Text to a friend",
+    "wrong": "We used to going to that cafe every Saturday.",
+    "correct": "We used to go to that cafe every Saturday.",
+    "error": "going",
+    "fix": "go",
+    "distractors": [
+      "went",
+      "to go"
+    ],
+    "rule": "After 'used to', use the bare infinitive: used to go.",
+    "example": {
+      "wrong": "I used to playing chess.",
+      "right": "I used to play chess."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-13",
+    "pattern": "verb-pattern",
+    "context": "Slack message",
+    "wrong": "Mina finished to write the budget before lunch.",
+    "correct": "Mina finished writing the budget before lunch.",
+    "error": "to write",
+    "fix": "writing",
+    "distractors": [
+      "write",
+      "wrote"
+    ],
+    "rule": "After 'finish', use the -ing form: finished writing.",
+    "example": {
+      "wrong": "He finished to eat.",
+      "right": "He finished eating."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-14",
+    "pattern": "verb-pattern",
+    "context": "Email to a team",
+    "wrong": "They plan opening a second shop next spring.",
+    "correct": "They plan to open a second shop next spring.",
+    "error": "opening",
+    "fix": "to open",
+    "distractors": [
+      "open",
+      "opened"
+    ],
+    "rule": "After 'plan', use to + infinitive: plan to open.",
+    "example": {
+      "wrong": "We plan visiting Rome.",
+      "right": "We plan to visit Rome."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-15",
+    "pattern": "verb-pattern",
+    "context": "Slack message",
+    "wrong": "Sorry, I can't to join the call at nine tomorrow.",
+    "correct": "Sorry, I can't join the call at nine tomorrow.",
+    "error": "to join",
+    "fix": "join",
+    "distractors": [
+      "joining",
+      "joined"
+    ],
+    "rule": "After the modal 'can't', use the bare infinitive: can't join.",
+    "example": {
+      "wrong": "Can you to help me?",
+      "right": "Can you help me?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-16",
+    "pattern": "verb-pattern",
+    "context": "Message to a flatmate",
+    "wrong": "Tomas agreed paying half of the deposit.",
+    "correct": "Tomas agreed to pay half of the deposit.",
+    "error": "paying",
+    "fix": "to pay",
+    "distractors": [
+      "pay",
+      "paid"
+    ],
+    "rule": "After 'agree', use to + infinitive: agreed to pay.",
+    "example": {
+      "wrong": "She agreed helping us.",
+      "right": "She agreed to help us."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "verb-pattern-17",
+    "pattern": "verb-pattern",
+    "context": "Text to a friend",
+    "sentence": "I'm looking forward to meeting your parents next week.",
+    "rule": "In 'look forward to', 'to' is a preposition, so the -ing form is correct."
+  },
+  {
+    "kind": "clean",
+    "id": "verb-pattern-18",
+    "pattern": "verb-pattern",
+    "context": "Message to a flatmate",
+    "sentence": "My landlord let me paint the bedroom last year.",
+    "rule": "After 'let someone', the bare infinitive (paint) is correct; no 'to'."
+  },
+  {
+    "kind": "clean",
+    "id": "verb-pattern-19",
+    "pattern": "verb-pattern",
+    "context": "Email to a colleague",
+    "sentence": "We hope to move into the new office in May.",
+    "rule": "After 'hope', to + infinitive is correct."
+  },
+  {
+    "kind": "clean",
+    "id": "verb-pattern-20",
+    "pattern": "verb-pattern",
+    "context": "Chat with a friend",
+    "sentence": "I used to hate mornings, but now I run before work.",
+    "rule": "After 'used to' for a past habit, the bare infinitive (hate) is correct."
+  }
+]
