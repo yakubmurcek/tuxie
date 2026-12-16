@@ -1,16 +1,16 @@
 /* ───────────── Tokens ───────────── */
 :root {
-  --speech: #fff4d6;
-  --speech-ink: #4a3500;
-  --bg: #f1f4ff;
-  --bg-2: #e9e4ff;
+  --speech: #ffffff;
+  --speech-ink: var(--ink);
+  --bg: #f7fbff;
+  --bg-2: #e3f3ff;
   --card: #ffffff;
-  --card-2: #f6f8ff;
-  --ink: #131a3d;
-  --muted: #5b6390;
-  --line: #e0e5f6;
-  --brand: #4053f2;
-  --brand-2: #8b5cf6;
+  --card-2: #f2f8fd;
+  --ink: #0f172a;
+  --muted: #55657a;
+  --line: #dde9f3;
+  --brand: #0b8ad6;
+  --brand-2: #22c3dd;
   --accent: #ff7a2f;
   --accent-2: #ff4f7b;
   --accent-deep: #d9480f;
@@ -20,14 +20,14 @@
   --bad-bg: #ffe6eb;
   --warn: #e08f00;
   --warn-bg: #fff2d6;
-  --coat: #1b2352;
+  --coat: #111827;
   --belly: #ffffff;
   --beak: #ff8a2f;
   --scarf: #ff4f7b;
-  --shadow: 0 1px 2px rgba(30, 40, 110, 0.06), 0 10px 30px -12px rgba(40, 50, 140, 0.22);
-  --shadow-lg: 0 2px 4px rgba(30, 40, 110, 0.06), 0 22px 50px -18px rgba(60, 50, 170, 0.35);
+  --shadow: 0 1px 2px rgba(15, 40, 70, 0.05), 0 10px 30px -14px rgba(11, 110, 180, 0.28);
+  --shadow-lg: 0 2px 4px rgba(15, 40, 70, 0.05), 0 22px 50px -20px rgba(11, 110, 180, 0.38);
   --grad-brand: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
-  --grad-bubble: linear-gradient(135deg, #4053f2 0%, #8b5cf6 100%);
+  --grad-bubble: linear-gradient(135deg, #0b8ad6 0%, #17b3d4 100%);
   --grad-cta: linear-gradient(180deg, #ff8f45 0%, var(--accent) 55%, #ff6a3d 100%);
   --radius: 26px;
   --display: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
@@ -36,34 +36,8 @@
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
-  color-scheme: light dark;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --speech: #3a2f12; --speech-ink: #ffe7a6; }
-  :root {
-    --bg: #0a0f27;
-    --bg-2: #1a1145;
-    --card: #151c42;
-    --card-2: #1b2350;
-    --ink: #eef1ff;
-    --muted: #9ea7d4;
-    --line: #283266;
-    --brand: #6f7fff;
-    --brand-2: #a687ff;
-    --good: #34d399;
-    --good-bg: #0e3b33;
-    --bad: #ff6b85;
-    --bad-bg: #4a1730;
-    --warn: #ffc247;
-    --warn-bg: #3f300d;
-    --coat: #303b80;
-    --belly: #f4f6ff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -14px rgba(0, 0, 0, 0.7);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 56px -18px rgba(0, 0, 0, 0.8);
-    --grad-bubble: linear-gradient(135deg, #3f4be0 0%, #7448e0 100%);
-  }
-}
-
 /* ───────────── Base ───────────── */
 * { box-sizing: border-box; }
 html { overflow-x: clip; }
@@ -261,7 +235,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
   background: var(--speech);
   color: var(--speech-ink);
   border: 0;
-  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--ink) 35%, transparent);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--brand) 22%, transparent), 0 8px 20px -12px rgba(11, 110, 180, 0.45);
   border-radius: 20px 20px 20px 4px;
   padding: 10px 14px;
   font-size: 16px;
@@ -628,16 +602,10 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 }
 
 /* ───────────── Round setting: each theme has its own world behind the cards ───────────── */
-main.in-work { --scene-a: #dfe7f3; --scene-b: #c9d6ea; }
-main.in-friends { --scene-a: #ffe3ef; --scene-b: #ffd6bf; }
-main.in-home { --scene-a: #f4ead9; --scene-b: #e5f0dc; }
-main.in-out { --scene-a: #d9f1fb; --scene-b: #fff0c9; }
-@media (prefers-color-scheme: dark) {
-  main.in-work { --scene-a: #17233a; --scene-b: #1d2b45; }
-  main.in-friends { --scene-a: #34172a; --scene-b: #3a2216; }
-  main.in-home { --scene-a: #2e2516; --scene-b: #1c2a1a; }
-  main.in-out { --scene-a: #0f2c38; --scene-b: #33290f; }
-}
+main.in-work { --scene-a: #f3f8fc; --scene-b: #e4eef7; }
+main.in-friends { --scene-a: #fdf3f6; --scene-b: #eaf5fc; }
+main.in-home { --scene-a: #fbf7f0; --scene-b: #ecf5f9; }
+main.in-out { --scene-a: #eaf8fd; --scene-b: #f6fbff; }
 main[class^='in-'] { position: relative; isolation: isolate; }
 main[class^='in-']::before {
   content: ''; position: fixed; inset: 0; z-index: -2;
@@ -652,3 +620,11 @@ main[class^='in-']::before {
 }
 @keyframes drift { to { translate: 0 -14px; rotate: 4deg; } }
 @media (prefers-reduced-motion: reduce) { .backdrop span { animation: none; } }
+
+/* Faint ice grid behind everything, as on the original Tuxie waitlist */
+body {
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--brand) 6%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(to bottom, color-mix(in srgb, var(--brand) 6%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--bg);
+}
