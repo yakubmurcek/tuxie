@@ -141,6 +141,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
         )}
       </div>
 
+      <div className="lk-gap" aria-hidden />
       <div className="lk-coach talk">
         <Bubble say={`${item.id}.${say}`} className="lk-bubble">
           {line}
@@ -191,6 +192,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
         </div>
       </div>
 
+      <div className="lk-gap low" aria-hidden />
       <div className="lk-actions">
         {phase.step === 'spot' && (
           <button className="ghost lk-ok" onClick={onLooksGood}>

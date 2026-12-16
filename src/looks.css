@@ -14,14 +14,17 @@ main { gap: 16px; padding-top: 12px; }
 /* a soft shadow under the scene shows Tuxie is tucked behind it */
 .lk-card > .rs { box-shadow: 0 0 0 1.5px var(--line), 0 22px 30px -16px rgba(11, 60, 120, 0.35); }
 .lk-card > .rs-phone { box-shadow: 0 0 0 1px var(--ink), 0 22px 30px -16px rgba(11, 60, 120, 0.45); }
-.lk-actions { display: flex; flex-direction: column; gap: 12px; padding: 24px 0 8px; }
+.lk-actions { display: flex; flex-direction: column; gap: 12px; padding: 16px 0 8px; }
 .lk-ok { width: 100%; }
 @keyframes card-in { from { transform: translateY(40px) rotate(5deg) scale(0.96); opacity: 0; } }
 
 /* Tuxie peeks over the scene's top edge: the scene hides him from the scarf down, his flippers
    rest on its edge (a second layer in front), and his beak lines up with the bubble's tail.
    Free height collects above him, so Tuxie, scene and controls sit together at the bottom. */
-.lk-coach { position: relative; display: flex; align-items: flex-end; gap: 8px; margin-top: auto; margin-bottom: -46px; padding-top: 16px; }
+.lk-coach { position: relative; display: flex; align-items: flex-end; gap: 8px; margin-bottom: -46px; padding-top: 16px; }
+/* spare height: two parts above Tuxie, one part (at most 56px) between the scene and the buttons */
+.lk-gap { flex: 2 1 0; }
+.lk-gap.low { flex: 1 1 0; max-height: 56px; }
 .side-left .lk-coach { flex-direction: row-reverse; }
 .lk-coach .lk-guide { flex: none; margin-right: 8px; }
 .side-left .lk-coach .lk-guide { margin: 0 0 0 8px; }
@@ -292,9 +295,9 @@ main { gap: 16px; padding-top: 12px; }
 /* ───────── Summary: a score card with Tuxie tucked behind its corner ───────── */
 .lk-sum { display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
 .lk-sum-card { position: relative; z-index: 2; background: #fff; border-radius: 28px; padding: 20px 20px 24px; rotate: -1.5deg; box-shadow: 0 0 0 1.5px var(--line), 0 22px 30px -16px rgba(11, 60, 120, 0.35); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 16px; animation: card-in 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
-.lk-sum .lk-coach { margin: -24px 0 0; padding: 0; }
+.lk-sum .lk-coach { margin: 0; padding: 0; }
 .lk-sum .lk-coach .guide-body { z-index: 3; }
-.lk-sum .lk-coach .lk-bubble { margin-bottom: 40px; }
+.lk-sum .lk-coach .lk-bubble { margin-bottom: 44px; }
 .lk-score { margin: 0; font-family: var(--display); font-weight: 900; line-height: 0.9; display: flex; align-items: baseline; letter-spacing: -0.05em; font-size: 104px; }
 .lk-score .count { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 2px; }
 .lk-score > span:last-child { color: var(--muted); font-size: 40px; letter-spacing: 0; }
@@ -337,3 +340,5 @@ main { gap: 16px; padding-top: 12px; }
 .step-reveal .lk-coach { padding-top: 8px; }
 .step-reveal .lk-actions { padding-top: 8px; }
 .lk-reveal .pair { padding: 10px 14px; gap: 4px; }
+/* Tuxie stands at the top right when he cheers, so the stamp moves to the bottom corner */
+.side-right .lk-stamp { top: auto; bottom: -14px; right: 16px; rotate: 12deg; }
