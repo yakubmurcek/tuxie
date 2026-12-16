@@ -41,10 +41,12 @@ export function CoachMoment({ moment, onClose }: { moment: Interlude; onClose: (
             Exam tip
           </span>
         )}
-        <Bubble say={moment.text} className="lk-bubble lk-moment-bubble">
-          {moment.text}
-        </Bubble>
-        <Guide pose={MOMENT_POSE[moment.kind]} size={150} className="lk-moment-guide" />
+        <div className="talk lk-moment-row">
+          <Bubble say={moment.text} className="lk-bubble">
+            {moment.text}
+          </Bubble>
+          <Guide pose={MOMENT_POSE[moment.kind]} size={150} className="lk-moment-guide" />
+        </div>
         {moment.kind === 'slump' ? (
           <button className="primary lk-moment-go" autoFocus onClick={onClose}>
             Keep going
@@ -96,7 +98,7 @@ export function LookSummary({
             ))}
           </ol>
         </div>
-        <div className="lk-coach">
+        <div className="lk-coach talk">
           <Bubble say="summary" className="lk-bubble">
             <b className="bubble-react">{lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join())}</b>
             <span className="bubble-rule">{examLine(items, results)}</span>

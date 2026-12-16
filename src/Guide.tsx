@@ -12,10 +12,13 @@ export function Guide({
   pose,
   size = 120,
   className = '',
+  peek = false,
 }: {
   pose: Pose
   size?: number
   className?: string
+  /** Hiding behind a card: his flippers are drawn again on a layer in front of it, resting on its edge. */
+  peek?: boolean
 }) {
   const [shown, setShown] = useState(pose)
   const leaving = pose !== shown
@@ -28,8 +31,13 @@ export function Guide({
   return (
     <div className={`guide ${className}`} data-pose={shown} aria-hidden>
       <div className={`guide-body pose-${shown} ${leaving ? 'out' : 'in'}`} key={shown}>
-        <Tuxie mood={shown} posed size={size} />
+        <Tuxie mood={shown} posed size={size} layer={peek ? 'body' : 'all'} />
       </div>
+      {peek && (
+        <div className={`guide-body guide-front pose-${shown} ${leaving ? 'out' : 'in'}`} key={`f-${shown}`}>
+          <Tuxie mood={shown} posed size={size} layer="front" />
+        </div>
+      )}
     </div>
   )
 }

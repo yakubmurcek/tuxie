@@ -2,6 +2,7 @@
 export type Mood = 'idle' | 'think' | 'happy' | 'sad' | 'cheer'
 /** Poses of Tuxie the guide (the ?look= variants): each has its own body, entrance and exit. */
 export type Pose = 'watch' | 'point' | 'jump' | 'cheer' | 'wince' | 'think'
+export type Layer = 'all' | 'body' | 'front'
 
 type Eyes = 'open' | 'look' | 'up' | 'happy' | 'squeeze'
 const EYES: Record<Mood | Pose, Eyes> = {
@@ -26,13 +27,16 @@ export function Tuxie({
   size = 64,
   className = '',
   posed = false,
+  layer = 'all',
 }: {
   mood?: Mood | Pose
   size?: number
   className?: string
   posed?: boolean
+  /** Guide only: draw everything, only the body, or only the flippers (stacked in front of a card). */
+  layer?: Layer
 }) {
-  if (posed) return <SlimTuxie pose={mood as Pose} size={size} className={className} />
+  if (posed) return <SlimTuxie pose={mood as Pose} size={size} className={className} layer={layer} />
   const eyes = EYES[mood]
   const smiling = eyes === 'happy'
   const wings = (
@@ -117,13 +121,15 @@ export function Tuxie({
  * The guide's drawing: a slimmer, egg-shaped Tuxie with crisp flat shapes. Flippers sit on top of
  * the body (so he can point, cover his eyes or hold his chin) and rotate from the shoulder in CSS.
  */
-function SlimTuxie({ pose, size, className }: { pose: Pose; size: number; className: string }) {
+function SlimTuxie({ pose, size, className, layer }: { pose: Pose; size: number; className: string; layer: Layer }) {
   const eyes = EYES[pose]
   const [dx, dy] = eyes === 'look' ? [-2.5, 1.5] : eyes === 'up' ? [2, -2.5] : [0, 0]
   const open = pose === 'cheer' || pose === 'jump'
   return (
     <svg className={`tuxie posed slim ${pose} ${className}`} width={size} height={size} viewBox="0 0 120 120" aria-hidden focusable="false">
       <g className="tx-body">
+        {layer !== 'front' && (
+          <>
         <ellipse className="tx-foot" cx="49" cy="114" rx="10" ry="4.5" />
         <ellipse className="tx-foot" cx="71" cy="114" rx="10" ry="4.5" />
         <path className="tx-coat" d="M60 8C82 8 92 32 92 60C92 92 80 113 60 113C40 113 28 92 28 60C28 32 38 8 60 8Z" />
@@ -170,12 +176,18 @@ function SlimTuxie({ pose, size, className }: { pose: Pose; size: number; classN
         <path className="tx-beak" d={open ? 'M53 54Q60 51 67 54Q60 66 53 54Z' : 'M54 55Q60 51.5 66 55Q60 61 54 55Z'} />
         <path className="tx-scarf" d="M30 66Q60 78 90 66L90.5 73Q60 86 29.5 73Z" />
         <path className="tx-scarf tx-scarf-tail" d="M72 77L81 75L83 90L74 89Z" />
+          </>
+        )}
+        {layer !== 'body' && (
+          <>
         <g className="tx-wing tx-wing-l">
           <ellipse cx="27" cy="74" rx="6.5" ry="18" transform="rotate(14 27 74)" />
         </g>
         <g className="tx-wing tx-wing-r">
           <ellipse cx="93" cy="74" rx="6.5" ry="18" transform="rotate(-14 93 74)" />
         </g>
+          </>
+        )}
       </g>
     </svg>
   )

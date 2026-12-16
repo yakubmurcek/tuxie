@@ -39,7 +39,7 @@ const HINTS: Record<PatternId, string[]> = {
   comparative: ['Something is compared. Check it.', 'Bigger, more, than: check that part.'],
 }
 
-const HALFWAY = ['Halfway. Two to go.', 'Half done. B2 First opens doors.', 'Halfway. Your map is close.']
+const HALFWAY = ['Two to go. Keep that focus.', 'B2 First opens doors. Two more.', 'Two more, then your blind-spot map.']
 
 const SLUMP = [
   'These are the slips that cost marks.',
@@ -85,6 +85,6 @@ export function examLine(items: Item[], results: boolean[]): string {
   const caught = items.filter((it, i) => it.kind === 'error' && results[i]).length
   const errors = items.filter((it) => it.kind === 'error').length
   if (caught === 0) return 'Each slip you saw now, you know for the exam.'
-  if (caught === errors && errors > 1) return `All ${caught} slips an examiner would mark: caught.`
-  return `${caught} of ${errors} ${errors === 1 ? 'slip' : 'slips'} an examiner would mark: caught.`
+  if (caught === errors && errors > 1) return `Caught all ${caught} slips an examiner would mark.`
+  return `Caught ${caught} of ${errors} ${errors === 1 ? 'slip' : 'slips'} an examiner would mark.`
 }

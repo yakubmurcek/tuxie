@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { interludeAfter, type Interlude } from './coach'
 import { BANK } from './items/bank'
 import { CoachMoment, LookSummary } from './LookScreens'
@@ -26,8 +26,13 @@ export default function App() {
 
   // Tuxie's word between two sentences; not saved, it is gone on reload.
   const [interlude, setInterlude] = useState<Interlude | null>(null)
+  // The last moment shown this round, kept after it closes so two tips never come back to back.
+  const lastMoment = useRef<Interlude['kind'] | null>(null)
 
-  const start = () => setScreen({ name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] })
+  const start = () => {
+    lastMoment.current = null
+    setScreen({ name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] })
+  }
 
   if (screen.name === 'round') {
     const item = screen.items[screen.index]
@@ -37,7 +42,9 @@ export default function App() {
       if (screen.index + 1 < screen.items.length) {
         update(p)
         setScreen({ ...screen, index: screen.index + 1, results })
-        setInterlude(interludeAfter({ item, results, total: screen.items.length, lastKind: interlude?.kind }))
+        const moment = interludeAfter({ item, results, total: screen.items.length, lastKind: lastMoment.current })
+        lastMoment.current = moment?.kind ?? null
+        setInterlude(moment)
       } else {
         p = finishRound(p)
         update(p)
@@ -54,6 +61,7 @@ export default function App() {
           index={screen.index}
           total={screen.items.length}
           streak={streakOf(screen.results)}
+          paused={!!interlude}
           onDone={onDone}
         />
         {interlude && <CoachMoment moment={interlude} onClose={() => setInterlude(null)} />}

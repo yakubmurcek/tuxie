@@ -20,6 +20,8 @@ interface Props {
   total: number
   /** Right answers in a row before this sentence (the combo). */
   streak: number
+  /** Tuxie is talking over the screen: hold the hesitation timer. */
+  paused?: boolean
   onDone: (ok: boolean) => void
 }
 
@@ -28,20 +30,20 @@ const flip = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 
 
 /**
  * One sentence in the new design (?look=new). Same flow as the classic round (useRound). The
- * sentence sits in its real setting (phone, team chat, email, interview); Tuxie stands at its
- * bottom corner and moves corner to corner as the moment changes: watching, hinting, pointing,
- * cheering or wincing at a miss.
+ * sentence sits in its real setting (phone, team chat, email, interview); Tuxie peeks over its top
+ * edge with his flippers on it, switching corners as the moment changes (watching, hinting,
+ * pointing, wincing) and jumping out in front of it when the answer is right.
  */
-export function RoundLook({ item, firstEver, index, total, streak, onDone }: Props) {
+export function RoundLook({ item, firstEver, index, total, streak, paused, onDone }: Props) {
   const { phase, tapped, words, inSpan, options, tapWord, looksGood, pick, clear } = useRound(item)
   const [hint, setHint] = useState(false)
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
-    if (phase.step !== 'spot') return
+    if (phase.step !== 'spot' || paused) return
     const t = setTimeout(() => setHint(true), HINT_DELAY_MS)
     return () => clearTimeout(t)
-  }, [phase.step])
+  }, [phase.step, paused])
 
   const next = () => {
     if (phase.step !== 'reveal' || leaving) return
@@ -102,7 +104,16 @@ export function RoundLook({ item, firstEver, index, total, streak, onDone }: Pro
             <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
           ))}
         </span>
-        <Combo n={combo} broke={phase.step === 'reveal' && !phase.ok && streak > 0} />
+        {(combo >= 2 || (phase.step === 'reveal' && !phase.ok && streak >= 2)) && (
+          <Combo n={combo} broke={phase.step === 'reveal' && !phase.ok} />
+        )}
+      </div>
+
+      <div className="lk-coach talk">
+        <Bubble say={`${item.id}.${say}`} className="lk-bubble">
+          {line}
+        </Bubble>
+        <Guide pose={pose} size={132} className="lk-guide" peek={!out} />
       </div>
 
       <div className="lk-table">
@@ -146,13 +157,6 @@ export function RoundLook({ item, firstEver, index, total, streak, onDone }: Pro
             )}
           </RichScene>
         </div>
-      </div>
-
-      <div className="lk-coach">
-        <Bubble say={`${item.id}.${say}`} className="lk-bubble">
-          {line}
-        </Bubble>
-        <Guide pose={pose} size={132} className="lk-guide" />
       </div>
 
       <div className="lk-actions">
