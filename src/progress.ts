@@ -1,4 +1,5 @@
 import type { Item, PatternId } from './items/types'
+import { playableThemes, themeOf, type Theme } from './themes'
 
 /** How a learner is doing on one grammar pattern. Kept on the device only. */
 export interface PatternStat {
@@ -118,4 +119,12 @@ export const PATTERN_NAMES: Record<PatternId, string> = {
   countable: 'Much, many, advice',
   'question-order': 'Question order',
   comparative: 'Bigger, more, than',
+}
+
+/** The next round stays in one scene of life; scenes take turns, round by round. */
+export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random): { theme: Theme | null; items: Item[] } {
+  const themes = playableThemes(bank)
+  if (!themes.length) return { theme: null, items: pickRound(bank, p, 5, rand) }
+  const theme = themes[p.rounds % themes.length]
+  return { theme, items: pickRound(bank.filter((i) => themeOf(i.context) === theme.id), p, 5, rand) }
 }

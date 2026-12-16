@@ -111,3 +111,29 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .waitlist small { color: var(--muted); }
 .waitlist small a { color: inherit; }
 .err { color: var(--bad) !important; }
+
+/* Scenes: the sentence drawn where it would really appear */
+.scene { border-radius: 16px; overflow: hidden; }
+.scene .sentence { font-size: 20px; }
+.chat { background: var(--bg); padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.chat-head { display: flex; align-items: center; gap: 8px; font-size: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.chat-avatar { width: 28px; height: 28px; border-radius: 99px; background: var(--card); display: grid; place-items: center; font-size: 15px; }
+.chat-bubble { align-self: flex-end; max-width: 94%; background: #dbe4ff; border-radius: 18px 18px 4px 18px; padding: 4px 8px; }
+@media (prefers-color-scheme: dark) { .chat-bubble { background: #26325c; } }
+.slack { border: 1px solid var(--line); }
+.slack-head { background: var(--ink); color: var(--bg); font-weight: 700; font-size: 13px; padding: 8px 12px; }
+.slack-msg { display: flex; gap: 10px; padding: 10px 12px 12px; }
+.slack-avatar { flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 800; display: grid; place-items: center; margin-top: 4px; }
+.slack-name { font-weight: 800; font-size: 14px; padding-left: 4px; }
+.slack-name small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.email { border: 1px solid var(--line); }
+.email-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.email-head b { color: var(--ink); }
+.email-body { padding: 8px 8px 12px; }
+.spoken { display: flex; flex-direction: column; gap: 8px; }
+.spoken-head { font-size: 13px; color: var(--muted); font-weight: 600; }
+.spoken-bubble { position: relative; border: 2px solid var(--line); border-radius: 18px; padding: 4px 8px; }
+.scene .sentence { gap: 0; line-height: 1.25; }
+.scene .word { min-height: 36px; padding: 4px 3px; }
+.chat-bubble { padding: 6px 8px; }
+.theme { font-size: 13px; font-weight: 700; color: var(--muted); }

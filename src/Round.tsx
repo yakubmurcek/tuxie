@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import type { ErrorItem, Item } from './items/types'
 import { spanOf, tokenize } from './items/validate'
 import { PATTERN_NAMES } from './progress'
+import { Scene } from './Scene'
+import type { Theme } from './themes'
 
 type Phase =
   | { step: 'spot' }
@@ -10,6 +12,7 @@ type Phase =
 
 interface Props {
   item: Item
+  theme?: Theme | null
   index: number
   total: number
   onDone: (ok: boolean) => void
@@ -24,7 +27,7 @@ function shuffle<T>(xs: T[]): T[] {
   return a
 }
 
-export function Round({ item, index, total, onDone }: Props) {
+export function Round({ item, theme, index, total, onDone }: Props) {
   const [phase, setPhase] = useState<Phase>({ step: 'spot' })
   const [tapped, setTapped] = useState<number | null>(null)
 
@@ -65,7 +68,11 @@ export function Round({ item, index, total, onDone }: Props) {
             <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
           ))}
         </span>
-        <span className="chip">{item.context}</span>
+        {theme && (
+          <span className="theme">
+            {theme.icon} {theme.title}
+          </span>
+        )}
       </div>
 
       <p className="prompt">
@@ -74,6 +81,7 @@ export function Round({ item, index, total, onDone }: Props) {
         {phase.step === 'reveal' && (phase.ok ? 'Nice.' : 'Not quite.')}
       </p>
 
+      <Scene context={item.context}>
       {phase.step === 'reveal' && item.kind === 'error' ? (
         <Fixed item={item} ok={phase.ok} />
       ) : (
@@ -92,6 +100,7 @@ export function Round({ item, index, total, onDone }: Props) {
           })}
         </p>
       )}
+      </Scene>
 
       {phase.step === 'spot' && (
         <button className="ghost" onClick={looksGood}>

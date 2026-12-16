@@ -7,15 +7,16 @@ import {
   daysThisWeek,
   finishRound,
   loadProgress,
-  pickRound,
+  pickThemedRound,
   recordAnswer,
   saveProgress,
   type Progress,
 } from './progress'
 import { Round } from './Round'
 import { Waitlist } from './Waitlist'
+import type { Theme } from './themes'
 
-type Screen = { name: 'home' } | { name: 'round'; items: Item[]; index: number; results: boolean[] } | { name: 'summary'; items: Item[]; results: boolean[] }
+type Screen = { name: 'home' } | { name: 'round'; theme: Theme | null; items: Item[]; index: number; results: boolean[] } | { name: 'summary'; items: Item[]; results: boolean[] }
 
 const WEEK_GOAL = 4
 
@@ -28,7 +29,7 @@ export default function App() {
     saveProgress(p)
   }
 
-  const start = () => setScreen({ name: 'round', items: pickRound(BANK, progress), index: 0, results: [] })
+  const start = () => setScreen({ name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] })
 
   if (screen.name === 'round') {
     const item = screen.items[screen.index]
@@ -38,6 +39,7 @@ export default function App() {
         <Round
           key={item.id}
           item={item}
+          theme={screen.theme}
           index={screen.index}
           total={screen.items.length}
           onDone={(ok) => {
