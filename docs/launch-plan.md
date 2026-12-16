@@ -12,7 +12,8 @@ Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `kno
 ## Before anything goes out (agent work)
 1. A trustworthy link (Beacon "trustworthy domain") with `?src=` tags per channel, so every visit is counted by source. Counting is live already.
 2. The success target is agreed (Beacon "success target"): 20 strangers who finish a round and come back on a later day, within 14 days.
-3. The offer text matches reality. The daily drill email is either built or no longer promised.
+3. Every team browser is excluded on the domain strangers get: open it once with `?team=1` on Jakub's Mac Chrome, iPhone and hal3000, and in every agent browser profile. The flag is per domain, so a new custom domain needs this again.
+4. The offer text matches reality. The daily drill email is either built or no longer promised.
 
 ## Channels, in order of expected strangers per hour of Jakub's time
 

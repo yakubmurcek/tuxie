@@ -17,6 +17,8 @@ export interface Progress {
   patterns: Partial<Record<PatternId, PatternStat>>
   /** ISO dates (yyyy-mm-dd) with at least one finished round, for the weekly goal. */
   days: string[]
+  /** When the first round was finished (ms since 1970), so a round just after midnight isn't a comeback. */
+  firstDoneAt?: number
 }
 
 const KEY = 'tuxie.progress.v1'
@@ -63,12 +65,19 @@ export function localDay(d = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-/** True exactly once per device: the finished round that adds the player's second day. This is the success target's count. */
-export const isComeback = (before: Progress, after: Progress) => before.days.length === 1 && after.days.length === 2
+/** A comeback needs a real gap, not one sitting across midnight. */
+export const COMEBACK_GAP_MS = 8 * 60 * 60 * 1000
+
+/**
+ * True at most once per device: the finished round that adds the player's second day, at least
+ * 8 hours after their first round. This is the success target's count.
+ */
+export const isComeback = (before: Progress, after: Progress, now = Date.now()) =>
+  before.days.length === 1 && after.days.length === 2 && now - (before.firstDoneAt ?? 0) >= COMEBACK_GAP_MS
 
 export function finishRound(p: Progress, today = new Date()): Progress {
   const day = localDay(today)
-  return { ...p, rounds: p.rounds + 1, days: p.days.includes(day) ? p.days : [...p.days, day].slice(-60) }
+  return { ...p, firstDoneAt: p.firstDoneAt ?? today.getTime(), rounds: p.rounds + 1, days: p.days.includes(day) ? p.days : [...p.days, day].slice(-60) }
 }
 
 /** Days with a finished round in the 7 days ending today (the "4 of 7 days" weekly goal). */

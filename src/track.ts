@@ -16,6 +16,8 @@ export interface AnswerStats {
 export const trackAnswer = (a: AnswerStats) => send({ e: 'answer', src: visitSource(), a })
 
 const SOURCE_KEY = 'tuxie.src'
+/** The first channel this device ever came from (a yes-once label, not an ID), so a comeback is credited to it. */
+const FIRST_SOURCE_KEY = 'tuxie.firstSrc'
 /** Set on Jakub's and the agents' own browsers by opening the app once with ?team=1 (?team=0 clears it). */
 const TEAM_KEY = 'tuxie.team'
 
@@ -36,11 +38,28 @@ export function visitSource(): string {
   if (isTeam()) return 'team'
   const params = new URLSearchParams(location.search)
   const fromUrl = params.get('src') ?? params.get('utm_source')
-  if (fromUrl) sessionStorage.setItem(SOURCE_KEY, fromUrl)
-  return sessionStorage.getItem(SOURCE_KEY) ?? ''
+  try {
+    if (fromUrl) {
+      sessionStorage.setItem(SOURCE_KEY, fromUrl)
+      if (!localStorage.getItem(FIRST_SOURCE_KEY)) localStorage.setItem(FIRST_SOURCE_KEY, fromUrl)
+    }
+    return sessionStorage.getItem(SOURCE_KEY) ?? ''
+  } catch {
+    return fromUrl ?? ''
+  }
 }
 
-export const track = (e: EventName) => send({ e, src: visitSource() })
+/** The channel that first brought this device; team browsers stay 'team'. */
+export function firstSource(): string {
+  if (isTeam()) return 'team'
+  try {
+    return localStorage.getItem(FIRST_SOURCE_KEY) ?? visitSource()
+  } catch {
+    return visitSource()
+  }
+}
+
+export const track = (e: EventName, src = visitSource()) => send({ e, src })
 
 function send(payload: object) {
   if (import.meta.env.DEV) return

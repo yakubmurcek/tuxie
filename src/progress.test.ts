@@ -18,8 +18,15 @@ describe('days and comebacks', () => {
     const sameDay = finishRound(day1, new Date(2027, 0, 5, 18))
     const day2 = finishRound(sameDay, new Date(2027, 0, 6, 9))
     const day3 = finishRound(day2, new Date(2027, 0, 7, 9))
-    expect(isComeback(day1, sameDay)).toBe(false)
-    expect(isComeback(sameDay, day2)).toBe(true)
-    expect(isComeback(day2, day3)).toBe(false)
+    const at = (d: number, h: number) => new Date(2027, 0, d, h).getTime()
+    expect(isComeback(day1, sameDay, at(5, 18))).toBe(false)
+    expect(isComeback(sameDay, day2, at(6, 9))).toBe(true)
+    expect(isComeback(day2, day3, at(7, 9))).toBe(false)
+  })
+
+  it('does not count one sitting across midnight as a comeback', () => {
+    const late = finishRound(emptyProgress(), new Date(2027, 0, 5, 23, 50))
+    const after = finishRound(late, new Date(2027, 0, 6, 0, 10))
+    expect(isComeback(late, after, new Date(2027, 0, 6, 0, 10).getTime())).toBe(false)
   })
 })

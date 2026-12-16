@@ -44,9 +44,8 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
   // Anonymous per-sentence stats: how it was answered and how long it took (sent once, on the final answer).
   const shownAt = useRef(0)
   // The first tap is kept per sentence for the tab, so a reload during the fix step still sends this answer.
-  const spotted = useRef<{ spot: AnswerStats['spot']; tapped: string; ms: number } | null>(
-    loadStep<{ spot: AnswerStats['spot']; tapped: string; ms: number } | null>(`${item.id}.spotted`, null),
-  )
+  const [restored] = useState(() => loadStep<{ spot: AnswerStats['spot']; tapped: string; ms: number } | null>(`${item.id}.spotted`, null))
+  const spotted = useRef(restored)
   useEffect(() => {
     shownAt.current = performance.now() - (spotted.current?.ms ?? 0)
   }, [])
@@ -54,6 +53,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
   const send = (picked: string, ok: boolean) => {
     const s = spotted.current
     if (s) trackAnswer({ item: item.id, spot: s.spot, tapped: s.tapped, picked, ok, msSpot: s.ms, msTotal: since() })
+    clearStep(`${item.id}.spotted`)
   }
   const onWord = (i: number) => {
     if (phase.step !== 'spot') return
@@ -88,7 +88,6 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
     const ok = phase.ok
     const go = () => {
       clear()
-      clearStep(`${item.id}.spotted`)
       onDone(ok)
     }
     if (reducedMotion()) return go()
