@@ -13,6 +13,7 @@ import {
   type Progress,
 } from './progress'
 import { Round } from './Round'
+import { track } from './track'
 import { Waitlist } from './Waitlist'
 import { loadScreen, saveScreen, type Screen } from './session'
 import { Tuxie } from './Tuxie'
@@ -52,12 +53,14 @@ export default function App() {
           onDone={(ok) => {
             let p = recordAnswer(progress, item, ok)
             const results = [...screen.results, ok]
+            if (screen.index === 0) track('round_start')
             if (screen.index + 1 < screen.items.length) {
               update(p)
               setScreen({ ...screen, index: screen.index + 1, results })
             } else {
               p = finishRound(p)
               update(p)
+              track('round_done')
               setScreen({ name: 'summary', items: screen.items, results })
             }
           }}

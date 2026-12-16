@@ -32,5 +32,9 @@ function devApi(): Plugin {
 export default defineConfig(({ mode }) => {
   // Server-side secrets (no VITE_ prefix) for the dev API; never sent to the browser bundle.
   Object.assign(process.env, loadEnv(mode, process.cwd(), 'SUPABASE_'))
-  return { plugins: [react(), devApi()] }
+  return {
+    plugins: [react(), devApi()],
+    // Helper worktrees live under .claude/; their tests are not this checkout's.
+    test: { exclude: ['**/node_modules/**', '.claude/**'] },
+  }
 })
