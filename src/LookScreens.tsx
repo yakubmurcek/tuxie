@@ -4,7 +4,6 @@ import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import type { Item } from './items/types'
 import { lineFor, summaryMoment } from './lines'
-import type { Look } from './look'
 import { PATTERN_NAMES, type Progress } from './progress'
 import { BlindSpots, CountUp, Week } from './Results'
 import { sceneOf } from './Scene'
@@ -18,7 +17,7 @@ const AUTO_CLOSE_MS = 3600
  * Tuxie steps in between two sentences: an exam tip, the halfway beat, or a word after two misses.
  * One tap anywhere closes it; tips and halfway also close by themselves so the round keeps moving.
  */
-export function CoachMoment({ look, moment, onClose }: { look: Look; moment: Interlude; onClose: () => void }) {
+export function CoachMoment({ moment, onClose }: { moment: Interlude; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     addEventListener('keydown', onKey)
@@ -45,7 +44,7 @@ export function CoachMoment({ look, moment, onClose }: { look: Look; moment: Int
         <Bubble say={moment.text} className="lk-bubble lk-moment-bubble">
           {moment.text}
         </Bubble>
-        <Guide pose={MOMENT_POSE[moment.kind]} size={look === 'c' ? 190 : 150} className="lk-moment-guide" />
+        <Guide pose={MOMENT_POSE[moment.kind]} size={150} className="lk-moment-guide" />
         {moment.kind === 'slump' ? (
           <button className="primary lk-moment-go" autoFocus onClick={onClose}>
             Keep going
@@ -58,15 +57,13 @@ export function CoachMoment({ look, moment, onClose }: { look: Look; moment: Int
   )
 }
 
-/** The round's end in the ?look= designs: Tuxie presents the score in exam terms, then the map. */
+/** The round's end: Tuxie presents the score in exam terms, then the map. */
 export function LookSummary({
-  look,
   items,
   results,
   progress,
   onAgain,
 }: {
-  look: Look
   items: Item[]
   results: boolean[]
   progress: Progress
@@ -74,37 +71,38 @@ export function LookSummary({
 }) {
   const score = results.filter(Boolean).length
   const best = results.reduce((acc, ok) => ({ run: ok ? acc.run + 1 : 0, max: Math.max(acc.max, ok ? acc.run + 1 : 0) }), { run: 0, max: 0 }).max
-  const pose: Pose = score === results.length ? 'cheer' : score >= results.length - 1 ? 'jump' : score >= 2 ? 'point' : 'watch'
+  const popped = score >= results.length - 1
+  const pose: Pose = score === results.length ? 'cheer' : popped ? 'jump' : 'watch'
   return (
     <>
-      <section className="lk-sum">
-        <div className="lk-sum-stage">
-          <Guide pose={pose} size={look === 'c' ? 170 : 132} className="lk-guide" />
+      <section className={`lk-sum ${popped ? 'popped' : ''}`}>
+        <div className="lk-sum-card">
+          <p className="lk-score" aria-label={`${score} of ${results.length} right`}>
+            <CountUp to={score} />
+            <span>/{results.length}</span>
+          </p>
+          <p className="combo hot lk-best">
+            <Icon name="crystal" size={18} /> Best run <b>×{best}</b>
+          </p>
+          <ol className="lk-results">
+            {items.map((it, i) => (
+              <li key={it.id} className={results[i] ? 'ok' : 'no'} style={{ '--n': i } as React.CSSProperties}>
+                <span className="lk-res-mark">
+                  <Icon name={results[i] ? 'check' : 'cross'} size={16} label={results[i] ? 'right' : 'missed'} />
+                </span>
+                <b>{PATTERN_NAMES[it.pattern]}</b>
+                <small>{sceneOf(it.context).who}</small>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="lk-coach">
           <Bubble say="summary" className="lk-bubble">
             <b className="bubble-react">{lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join())}</b>
             <span className="bubble-rule">{examLine(items, results)}</span>
           </Bubble>
+          <Guide pose={pose} size={132} className="lk-guide" />
         </div>
-        <p className="lk-score" aria-label={`${score} of ${results.length} right`}>
-          <CountUp to={score} />
-          <span>/{results.length}</span>
-        </p>
-        {look === 'b' && (
-          <p className="combo hot lk-best">
-            <Icon name="crystal" size={20} /> Best run <b>×{best}</b>
-          </p>
-        )}
-        <ol className="lk-results">
-          {items.map((it, i) => (
-            <li key={it.id} className={results[i] ? 'ok' : 'no'} style={{ '--n': i } as React.CSSProperties}>
-              <span className="lk-res-mark">
-                <Icon name={results[i] ? 'check' : 'cross'} size={18} label={results[i] ? 'right' : 'missed'} />
-              </span>
-              <b>{PATTERN_NAMES[it.pattern]}</b>
-              <small>{sceneOf(it.context).who}</small>
-            </li>
-          ))}
-        </ol>
         <button className="primary wide" onClick={onAgain}>
           Another 5
         </button>

@@ -8,7 +8,15 @@ const EXIT_MS = 200
  * Tuxie as the guide: when his pose changes, the old pose plays its exit move, then the new one
  * plays its entrance (each pose has its own pair in CSS). Reduced motion swaps instantly.
  */
-export function Guide({ pose, size = 120, className = '' }: { pose: Pose; size?: number; className?: string }) {
+export function Guide({
+  pose,
+  size = 120,
+  className = '',
+}: {
+  pose: Pose
+  size?: number
+  className?: string
+}) {
   const [shown, setShown] = useState(pose)
   const leaving = pose !== shown
   useEffect(() => {
@@ -22,7 +30,6 @@ export function Guide({ pose, size = 120, className = '' }: { pose: Pose; size?:
       <div className={`guide-body pose-${shown} ${leaving ? 'out' : 'in'}`} key={shown}>
         <Tuxie mood={shown} posed size={size} />
       </div>
-      <span className="guide-shadow" />
     </div>
   )
 }

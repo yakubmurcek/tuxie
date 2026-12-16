@@ -4,7 +4,7 @@ import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import type { ErrorItem, Item } from './items/types'
 import { lineFor } from './lines'
-import { reducedMotion, type Look } from './look'
+import { reducedMotion } from './look'
 import { PATTERN_NAMES } from './progress'
 import { RichScene } from './Scene'
 import type { Pose } from './Tuxie'
@@ -14,7 +14,6 @@ const CONFETTI = Array.from({ length: 14 }, (_, i) => i)
 const LEAVE_MS = 360
 
 interface Props {
-  look: Look
   item: Item
   firstEver?: boolean
   index: number
@@ -28,10 +27,12 @@ interface Props {
 const flip = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 2 === 0
 
 /**
- * One sentence in the ?look= designs. Same flow as the classic round (useRound), drawn around
- * Tuxie: he watches, points, hints when the player hesitates, reacts, then explains the rule.
+ * One sentence in the new design (?look=new). Same flow as the classic round (useRound). The
+ * sentence sits in its real setting (phone, team chat, email, interview); Tuxie stands at its
+ * bottom corner and moves corner to corner as the moment changes: watching, hinting, pointing,
+ * cheering or wincing at a miss.
  */
-export function RoundLook({ look, item, firstEver, index, total, streak, onDone }: Props) {
+export function RoundLook({ item, firstEver, index, total, streak, onDone }: Props) {
   const { phase, tapped, words, inSpan, options, tapWord, looksGood, pick, clear } = useRound(item)
   const [hint, setHint] = useState(false)
   const [leaving, setLeaving] = useState(false)
@@ -69,9 +70,13 @@ export function RoundLook({ look, item, firstEver, index, total, streak, onDone 
           : flip(item.id)
             ? 'wince'
             : 'think'
+  // Which bottom corner of the scene he peeks from; he moves between moments so he never feels parked.
+  const side: 'left' | 'right' =
+    phase.step === 'spot' ? (hinting ? 'left' : 'right') : phase.step === 'fix' ? 'left' : phase.ok ? 'right' : 'left'
+  const out = phase.step === 'reveal' && phase.ok
 
   let say: string
-  let line
+  let line: string
   if (phase.step === 'spot') {
     say = hinting ? 'hint' : 'spot'
     line = hinting ? hintFor(item) : lineFor(firstEver ? 'first' : streak >= 2 ? 'spotStreak' : 'spot', item.id)
@@ -80,13 +85,7 @@ export function RoundLook({ look, item, firstEver, index, total, streak, onDone 
     line = lineFor(phase.foundIt ? 'found' : 'missed', item.id)
   } else {
     say = phase.ok ? 'right' : 'wrong'
-    const moment = item.kind === 'clean' ? (phase.ok ? 'cleanRight' : 'cleanWrong') : phase.ok ? 'right' : 'wrong'
-    line = (
-      <>
-        <b className="bubble-react">{lineFor(moment, item.id)}</b>
-        <span className="bubble-rule">{item.rule}</span>
-      </>
-    )
+    line = lineFor(item.kind === 'clean' ? (phase.ok ? 'cleanRight' : 'cleanWrong') : phase.ok ? 'right' : 'wrong', item.id)
   }
 
   const result = phase.step === 'reveal' ? (phase.ok ? 'is-right' : 'is-wrong') : ''
@@ -95,7 +94,7 @@ export function RoundLook({ look, item, firstEver, index, total, streak, onDone 
 
   return (
     <div
-      className={`lk-round step-${phase.step} ${result} ${hinting ? 'hinting' : ''} ${leaving ? 'leaving' : ''}`}
+      className={`lk-round step-${phase.step} ${result} side-${side} ${out ? 'popped' : ''} ${hinting ? 'hinting' : ''} ${leaving ? 'leaving' : ''}`}
     >
       <div className="meta lk-hud">
         <span className="dots" aria-label={`Sentence ${index + 1} of ${total}`}>
@@ -103,24 +102,10 @@ export function RoundLook({ look, item, firstEver, index, total, streak, onDone 
             <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
           ))}
         </span>
-        {look === 'b' && <Combo n={combo} broke={phase.step === 'reveal' && !phase.ok && streak > 0} />}
-      </div>
-
-      <div className="lk-coach">
-        <Guide pose={pose} size={look === 'c' ? 150 : look === 'b' ? 124 : 124} className="lk-guide" />
-        <Bubble say={`${item.id}.${say}`} className="lk-bubble">
-          {line}
-        </Bubble>
+        <Combo n={combo} broke={phase.step === 'reveal' && !phase.ok && streak > 0} />
       </div>
 
       <div className="lk-table">
-        {look === 'a' && (
-          <div className="lk-deck" aria-hidden>
-            {Array.from({ length: Math.min(3, total - index - 1) }, (_, i) => (
-              <i key={i} style={{ '--k': i + 1 } as React.CSSProperties} />
-            ))}
-          </div>
-        )}
         <div className="lk-card" key={item.id}>
           {phase.step === 'reveal' && phase.ok && (
             <div className="lk-confetti" aria-hidden>
@@ -163,6 +148,13 @@ export function RoundLook({ look, item, firstEver, index, total, streak, onDone 
         </div>
       </div>
 
+      <div className="lk-coach">
+        <Bubble say={`${item.id}.${say}`} className="lk-bubble">
+          {line}
+        </Bubble>
+        <Guide pose={pose} size={132} className="lk-guide" />
+      </div>
+
       <div className="lk-actions">
         {phase.step === 'spot' && (
           <button className="ghost lk-ok" onClick={looksGood}>
@@ -181,6 +173,7 @@ export function RoundLook({ look, item, firstEver, index, total, streak, onDone 
         {phase.step === 'reveal' && (
           <div className={`lk-reveal ${phase.ok ? 'good' : 'bad'}`}>
             <span className="tag">{PATTERN_NAMES[item.pattern]}</span>
+            <p className="lk-rule">{item.rule}</p>
             {item.kind === 'error' && phase.picked && phase.picked !== item.fix && (
               <p className="yours">
                 You picked <s>{phase.picked}</s>
@@ -227,7 +220,7 @@ function KnockFix({ item, ok }: { item: ErrorItem; ok: boolean }) {
   )
 }
 
-/** Look b: right answers in a row, as ice crystals that fill up; a miss cracks them. */
+/** Right answers in a row, shown next to the progress bar; it pops on a hit and cracks on a miss. */
 function Combo({ n, broke }: { n: number; broke: boolean }) {
   return (
     <span className={`combo ${broke ? 'broke' : ''} ${n >= 2 ? 'hot' : ''}`} aria-label={`${n} in a row`} key={n}>

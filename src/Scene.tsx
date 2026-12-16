@@ -95,9 +95,10 @@ function subjectFor(who: string) {
 }
 
 /**
- * The ?look= variants draw each setting so it reads as the real thing at a glance: a phone
- * messaging screen, a team-chat window, an email being written, or a line said across a desk or
- * a shop counter. Decorative chrome is hidden from screen readers; the sentence stays readable.
+ * Each setting drawn so it reads as the real thing at a glance: a phone chat, a team-chat window,
+ * an email being written, or an answer given across an interview desk or a shop counter. The
+ * chrome is muted decoration only: no inputs, send buttons, back arrows or mic icons, because
+ * nothing but the words and the answer buttons can be tapped.
  */
 export function RichScene({ context, children }: { context: string; children: ReactNode }) {
   const s = sceneOf(context)
@@ -106,30 +107,18 @@ export function RichScene({ context, children }: { context: string; children: Re
     return (
       <div className="rs rs-mail">
         <div className="rs-mail-bar" aria-hidden>
-          <Icon name="cross" size={18} />
-          <b>New message</b>
-          <span className="rs-send-btn">
-            <Icon name="send" size={16} />
-          </span>
+          <Icon name="mail" size={16} />
+          New email
         </div>
         <div className="rs-field">
           <span>To</span>
-          <span className="rs-chip">
-            <span className="rs-avatar xs" aria-hidden>
-              {initial(s.who)}
-            </span>
-            {s.who}
-          </span>
+          <b>{s.who}</b>
         </div>
         <div className="rs-field">
           <span>Subject</span>
           <b>{subjectFor(s.who)}</b>
         </div>
         <div className="rs-mail-body">{children}</div>
-        <div className="rs-mail-tools" aria-hidden>
-          <Icon name="clip" size={18} />
-          <Icon name="more" size={18} />
-        </div>
       </div>
     )
 
@@ -145,18 +134,12 @@ export function RichScene({ context, children }: { context: string; children: Re
         <div className="rs-team-body">
           <div className="rs-rail" aria-hidden>
             <span className="rs-ws">T</span>
-            <span className="on">
-              <Icon name="hash" size={16} />
-            </span>
-            <span>
-              <Icon name="hash" size={16} />
-            </span>
-            <span>
-              <Icon name="smile" size={16} />
-            </span>
+            <i />
+            <i />
+            <i />
           </div>
           <div className="rs-channel">
-            <div className="rs-channel-head">
+            <div className="rs-channel-head" aria-hidden>
               <b>
                 <Icon name="hash" size={14} />
                 team
@@ -174,10 +157,6 @@ export function RichScene({ context, children }: { context: string; children: Re
                 {children}
               </div>
             </div>
-            <div className="rs-compose" aria-hidden>
-              <span>Message #team</span>
-              <Icon name="send" size={16} />
-            </div>
           </div>
         </div>
       </div>
@@ -192,10 +171,10 @@ export function RichScene({ context, children }: { context: string; children: Re
           <span className="rs-plate">{interview ? 'Interviewer' : 'Shop assistant'}</span>
         </div>
         <div className="rs-you">
-          <span className="rs-you-tag" aria-hidden>
-            <Icon name="mic" size={14} /> You say
-          </span>
           <div className="rs-said">{children}</div>
+          <span className="rs-you-tag" aria-hidden>
+            You
+          </span>
         </div>
       </div>
     )
@@ -213,14 +192,10 @@ export function RichScene({ context, children }: { context: string; children: Re
         </span>
       </div>
       <div className="rs-phone-head">
-        <Icon name="back" size={20} />
         <span className="rs-avatar" aria-hidden>
           {initial(s.who)}
         </span>
-        <span className="rs-who">
-          <b>{s.who}</b>
-          <small aria-hidden>online</small>
-        </span>
+        <b>{s.who}</b>
       </div>
       <div className="rs-thread">
         <span className="rs-day" aria-hidden>
@@ -231,12 +206,6 @@ export function RichScene({ context, children }: { context: string; children: Re
           Delivered
         </span>
       </div>
-      <div className="rs-compose" aria-hidden>
-        <span>Message</span>
-        <span className="rs-send">
-          <Icon name="send" size={16} />
-        </span>
-      </div>
     </div>
   )
 }
@@ -244,7 +213,7 @@ export function RichScene({ context, children }: { context: string; children: Re
 /** The person you are talking to, across an interview desk or a shop counter. */
 function Listener({ interview }: { interview: boolean }) {
   return (
-    <svg className="rs-listener" viewBox="0 0 320 128" preserveAspectRatio="xMidYMax meet" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <svg className="rs-listener" viewBox="0 24 320 104" preserveAspectRatio="xMidYMax meet" fill="none" strokeLinecap="round" strokeLinejoin="round">
       {interview ? (
         <>
           {/* window and wall clock behind the interviewer */}

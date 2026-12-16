@@ -43,6 +43,13 @@ describe('hintFor', () => {
 
 describe('examLine', () => {
   it('counts only caught slips, not clean sentences', () =>
-    expect(examLine([error, error, clean], [true, false, true])).toBe('1 of 2 slips spotted that an examiner would have marked.'))
+    expect(examLine([error, error, clean], [true, false, true])).toBe('1 of 2 slips an examiner would mark: caught.'))
   it('celebrates a clean sweep', () => expect(examLine([error, error, clean], [true, true, false])).toMatch(/^All 2 slips/))
+})
+
+describe('line length', () => {
+  it('keeps every Tuxie line short enough for one or two bubble lines', async () => {
+    const { LINES } = await import('./lines')
+    for (const l of Object.values(LINES).flat()) expect(l.length, l).toBeLessThanOrEqual(46)
+  })
 })

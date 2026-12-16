@@ -19,46 +19,26 @@ export type Moment =
   | 'sumLow'
 
 export const LINES: Record<Moment, string[]> = {
-  first: [
-    'B2 First coming up? Find the slip an examiner would mark.',
-    "I'm Tuxie, your exam coach. Find the slip an examiner would mark.",
-  ],
+  first: ['Spot the slip an examiner would mark.', 'B2 First practice. Find the slip.'],
   spot: [
-    'Read it like an examiner. Tap the slip.',
-    "One of these words would cost you a mark. Or it's fine. You decide.",
-    'Something sneaky in here? Tap it, or say it looks good.',
-    'Slow eyes, quick finger. Where is it?',
-    "Every slip you catch here is one an examiner won't.",
-    "Trust your ear. What sounds off?",
+    'Read it like an examiner.',
+    'One word here could cost a mark.',
+    'Slip, or all fine? You decide.',
+    'Slow eyes, quick finger.',
+    'Trust your ear. What sounds off?',
+    'Every slip you catch here counts.',
   ],
-  spotStreak: [
-    "You're on a roll. Don't let this one fool you.",
-    'Nice run. Keep the examiner hat on.',
-    'Hot streak. This one is a little sneakier.',
-  ],
-  found: ['Got it. Now pick the fix.', 'Sharp eyes. Which word goes there?', "That's the one. Now fix it.", 'Spotted. Swap it for the right word.'],
-  missed: [
-    "Close, but it's hiding here. Pick the fix.",
-    'Sneaky one. The slip is here. Fix it.',
-    "Not that word. It's this one. Which fix?",
-  ],
-  right: ['Yes! Exactly right.', 'Clean fix. Examiner happy.', "That's a mark saved.", 'Lovely. Text-book.', 'Nailed it.'],
-  wrong: [
-    "Ouch. Happens to everyone. Here's the trick:",
-    'Not quite. Remember this one:',
-    "Easy to miss. Here's the rule:",
-    'Hmm, nearly. Look:',
-  ],
-  cleanRight: ['Right, nothing to fix. Good nerves.', 'Correct, it was fine. Not every sentence is a trap.', 'Spot on. That one was clean.'],
-  cleanWrong: [
-    'Trick question: this one was already fine.',
-    'Careful, that word was correct. The sentence was fine.',
-    "Gotcha. Nothing wrong here. Don't over-correct on the day.",
-  ],
-  sumPerfect: ['Five out of five. The examiner has nothing on you.', 'Perfect round. I might need a harder job.'],
-  sumGood: ['Strong round. One more and those slips are history.', 'Really solid. Let’s go after the last blind spot.'],
-  sumOk: ['Good practice. The red ones are where your marks are hiding.', 'Halfway there. Each round makes these stick.'],
-  sumLow: ["Tough round, and that's fine. This is where the learning happens.", 'Every slip you see here is one you won’t make on the day.'],
+  spotStreak: ["You're on a roll. Stay sharp.", 'Nice run. Examiner hat on.', 'Hot streak. This one is sneakier.'],
+  found: ['Got it. Now pick the fix.', 'Sharp eyes. Which word goes there?', "That's the one. Fix it."],
+  missed: ["It's hiding here. Pick the fix.", 'Sneaky one. Fix this word.', 'Not that word. This one.'],
+  right: ['Yes! Exactly right.', 'Clean fix. Mark saved.', "That's a mark saved.", 'Nailed it.', 'Text-book.'],
+  wrong: ['Ouch. Happens to everyone.', 'Not quite. Remember this one.', 'Easy to miss. Here’s the trick.', 'Nearly. Look below.'],
+  cleanRight: ['Right, nothing to fix.', 'Correct. Not every line is a trap.', 'Spot on. That one was clean.'],
+  cleanWrong: ['Trick question: it was fine.', 'That word was correct.', "Don't over-correct on the day."],
+  sumPerfect: ['Five out of five!', 'Perfect round. Examiner-proof.'],
+  sumGood: ['Strong round.', 'Really solid. One blind spot left.'],
+  sumOk: ['Good practice.', 'Halfway there. Keep at it.'],
+  sumLow: ["Tough round. That's how it sticks.", 'Every slip seen is one less on the day.'],
 }
 
 const last = new Map<string, number>()
@@ -94,10 +74,3 @@ export function summaryMoment(score: number, total: number): Moment {
   return 'sumLow'
 }
 
-/** The classic look's summary title. */
-export function cheerFor(score: number, total: number) {
-  if (score === total) return 'Perfect round!'
-  if (score >= total - 1) return 'Great round!'
-  if (score >= total / 2) return 'Nice work!'
-  return 'Good practice!'
-}

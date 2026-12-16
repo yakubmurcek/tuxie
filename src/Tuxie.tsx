@@ -19,7 +19,7 @@ const EYES: Record<Mood | Pose, Eyes> = {
 /**
  * Tuxie the penguin, drawn inline so it costs no request. The mood only changes the face and
  * which CSS animation runs (hop, droop, cheer); it is decoration, hidden from screen readers.
- * With `posed`, the flippers sit on top of the body so he can point, cover his eyes or hold his chin.
+ * With `posed`, it draws the guide (SlimTuxie) in one of the six poses instead.
  */
 export function Tuxie({
   mood = 'idle',
@@ -32,6 +32,7 @@ export function Tuxie({
   className?: string
   posed?: boolean
 }) {
+  if (posed) return <SlimTuxie pose={mood as Pose} size={size} className={className} />
   const eyes = EYES[mood]
   const smiling = eyes === 'happy'
   const wings = (
@@ -48,7 +49,7 @@ export function Tuxie({
   const [dx, dy] = eyes === 'look' ? [-3, 2] : eyes === 'up' ? [2, -3] : [0, 0]
   return (
     <svg
-      className={`tuxie ${mood} ${posed ? 'posed' : ''} ${className}`}
+      className={`tuxie ${mood} ${className}`}
       width={size}
       height={size}
       viewBox="0 0 120 120"
@@ -58,7 +59,7 @@ export function Tuxie({
       <g className="tx-body">
         <ellipse className="tx-foot" cx="45" cy="110" rx="13" ry="6" />
         <ellipse className="tx-foot" cx="75" cy="110" rx="13" ry="6" />
-        {!posed && wings}
+        {wings}
         <ellipse className="tx-coat" cx="60" cy="64" rx="40" ry="46" />
         <path className="tx-tuft" d="M54 20 Q58 8 66 14 Q61 15 60 21Z" />
         <ellipse className="tx-belly" cx="60" cy="78" rx="27" ry="29" />
@@ -89,11 +90,6 @@ export function Tuxie({
             <path d="M79 45 L67 40" />
           </g>
         )}
-        {mood === 'think' && posed && (
-          <g className="tx-brows">
-            <path d="M42 41 Q47 37 53 40" />
-          </g>
-        )}
         {(smiling || mood === 'wince') && (
           <g className="tx-cheeks">
             <ellipse cx="39" cy="62" rx="5" ry="3.2" />
@@ -112,7 +108,74 @@ export function Tuxie({
         />
         <path className="tx-scarf" d="M26 74 Q60 88 94 74 L95 83 Q60 98 25 83Z" />
         <path className="tx-scarf tx-scarf-tail" d="M76 86 L88 84 L90 102 L79 100Z" />
-        {posed && wings}
+      </g>
+    </svg>
+  )
+}
+
+/**
+ * The guide's drawing: a slimmer, egg-shaped Tuxie with crisp flat shapes. Flippers sit on top of
+ * the body (so he can point, cover his eyes or hold his chin) and rotate from the shoulder in CSS.
+ */
+function SlimTuxie({ pose, size, className }: { pose: Pose; size: number; className: string }) {
+  const eyes = EYES[pose]
+  const [dx, dy] = eyes === 'look' ? [-2.5, 1.5] : eyes === 'up' ? [2, -2.5] : [0, 0]
+  const open = pose === 'cheer' || pose === 'jump'
+  return (
+    <svg className={`tuxie posed slim ${pose} ${className}`} width={size} height={size} viewBox="0 0 120 120" aria-hidden focusable="false">
+      <g className="tx-body">
+        <ellipse className="tx-foot" cx="49" cy="114" rx="10" ry="4.5" />
+        <ellipse className="tx-foot" cx="71" cy="114" rx="10" ry="4.5" />
+        <path className="tx-coat" d="M60 8C82 8 92 32 92 60C92 92 80 113 60 113C40 113 28 92 28 60C28 32 38 8 60 8Z" />
+        <path className="tx-tuft" d="M56 10Q59 1 66 5Q61 6 61 11Z" />
+        <ellipse className="tx-belly" cx="60" cy="82" rx="21" ry="27" />
+        <circle className="tx-belly" cx="49" cy="44" r="13" />
+        <circle className="tx-belly" cx="71" cy="44" r="13" />
+        <ellipse className="tx-belly" cx="60" cy="56" rx="19" ry="11" />
+        {eyes === 'happy' ? (
+          <g className="tx-eyes-happy">
+            <path d="M45 47Q50 41 55 47" />
+            <path d="M65 47Q70 41 75 47" />
+          </g>
+        ) : eyes === 'squeeze' ? (
+          <g className="tx-eyes-happy">
+            <path d="M46 42L53 46L46 50" />
+            <path d="M74 42L67 46L74 50" />
+          </g>
+        ) : (
+          <g className="tx-eyes">
+            <circle cx={50 + dx} cy={45 + dy} r="5.2" />
+            <circle cx={70 + dx} cy={45 + dy} r="5.2" />
+            <circle className="tx-glint" cx={51.8 + dx} cy={43.2 + dy} r="1.7" />
+            <circle className="tx-glint" cx={71.8 + dx} cy={43.2 + dy} r="1.7" />
+          </g>
+        )}
+        {pose === 'wince' && (
+          <g className="tx-brows">
+            <path d="M45 37L54 34" />
+            <path d="M75 37L66 34" />
+          </g>
+        )}
+        {pose === 'think' && (
+          <g className="tx-brows">
+            <path d="M46 36Q50 33 55 35" />
+          </g>
+        )}
+        {(open || pose === 'wince') && (
+          <g className="tx-cheeks">
+            <ellipse cx="43" cy="55" rx="3.6" ry="2.4" />
+            <ellipse cx="77" cy="55" rx="3.6" ry="2.4" />
+          </g>
+        )}
+        <path className="tx-beak" d={open ? 'M53 54Q60 51 67 54Q60 66 53 54Z' : 'M54 55Q60 51.5 66 55Q60 61 54 55Z'} />
+        <path className="tx-scarf" d="M30 66Q60 78 90 66L90.5 73Q60 86 29.5 73Z" />
+        <path className="tx-scarf tx-scarf-tail" d="M72 77L81 75L83 90L74 89Z" />
+        <g className="tx-wing tx-wing-l">
+          <ellipse cx="27" cy="74" rx="6.5" ry="18" transform="rotate(14 27 74)" />
+        </g>
+        <g className="tx-wing tx-wing-r">
+          <ellipse cx="93" cy="74" rx="6.5" ry="18" transform="rotate(-14 93 74)" />
+        </g>
       </g>
     </svg>
   )
