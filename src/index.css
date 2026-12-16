@@ -1,5 +1,7 @@
 /* ───────────── Tokens ───────────── */
 :root {
+  --speech: #fff4d6;
+  --speech-ink: #4a3500;
   --bg: #f1f4ff;
   --bg-2: #e9e4ff;
   --card: #ffffff;
@@ -37,6 +39,7 @@
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
+  :root { --speech: #3a2f12; --speech-ink: #ffe7a6; }
   :root {
     --bg: #0a0f27;
     --bg-2: #1a1145;
@@ -250,20 +253,25 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .play > .ghost.dock, .play > .pills { margin-top: auto; }
 .reveal > .primary.dock { margin-top: auto; }
 .play { animation: slide-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
-.coach { display: flex; align-items: center; gap: 8px; margin-bottom: -4px; }
+.coach { display: flex; align-items: flex-end; gap: 4px; margin: 4px 0 -2px; padding-inline: 2px; }
 .coach .tuxie { flex: none; }
 .prompt {
   position: relative;
-  margin: 0;
-  background: var(--card-2);
-  border: 2px solid var(--line);
-  border-radius: 18px 18px 18px 6px;
+  margin: 0 0 14px 10px;
+  background: var(--speech);
+  color: var(--speech-ink);
+  border: 0;
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 20px 20px 20px 4px;
   padding: 10px 14px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.35;
   animation: pop-in 0.35s ease-out both;
 }
+.prompt::before { content: ''; position: absolute; left: -9px; bottom: 6px; border: 9px solid transparent; border-right-color: var(--speech); border-left: 0; }
+.is-right .prompt::before { border-right-color: var(--good-bg); }
+.is-wrong .prompt::before { border-right-color: var(--bad-bg); }
 .is-right .prompt { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 35%, transparent); color: var(--good); font-family: var(--display); font-size: 19px; font-weight: 900; }
 .is-wrong .prompt { background: var(--bad-bg); border-color: color-mix(in srgb, var(--bad) 35%, transparent); color: var(--bad); font-family: var(--display); font-size: 19px; font-weight: 900; }
 
@@ -618,3 +626,29 @@ header { display: flex; justify-content: space-between; align-items: center; pad
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }
 }
+
+/* ───────────── Round setting: each theme has its own world behind the cards ───────────── */
+main.in-work { --scene-a: #dfe7f3; --scene-b: #c9d6ea; }
+main.in-friends { --scene-a: #ffe3ef; --scene-b: #ffd6bf; }
+main.in-home { --scene-a: #f4ead9; --scene-b: #e5f0dc; }
+main.in-out { --scene-a: #d9f1fb; --scene-b: #fff0c9; }
+@media (prefers-color-scheme: dark) {
+  main.in-work { --scene-a: #17233a; --scene-b: #1d2b45; }
+  main.in-friends { --scene-a: #34172a; --scene-b: #3a2216; }
+  main.in-home { --scene-a: #2e2516; --scene-b: #1c2a1a; }
+  main.in-out { --scene-a: #0f2c38; --scene-b: #33290f; }
+}
+main[class^='in-'] { position: relative; isolation: isolate; }
+main[class^='in-']::before {
+  content: ''; position: fixed; inset: 0; z-index: -2;
+  background: linear-gradient(160deg, var(--scene-a), var(--scene-b));
+}
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.backdrop span {
+  position: absolute; font-size: 54px; opacity: 0.22;
+  left: calc(4% + mod(var(--i) * 37%, 84%)); top: calc(30% + var(--i) * 11%);
+  transform: rotate(calc(-14deg + var(--i) * 9deg));
+  animation: drift 9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.4s);
+}
+@keyframes drift { to { translate: 0 -14px; rotate: 4deg; } }
+@media (prefers-reduced-motion: reduce) { .backdrop span { animation: none; } }

@@ -46,7 +46,7 @@ function stableShuffle<T>(xs: T[], seed: string): T[] {
   return a
 }
 
-export function Round({ item, theme, firstEver, index, total, onDone }: Props) {
+export function Round({ item, firstEver, index, total, onDone }: Props) {
   const [phase, setPhase] = useState<Phase>(() => loadStep(item.id, { step: 'spot' } as Phase))
   const [tapped, setTapped] = useState<number | null>(() => loadStep<number | null>(`${item.id}.tap`, null))
   useEffect(() => saveStep(item.id, phase), [item.id, phase])
@@ -98,23 +98,20 @@ export function Round({ item, theme, firstEver, index, total, onDone }: Props) {
             <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
           ))}
         </span>
-        {theme && (
-          <span className="theme">
-            {theme.icon} {theme.title}
-          </span>
-        )}
       </div>
 
+    <div className={`coach ${result}`} aria-live="polite">
+      <Tuxie mood={mood} size={56} key={mood} />
+    <p className="prompt speech">
+      {phase.step === 'spot' &&
+        (firstEver
+          ? 'B2 First coming up? Find the slip an examiner would mark.'
+            : 'Tap the mistake, or say it looks good.')}
+      {phase.step === 'fix' && (phase.foundIt ? 'Found it. Now fix it:' : 'The mistake is here. Fix it:')}
+      {phase.step === 'reveal' && (phase.ok ? 'Nice.' : 'Not quite.')}
+    </p>
+    </div>
     <div className={`card play ${result}`} key={item.id}>
-      <div className="coach">
-        <Tuxie mood={mood} size={56} key={mood} />
-      <p className="prompt">
-        {phase.step === 'spot' &&
-          (firstEver ? 'B2 First coming up? Tap the slip an examiner would mark, or say it looks good.' : 'Tap the mistake, or say it looks good.')}
-        {phase.step === 'fix' && (phase.foundIt ? 'Found it. Now fix it:' : 'The mistake is here. Fix it:')}
-        {phase.step === 'reveal' && (phase.ok ? 'Nice.' : 'Not quite.')}
-      </p>
-      </div>
 
       {phase.step === 'reveal' && phase.ok && (
         <div className="confetti" aria-hidden>

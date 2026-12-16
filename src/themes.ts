@@ -7,10 +7,10 @@ export interface Theme {
 }
 
 export const THEMES: Theme[] = [
-  { id: 'work', title: 'Work day', icon: '💼' },
-  { id: 'friends', title: 'With friends', icon: '💬' },
-  { id: 'home', title: 'At home', icon: '🏠' },
-  { id: 'out', title: 'Out and about', icon: '✈️' },
+  { id: 'work', title: 'Work messages', icon: '💼' },
+  { id: 'friends', title: 'Chats with friends', icon: '💬' },
+  { id: 'home', title: 'Home and flat', icon: '🏠' },
+  { id: 'out', title: 'Travel and shopping', icon: '✈️' },
 ]
 
 /** Which scene of life an item's context belongs to, so a round can stay in one scene. */

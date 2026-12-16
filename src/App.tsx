@@ -40,9 +40,9 @@ export default function App() {
   if (screen.name === 'round') {
     const item = screen.items[screen.index]
     return (
-      <main>
-        <Header />
-        <Round
+      <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
+        {screen.theme && <Backdrop theme={screen.theme.id} />}
+                <Round
           key={item.id}
           item={item}
           theme={screen.theme}
@@ -237,4 +237,23 @@ function CountUp({ to }: { to: number }) {
     return () => clearTimeout(t)
   }, [n, to])
   return <span className="count">{n}</span>
+}
+
+/** The round's setting drawn behind the cards, so the theme is felt, not labelled. */
+const BACKDROPS: Record<string, string[]> = {
+  work: ['💻', '☕', '📎', '📊', '🗂️', '🖊️'],
+  friends: ['🍕', '🎉', '📱', '🎧', '🍿', '⚽'],
+  home: ['🛋️', '🪴', '🔑', '🧺', '🕯️', '🍳'],
+  out: ['✈️', '🧳', '🗺️', '🎟️', '🛍️', '🏨'],
+}
+function Backdrop({ theme }: { theme: string }) {
+  return (
+    <div className="backdrop" aria-hidden>
+      {(BACKDROPS[theme] ?? []).map((e, i) => (
+        <span key={i} style={{ '--i': i } as React.CSSProperties}>
+          {e}
+        </span>
+      ))}
+    </div>
+  )
 }
