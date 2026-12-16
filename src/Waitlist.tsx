@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Tuxie } from './Tuxie'
 
 /** Version of the notice shown next to the form; stored with each sign-up as proof of what they agreed to. */
 export const NOTICE_VERSION = '2026-12-16'
@@ -31,6 +32,7 @@ export function Waitlist() {
   if (state === 'done')
     return (
       <div className="waitlist done">
+        <Tuxie mood="cheer" size={56} className="wl-tux" />
         <b>You're on the list. 🎉</b>
         <p>We'll email you when new rounds and the app are ready.</p>
       </div>
@@ -38,6 +40,8 @@ export function Waitlist() {
 
   return (
     <form className="waitlist" onSubmit={submit}>
+      <Tuxie mood="happy" size={56} className="wl-tux" />
+      <span className="wl-kicker">Early access</span>
       <b>Want more rounds?</b>
       <p>Tuxie is new. Leave your email and we'll tell you when the full app is out.</p>
       <div className="row">
