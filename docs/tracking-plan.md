@@ -24,20 +24,20 @@ Ask once, after the first round, one line, Accept / No; measure the accept rate 
 - IPs, raw user agents, emails in events, fingerprinting, third-party trackers or ad pixels without consent.
 
 ## Success target (proposal, waiting for Jakub's OK)
-**20 strangers who finish a round, then finish another round on a later day, within 14 days of launch** (launch: first week of January 2027, see `docs/launch-plan.md`).
-- Stranger = a device never opened through a `?src=team` or `?src=friends` link. Friend previews (`wrangler versions upload`) write to the same `tuxie_events` dataset, and today the tag lives only in `sessionStorage`, so a tester who comes back by typing the address sends an empty source and would count. Step 3 keeps the tag in `localStorage` (a yes/no device flag, not an ID) and sends it with every event.
+**10 strangers (Jakub, 2026-12-16; was 20) who finish a round, then finish another round on a later day, within 14 days of launch** (launch: first week of January 2027, see `docs/launch-plan.md`).
+- Stranger = not a team browser and not a preview link. Built 2026-12-16 (dev e796359): opening the app once with `?team=1` sets a yes/no flag in `localStorage` (not an ID) and every later event from that browser is `team`; the worker tags every `*.workers.dev` host other than `tuxie.` as `friends`. Jakub sets `?team=1` once per browser on each of his devices; agents' scripted visits use it too.
 - Each tester opens our link once on every device before launch; devices that played before launch day don't count (the counter starts at launch, and a pre-launch `comeback` already fired).
 - Counted per device, not per person: one person on a phone and a laptop counts twice, and clearing the browser resets them. Without an ID this is the closest honest count.
-- Below 20 after 14 days: the round or the channel doesn't work yet. Read the funnel below to see which.
+- Below 10 after 14 days: the round or the channel doesn't work yet. Read the funnel below to see which.
 
-### Why today's events can't count it yet (fix in step 3, before launch)
+### What was fixed before launch (done 2026-12-16, dev e796359)
 - `return` fires on every page load once any earlier day has a finished round (`src/main.tsx`). Reloads and several visits on one day all count, and the person doesn't have to finish a round on the later day. It counts return *visits*, not people.
 - Fix: a new anonymous `comeback` event, sent once per device: in `finishRound`, when `progress.days` goes from exactly 1 to 2 entries (not "2 or more and today is new", which would fire every new day). Days must be the player's local date; today `progress.ts` uses the UTC date, so a Czech round at 00:30 and another at 01:10 would count as two days. No backfill: devices already past 2 days when it ships never fire, which is fine before launch. It reuses the progress the app already keeps for the weekly goal, so it needs no ID, no new storage and no consent. The target = sum of `comeback` rows.
 - `signup` is written by the worker with an empty source, so the funnel per source stops before sign-up. Fix: the client sends its source with the waitlist request.
 - A returning player who types the address has no `?src=`, so `return` and `comeback` per source are mostly blank. Real per-channel return needs the tier-2 install ID; until then return is read in total, not per channel.
 
 ## Weekly readout (queries drafted, not run yet)
-Analytics Engine SQL API: `POST https://api.cloudflare.com/client/v4/accounts/<account_id>/analytics_engine/sql`, body = the SQL, header `Authorization: Bearer <token>` (Account Analytics: Read). No such token is in `secrets` on atlas yet, so none of these has run against live data.
+Analytics Engine SQL API: `POST https://api.cloudflare.com/client/v4/accounts/<account_id>/analytics_engine/sql`, body = the SQL, header `Authorization: Bearer <token>` (Account Analytics: Read). The vault `CLOUDFLARE_API_TOKEN` can read it (checked 2026-12-16); `npm run readout` runs these.
 Columns (from `eventPoint` in `worker/events.ts`): `blob1` event, `blob2` source, `blob3` country; for `answer`: `blob4` item, `blob5` spot, `blob6` tapped word, `blob7` picked fix, `double2` ok (1/0), `double3` ms to first tap, `double4` ms to answer. Rows are sampled, so every count is `SUM(_sample_interval)`, never `count()`.
 
 Funnel per source, last 7 days:
@@ -50,13 +50,13 @@ SELECT blob2 AS source,
   sumIf(_sample_interval, blob1 = 'return') AS return_visits,
   sumIf(_sample_interval, blob1 = 'comeback') AS comebacks
 FROM tuxie_events
-WHERE timestamp > NOW() - INTERVAL '7' DAY AND blob2 NOT IN ('team', 'friends')
+WHERE timestamp > NOW() - INTERVAL '7' DAY AND blob2 NOT IN ('team', 'friends', 'deploycheck')
 GROUP BY source
 ORDER BY visits DESC
 FORMAT JSON
 ```
 
-Known gap: an answer is lost if the player reloads during the fix step (`RoundLook.tsx` restores the step but not the first tap), which hides some confusing sentences; fix in step 3.
+Fixed: the first tap is kept per sentence in `sessionStorage`, so a reload in the fix step still sends the answer.
 
 The 10 most-missed sentences, last 7 days. Ranked by miss share, not raw misses, because sentence 1 of a round gets the most answers (people drop off later). At least 10 answers, so one confused player can't top the list:
 ```sql
@@ -66,7 +66,7 @@ SELECT blob4 AS item,
   quantileExactWeighted(0.5)(double4, _sample_interval) AS median_ms,
   topKWeighted(3)(blob6, _sample_interval) AS top_tapped
 FROM tuxie_events
-WHERE blob1 = 'answer' AND timestamp > NOW() - INTERVAL '7' DAY AND blob2 NOT IN ('team', 'friends')
+WHERE blob1 = 'answer' AND timestamp > NOW() - INTERVAL '7' DAY AND blob2 NOT IN ('team', 'friends', 'deploycheck')
 GROUP BY item
 HAVING answers >= 10
 ORDER BY miss_share DESC
@@ -79,11 +79,11 @@ Target counter, from launch day (fill in the date):
 SELECT SUM(_sample_interval) AS comebacks
 FROM tuxie_events
 WHERE blob1 = 'comeback' AND timestamp >= toDateTime('2027-01-04 00:00:00')
-  AND timestamp < toDateTime('2027-01-18 00:00:00') AND blob2 NOT IN ('team', 'friends')
+  AND timestamp < toDateTime('2027-01-18 00:00:00') AND blob2 NOT IN ('team', 'friends', 'deploycheck')
 FORMAT JSON
 ```
 
-Step 3 (after the target is agreed): one command runs these and prints the tables; a weekly job on atlas posts the result to the Tuxie task on Beacon (systemd timer, listed in linux-setup `workflows/registry.toml`). Jakub makes the read-only Cloudflare token.
+`npm run readout` (`scripts/readout.mjs`) runs the funnel, the comeback count against the target of 10 and the most-missed sentences; `-- --since 2027-01-04` counts from launch day. Not built yet: a weekly job posting it to Beacon.
 
 ## Research is data too
 Every source an agent opens while researching (TikToks, posts, threads, school pages, search queries) is logged with its URL, what was seen, the numbers shown and whether it was useful, in the research file itself (e.g. `docs/launch-channels.md` "Everything I opened"). Jakub checks that agents looked at the right things (2026-12-16).
