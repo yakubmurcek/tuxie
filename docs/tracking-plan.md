@@ -29,3 +29,6 @@ Ask once, after the first round, one line, Accept / No; measure the accept rate 
 | Which sentences confuse? | `answer` grouped by item: share wrong, median msTotal, top tapped words |
 | Where do people quit? | visit → round_start → round_done → signup, per source |
 | Which channel brings people who return? | `return` per source / `visit` per source (tier 2 makes it per person) |
+
+## Research is data too
+Every source an agent opens while researching (TikToks, posts, threads, school pages, search queries) is logged with its URL, what was seen, the numbers shown and whether it was useful, in the research file itself (e.g. `docs/launch-channels.md` "Everything I opened"). Jakub checks that agents looked at the right things (2026-12-16).
