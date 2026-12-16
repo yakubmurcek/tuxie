@@ -1,5 +1,5 @@
 /** Anonymous funnel counting: no IDs, no cookies, nothing personal. Sent to /api/event. */
-type EventName = 'visit' | 'return' | 'comeback' | 'round_start' | 'round_done'
+type EventName = 'visit' | 'comeback' | 'round_start' | 'round_done'
 
 /** How one sentence went; see worker/events.ts AnswerStats. */
 export interface AnswerStats {
@@ -15,9 +15,6 @@ export interface AnswerStats {
 /** Counts one answered sentence (anonymous), to find items that confuse people. */
 export const trackAnswer = (a: AnswerStats) => send({ e: 'answer', src: visitSource(), a })
 
-const SOURCE_KEY = 'tuxie.src'
-/** The first channel this device ever came from (a yes-once label, not an ID), so a comeback is credited to it. */
-const FIRST_SOURCE_KEY = 'tuxie.firstSrc'
 /** Set on Jakub's and the agents' own browsers by opening the app once with ?team=1 (?team=0 clears it). */
 const TEAM_KEY = 'tuxie.team'
 
@@ -33,33 +30,19 @@ export function isTeam(search = location.search, storage: Pick<Storage, 'getItem
   }
 }
 
-/** Where this visit came from, from ?src= or ?utm_source= on the landing URL; kept for the tab's session. Team browsers are always 'team'. */
-export function visitSource(): string {
+/**
+ * Where this visit came from: ?src= or ?utm_source= on the address. Read from the address each time and never
+ * stored on the player's device, so counting needs no consent (ePrivacy: storing or reading device data for
+ * measurement needs a yes). The app never changes its address, so the tag lasts the whole visit and reloads.
+ * Team browsers are always 'team' (their own opt-out flag, set by us on our devices).
+ */
+export function visitSource(search = location.search): string {
   if (isTeam()) return 'team'
-  const params = new URLSearchParams(location.search)
-  const fromUrl = params.get('src') ?? params.get('utm_source')
-  try {
-    if (fromUrl) {
-      sessionStorage.setItem(SOURCE_KEY, fromUrl)
-      if (!localStorage.getItem(FIRST_SOURCE_KEY)) localStorage.setItem(FIRST_SOURCE_KEY, fromUrl)
-    }
-    return sessionStorage.getItem(SOURCE_KEY) ?? ''
-  } catch {
-    return fromUrl ?? ''
-  }
+  const params = new URLSearchParams(search)
+  return params.get('src') ?? params.get('utm_source') ?? ''
 }
 
-/** The channel that first brought this device; team browsers stay 'team'. */
-export function firstSource(): string {
-  if (isTeam()) return 'team'
-  try {
-    return localStorage.getItem(FIRST_SOURCE_KEY) ?? visitSource()
-  } catch {
-    return visitSource()
-  }
-}
-
-export const track = (e: EventName, src = visitSource()) => send({ e, src })
+export const track = (e: EventName) => send({ e, src: visitSource() })
 
 function send(payload: object) {
   if (import.meta.env.DEV) return

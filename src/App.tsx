@@ -5,7 +5,7 @@ import { CoachMoment, LookSummary } from './LookScreens'
 import { finishRound, isComeback, loadProgress, pickThemedRound, recordAnswer, saveProgress, type Progress } from './progress'
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
-import { firstSource, track } from './track'
+import { track } from './track'
 import { loadScreen, saveScreen, type Screen } from './session'
 import { Tuxie } from './Tuxie'
 
@@ -52,7 +52,7 @@ export default function App() {
         p = finishRound(p)
         update(p)
         track('round_done')
-        if (isComeback(before, p)) track('comeback', firstSource())
+        if (isComeback(before, p)) track('comeback')
         setScreen({ name: 'summary', items: screen.items, results })
       }
     }
