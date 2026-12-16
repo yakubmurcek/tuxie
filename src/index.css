@@ -627,7 +627,7 @@ body {
 
 /* Custom icons (replace system emoji) */
 .ic { display: inline-block; flex: none; vertical-align: -0.2em; }
-.ic .ic-tint, .obj .ic-tint { fill: currentColor; fill-opacity: 0.14; }
+.ic .ic-tint { fill: currentColor; fill-opacity: 0.14; }
 .ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .ghost .ic { color: var(--good); }
 .fixed { display: flex; align-items: center; gap: 8px; }

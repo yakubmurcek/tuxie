@@ -25,65 +25,6 @@ export function sceneOf(context: string): SceneInfo {
 /** A contact photo stand-in: the first letter of who it is, as phones do without a photo. */
 const initial = (who: string) => who.replace(/^#/, '').charAt(0).toUpperCase()
 
-/**
- * Draws the sentence where it would really appear: a phone chat, a Slack message, an email
- * or something said out loud. Replaces a plain "Text to a friend" label.
- */
-export function Scene({ context, children }: { context: string; children: ReactNode }) {
-  const s = sceneOf(context)
-
-  if (s.kind === 'email')
-    return (
-      <div className="scene email">
-        <div className="email-head">
-          <span>
-            <Icon name="mail" size={16} /> New email
-          </span>
-          <span>
-            To: <b>{s.who}</b>
-          </span>
-        </div>
-        <div className="email-body">{children}</div>
-      </div>
-    )
-
-  if (s.kind === 'slack')
-    return (
-      <div className="scene slack">
-        <div className="slack-head"># team · work chat</div>
-        <div className="slack-msg">
-          <span className="slack-avatar">Y</span>
-          <div>
-            <span className="slack-name">
-              You <small>9:41</small>
-            </span>
-            {children}
-          </div>
-        </div>
-      </div>
-    )
-
-  if (s.kind === 'spoken')
-    return (
-      <div className="scene spoken">
-        <div className="spoken-head">
-          <Icon name="mic" size={16} /> {s.who}
-        </div>
-        <div className="spoken-bubble">{children}</div>
-      </div>
-    )
-
-  return (
-    <div className="scene chat">
-      <div className="chat-head">
-        <span className="chat-avatar">{initial(s.who)}</span>
-        <b>{s.who}</b>
-      </div>
-      <div className="chat-bubble">{children}</div>
-    </div>
-  )
-}
-
 /** A neutral subject line by recipient (items have none; never built from the sentence itself). */
 function subjectFor(who: string) {
   const w = who.toLowerCase()
