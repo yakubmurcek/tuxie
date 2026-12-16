@@ -18,20 +18,21 @@ Drafted 2026-12-16. Drafts: `docs/launch-drafts.md`. Evidence: `docs/launch-chan
 
 ### 1. Short videos ("spot the mistake")
 - Why: TikTok and Reels push posts to strangers without followers. The format is proven on B2 First accounts (launch-channels §2, §5).
-- 🤖 Scripts for 14 clips are in `docs/launch-drafts.md` §1; rendering waits for Jakub's go (2026-12-16: "don't build anything yet"). Agents will render vertical 10-second clips straight from bank sentences: the sentence appears, then a pause with "spot the slip", then the reveal and Tuxie. Each comes with a caption, B2 First hashtags (#b2first #fce #cambridgeexams #useofenglish) and a link-in-bio `?src=tiktok`.
+- 🤖 Scripts for 14 clips are in `docs/launch-drafts.md` §1; rendering waits for Jakub's go (2026-12-16: "don't build anything yet"). Agents will render vertical 10-second clips straight from bank sentences: the sentence appears, then a pause with "spot the slip", then the reveal and Tuxie. Each comes with a caption, B2 First hashtags (#b2first #fce #cambridgeexams #useofenglish #englishgrammar) and a link-in-bio `?src=tiktok`.
 - 👤 Jakub: create the TikTok and Instagram accounts (his login), then post 1 a day for 14 days. Agents prepare everything, so posting is a 1-minute job.
-- A series, not one post (rule 3). Measure visits from `src=tiktok`.
+- A series, not one post (rule 3). Measure visits from `src=tiktok` and `src=instagram`.
 
 ### 2. Creators who already have the audience
 - Targets (launch-channels §2): @b2.first.c1.advan (15.5K, Use of English drills, closest format), @englishbysteph (76.4K, FCE), @robinlingoelevator (17.4K, Cambridge quizzes), @learningenglishwithmax (364K, FCE trainer).
 - 🤖 Drafts per creator: `docs/launch-drafts.md` §2. The first message is a question about their students, never a pitch or an ask to post.
-- 👤 Jakub: watch 2–3 of their videos, write the first line himself (a real opinion; we don't invent one), then send from his account, one creator a day. The first goes by 2026-12-18 (rule 10: first message within 48 h of the plan).
+- 👤 Jakub: watch 2–3 of their videos, write the first line himself (a real opinion; we don't invent one), then send from his account, one creator a day. The first goes by 2026-12-18 (the task's Done-test: first message within 48 h of the plan). It is a question with no link, so it isn't the launch and doesn't wait for the domain.
 
 ### 3. Teachers and schools in Czechia
 - One teacher reaches a whole class. London Institute starts its winter FCE course on 11 Jan 2027, so timing fits.
-- **No cold email.** Czech law 480/2004 §7(2) needs prior consent for commercial email, B2B included (ai-brain `knowledge/reference/outreach-law/cz-sk.md`). A live call to the number a school publishes on its own website is outside §96 per the ÚOOÚ/ČTÚ/MPO guidance, but ČTÚ has fined such calls twice, so it's Jakub's call.
-- 🤖 Call script and the after-consent email: `docs/launch-drafts.md` §3. The call asks how students practise Use of English between lessons, then asks permission to email the link (class-specific `?src=cz-<school>`).
-- 👤 Jakub: if he says go, call the 8–9 schools that confirm FCE prep (2 minutes each), first two weeks of January; email only those who said yes.
+- **No cold email.** Czech law 480/2004 §7(2) needs prior consent for commercial email, B2B included (ai-brain `knowledge/reference/outreach-law/cz-sk.md`).
+- **Calls only on Jakub's go.** Our notes disagree: `cz-sk.md` puts a call to a school's own published number outside §96; `cold-outreach.md` reports ČTÚ fines (from law blogs, decisions not read) and says treat such calls as needing consent. Default: no calls.
+- 🤖 Call script and the after-consent email: `docs/launch-drafts.md` §3. The call asks how students practise Use of English between lessons, then asks permission to email the link (fixed ASCII tag per school, e.g. `?src=cz-london-institute`; list in the drafts).
+- 👤 Jakub: if he says go, call the 8–9 schools that confirm FCE prep (2 minutes each), 4–8 Jan, before London Institute's course starts on 11 Jan; email only those who said yes.
 
 ### 4. Communities (Reddit, Facebook groups, Czech forums)
 - Research so far: `docs/launch-channels.md` §1. Reddit rules and sizes were blocked; Facebook and Czech groups not checked yet.
@@ -44,10 +45,10 @@ Drafted 2026-12-16. Drafts: `docs/launch-drafts.md`. Evidence: `docs/launch-chan
 ## Jakub's steps only (the cards he'll get)
 1. Agree the success target (one tap). Beacon "success target" holds it.
 2. Pick the link domain (one tap; a subdomain is free). Beacon "trustworthy domain" holds it.
-3. Create TikTok and Instagram accounts for Tuxie (about 10 minutes).
+3. Say go to render the 14 clips (scripts in `docs/launch-drafts.md` §1), then create TikTok and Instagram accounts for Tuxie (about 10 minutes).
 4. Post one prepared clip a day (1 minute a day, 14 days).
 5. Send 4 prepared creator messages, one a day, the first by 2026-12-18 (write each first line yourself).
-6. Decide on the Czech schools: call them first (small fine risk), or skip for now. If calling: 8–9 calls of 2 minutes in early January.
+6. Decide on the Czech schools: call them (legal grey zone, see channel 3), or skip for now (default). If calling: 8–9 calls of 2 minutes in early January.
 
 ## Not doing
 - Messaging friends as the launch. Paid ads before the funnel converts (rule 15). Mass DMs. Invented stories. Cold email to Czech schools (needs consent).
