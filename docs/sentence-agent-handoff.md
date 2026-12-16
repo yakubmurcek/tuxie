@@ -1,10 +1,10 @@
 # Tuxie: brief for the sentence-writing agent
 
-Paste this whole file to the agent. It has everything it needs; it does not need the code repository.
+Paste this whole file to the agent. It has everything it needs; it does not need the code repository. Background on the exam: `b2-first-notes.md` (paste it too if the agent wants more).
 
 ## What Tuxie is
 
-A phone web app for **B1–B2 English learners**. A round has 5 short everyday sentences. Four contain **exactly one mistake**; one is already correct. The learner taps the mistake (or "Looks good"), picks the fix from 3 options, then reads a one-line rule and a two-line example. Sentences are shown where they'd really appear (a chat bubble, a work chat, an email, an interview answer), so every sentence needs a realistic context.
+A phone web app for people **preparing for the Cambridge B2 First exam** (B1–B2 level). The promise: fix the grammar slips that cost marks, so passing feels less stressful. A round has 5 short everyday sentences. Four contain **exactly one mistake**; one is already correct. The learner taps the mistake (or "Looks good"), picks the fix from 3 options, then reads a one-line rule and a two-line example. Sentences are shown where they'd really appear (a chat bubble, a work chat, an email, an interview answer), so every sentence needs a realistic context.
 
 Your job: write the practice items as JSON, check them, and review them as a strict English teacher. The app never calls an AI while someone plays, so **every item you write ships exactly as written**. One wrong "correct answer" destroys trust, so quality beats quantity.
 
@@ -17,13 +17,15 @@ One JSON file per grammar pattern, named `<pattern-id>.json`, each a JSON array 
 Already in the app (80 items exist; you may rewrite or extend these, ids continue at -21):
 `sva` (he/she/it + verb, there is/are, everyone + singular), `past-vs-perfect` (past simple vs present perfect), `verb-pattern` (-ing vs to vs bare infinitive), `countable` (much/many, advice/information/news).
 
-Write these next, in this order:
-1. `preposition`: fixed dependent prepositions with one clear answer (depend on, interested in, good at, married to, arrive in/at, listen to, wait for, afraid of, discuss + no preposition, on Monday / in July / at 5 pm).
-2. `article`: a/an/the/no article where natives agree (a + jobs, a/an by sound, the for one known thing, no article for general plurals/uncountables, go to bed/work).
-3. `question-order`: do/does/did in questions, indirect questions keep statement order, subject questions take no do.
-4. `comparative`: bigger/more expensive (never "more bigger"), than, better/worse/further, the + superlative, as … as.
-
-Then propose up to 4 more patterns that intermediate learners get wrong most (e.g. `say-tell`, `make-do`, `conditional`, `modal`), with a short display name each (max 24 characters), and write them the same way.
+Write these next, in this order. The list comes from the official B2 First handbook and sample papers (Use of English Parts 1-4 and examiner comments on Writing); it is a judgement, not measured frequency:
+1. `preposition`: dependent prepositions with one clear answer (depend on, different from, interested in, good at, look forward to, sold out of, on Monday / in July / at 5 pm, discuss + no preposition).
+2. `passive`: be + past participle, including reporting passives ("is said to be", "was built in 1920", "has been cancelled").
+3. `conditional`: first/second/third conditionals and wish/regret ("If I had known, I would have…", "I wish I could…").
+4. `comparative`: bigger/more expensive (never "more bigger"), than, not as … as, the + superlative, rather than.
+5. `relative`: who/which/that/whose/where, no extra pronoun ("the book which I bought it").
+6. `article`: a/an/the/none where natives agree, plus determiners (one of the + plural, these + plural, much/many).
+7. `phrasal-verb`: wrong particle in common B2 phrasal verbs (call off, put off, look after, run out of, take up).
+8. `question-order`: do/does/did in questions; indirect questions keep statement order.
 
 ### Item format
 
@@ -85,7 +87,7 @@ Spread each file across all four groups, at least 3 items per group, and at leas
 
 ## Rules for a good item
 
-- Real adult life, 6–16 words, natural spoken or written English. Vary names (international), topics and sentence shapes; no two sentences alike.
+- Real-world texts like the exam uses (messages, emails, reviews, articles, adverts), 6–16 words, natural spoken or written English. Vary names (international), topics and sentence shapes; no two sentences alike.
 - **Exactly one mistake.** Everything else must be perfectly natural. No second arguable issue (article, comma, style) anywhere.
 - **Only one sensible fix.** If a learner could fix it another way (change a different word, or a valid alternative tense), rewrite the sentence until only one fix works. Avoid cases where natives accept both versions.
 - `error` is the smallest span of whole words containing the mistake, never with trailing punctuation. For a missing word, include the neighbour: wrong "She is nurse." → error "is nurse", fix "is a nurse". For word order, cover the swapped words: "where is the station?" → error "is the station", fix "the station is" (the "?" stays outside).
