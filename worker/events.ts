@@ -1,5 +1,5 @@
 /** Anonymous funnel events. Only these names are counted; anything else is dropped. */
-export const EVENT_NAMES = ['visit', 'return', 'round_start', 'round_done', 'signup', 'answer'] as const
+export const EVENT_NAMES = ['visit', 'return', 'comeback', 'round_start', 'round_done', 'signup', 'answer'] as const
 export type EventName = (typeof EVENT_NAMES)[number]
 
 export interface FunnelEvent {
@@ -58,6 +58,15 @@ export function parseEvent(body: string): FunnelEvent | null {
   if (e !== 'answer') return { name: e as EventName, source }
   const answer = parseAnswer(a)
   return answer ? { name: 'answer', source, answer } : null
+}
+
+/**
+ * The source to store. Anything served from a preview link (friends-tuxie…, <version>-tuxie…) is
+ * 'friends', so testers never count as strangers. Production is the plain `tuxie.` host or a custom domain.
+ */
+export function sourceFor(source: string, host: string): string {
+  const preview = host.endsWith('.workers.dev') && !host.startsWith('tuxie.')
+  return preview && source !== 'team' ? 'friends' : source
 }
 
 export function eventPoint(event: FunnelEvent, country: string) {

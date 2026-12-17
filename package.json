@@ -10,13 +10,15 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check": "tsc -b && oxlint && vitest run && vite build",
-    "deploy": "npm run check && wrangler deploy",
-    "preview:friends": "npm run check && wrangler versions upload"
+    "deploy": "node scripts/require-env.mjs && npm run check && wrangler deploy",
+    "preview:friends": "npm run check && wrangler versions upload",
+    "readout": "node scripts/readout.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/nunito": "^5.3.1",
     "@supabase/supabase-js": "^2.120.1",
+    "posthog-js": "^1.464.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

@@ -5,13 +5,13 @@ import '@fontsource-variable/nunito'
 import './index.css'
 import './looks.css'
 import App from './App.tsx'
-import { loadProgress } from './progress.ts'
-import { track } from './track.ts'
+import { startAnalytics } from './posthog.ts'
+import { isTeam, track } from './track.ts'
 
-// Anonymous counts: a visit, and a return visit by someone who finished a round on an earlier day.
+// Anonymous count of a visit. Coming back is counted by 'comeback' in App.tsx, from the progress the app
+// already keeps for the weekly goal; nothing is stored on the device only for counting.
 track('visit')
-const today = new Date().toISOString().slice(0, 10)
-if (loadProgress().days.some((d) => d < today)) track('return')
+void startAnalytics(isTeam())
 
 /**
  * Dev only: if a render throws, show the error instead of a blank page, and reload the whole page

@@ -1,3 +1,4 @@
+import { ConsentAsk } from './ConsentAsk'
 import { useEffect } from 'react'
 import { examLine, type Interlude } from './coach'
 import { Bubble, Guide } from './Guide'
@@ -108,6 +109,7 @@ export function LookSummary({
         <button className="primary wide" onClick={onAgain}>
           Another 5
         </button>
+        <ConsentAsk />
         <Week progress={progress} />
       </section>
       <BlindSpots progress={progress} />

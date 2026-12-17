@@ -33,6 +33,96 @@ To do by a human or by a session that can reach Reddit: r/EnglishLearning, r/ENG
 | Facebook groups | n/a | n/a | n/a | n/a | Not attempted. Facebook needs a login, I did not try to open any group. Not checked. |
 | Czech and Slovak communities | n/a | n/a | n/a | n/a | Not checked. I ran no Czech or Slovak search for forums, Discord or Facebook groups. |
 
+### 1a. Reddit, gap-fill 2026-12-16 (read with the `reddit` CLI on the Mac)
+
+The WebFetch and Chrome blocks above still stand. The `reddit` CLI reads Reddit through the Arctic Shift archive (and redlib mirrors for rules), so it works. Subscriber counts come from Arctic Shift's subreddit records, last updated by the archive on 2026-11-23 (`https://arctic-shift.photon-reddit.com/api/subreddits/search?subreddit_prefix=<name>`), so they are about 3 weeks old. Post counts come from `reddit search " " r/<sub> --json`, which returns the newest 500 posts (r/ENGLISH and r/learnczech timed out, so I used `reddit r/<sub>`, newest 100). I matched titles locally with the pattern: fce, b2 first, first certificate, b2first, cambridge, cae, c1 advanced, use of english, b2.
+
+| Subreddit | Subscribers | Window pulled | Titles about Cambridge exams or B2 | Of those, FCE or B2 First |
+|---|---|---|---|---|
+| r/EnglishLearning | 739,892 | 500 posts, 2026-12-06 to 12-16 (about 50 a day) | 11 mention Cambridge, CAE, FCE or B2 (2.2%) | 1 ("FCE website and textbooks PDFs"); 0 say "B2 First" |
+| r/IELTS | 137,078 | 500 posts, 2026-11-30 to 12-16 | 4 (0.8%), all other tests or "Cambridge" practice papers | 0 |
+| r/TEFL | 102,693 | 500 posts, 2026-10-08 to 12-16 | 2, neither is an exam thread | 0 |
+| r/ENGLISH | 193,772 | newest 100, 2026-12-12 to 12-16 | 3, all the same duplicated "grammar to B2" post | 0 |
+| r/czech | 646,805 | 500 posts, 2026-12-11 to 12-16 | 0 (one "maturitni cetba" post, not English) | 0 |
+| r/learnczech | 10,669 | newest 100, 2026-10-07 to 12-16 | 3, all about Czech-language B2 | 0 |
+| r/Cambridge | 113,023 | 500 posts, 2026-11-02 to 12-16 | 0. This is the city of Cambridge, UK, not the exam. | 0 |
+| r/czechrepublic | 54,531 | not pulled | not checked | not checked |
+| r/FCE | not fetched | 500 posts, 2013-12-14 to 2025-08-07 | Not the exam: the newest post is about game multiplayer port-forwarding (a video game). | 0 |
+
+No subreddit named CambridgeEnglish, FCE (exam), B2First or CambridgeExams exists in Arctic Shift (prefix searches returned empty, or one with 1 to 9 members: r/Cambridge_Exams has 1, r/cambridgeexam has 9). `reddit find "FCE B2 First exam"` and `reddit find "Cambridge B2 First preparation"` returned Indian banking-exam and UK medicine-interview subs: not useful.
+
+**Reading:** B2 First is rare on Reddit. The best case, r/EnglishLearning, had one FCE-titled post in 10 days. Reddit is not a place where FCE candidates gather, and every large English sub is hostile to promotion (rules below).
+
+**Example threads** (comment counts as of 2026-12-16; none of these is a pure B2 First thread):
+
+1. https://www.reddit.com/r/EnglishLearning/comments/1yigqib/should_i_change_my_teacher_before_starting_cae/ , "Should I change my teacher before starting CAE preparation?", 2026-12-11, 7 comments.
+2. https://www.reddit.com/r/EnglishLearning/comments/1ygr8tp/fce_website_and_textbooks_pdfs/ , "FCE website and textbooks PDFs", 2026-12-09, 0 comments. The only FCE-titled post in the sample.
+3. https://www.reddit.com/r/EnglishLearning/comments/1yl4211/i_did_the_cambridge_c1_exam_results_in_december/ , "I DID THE CAMBRIDGE C1 EXAM (Results in December 28th)", 2026-12-15, 3 comments.
+4. https://www.reddit.com/r/IELTS/comments/1yelvnx/people_who_have_taken_a_cambridge_english_exam/ , "People who have taken a Cambridge English exam, what was it actually like?", 2026-12-06, 2 comments.
+5. https://www.reddit.com/r/EnglishLearning/comments/1ygsr9x/i_feel_stuck_at_b2_and_i_need_to_be_c1/ , "I feel stuck at B2 and I need to be C1", 2026-12-09, 0 comments (B2 learners, no exam).
+
+**Self-promotion rules**, quoted from `reddit rules r/<sub>` (live via redlib mirror https://redlib.reallyaweso.me, 2026-12-16). Karma and account-age gates are mod-only and not visible.
+
+| Subreddit | Rule text | Verdict for Tuxie |
+|---|---|---|
+| r/EnglishLearning | Rule 2 "Spam": "Comments to substantial outside resources may be marked as spam and removed. No AI slop allowed." No explicit self-promotion rule, no wiki read. | Risky. A link post is likely to be removed as spam. |
+| r/IELTS | Rule 1: "No promoting unreliable or experimental apps, no beta testing... asking people for their opinions about your tool". Rule 2: "No promotions/selling! Linking to official/qualified/ badged teacher content only!" Rule 11: "Posts about other tests... will be removed." Rule 14: "no business!" | Closed. Also wrong exam. |
+| r/TEFL | Rule 3: "Self-promotion or promotion of any sort is banned... posting links to personal blogs/sites". | Closed. |
+| r/ENGLISH | Rule 2: "No self-promotion, advertising, job offers, or solicitation... Stealth marketing is prohibited... Market research and feedback requests may be removed under this rule." | Closed. |
+| r/czech | Rule 3: "No spam and advertising. Do not promote content without letting the mods know." Rule 5: posts must relate to the Czech Republic. | Only with mod permission, and off-topic for an English app. |
+| r/Cambridge | Seven rules, none on apps. Rule 6: removed if "not related to Cambridge, UK". | Wrong audience (the city). |
+| r/CambridgeExams | `reddit rules` returned "no rules found" (Apify 403). Sub is empty anyway. | n/a |
+
+### 1b. Facebook groups, gap-fill 2026-12-16 (Claude in Chrome, logged-in, read only)
+
+Method: opened `https://www.facebook.com/search/groups/?q=<query>` and read the result list. I did not open any group, join, react, post or message. Facebook's interface was in Czech. The page showed notification and message badges; I recorded none of it. Member counts are as shown in the search card (Czech "tis." = thousand). "Posts per day" appears only on some cards. Queries run: "FCE B2 First", "Cambridge exam", "FCE příprava", "Cambridge zkoušky", "angličtina matura B2". Not run: "B2 First" alone. "Cambridge zkoušky" returned only 4 small groups.
+
+**B2 First / FCE groups (all international, English-language)**
+
+| Group | URL | Members | Access | Posts per day |
+|---|---|---|---|---|
+| FIRST CERTIFICATE FCE GRAMMAR & VOCABULARY B2 CAMBRIDGE ENGLISH | https://www.facebook.com/groups/fcetest/ | 20,000 | private | not shown |
+| B2 FIRST \| Cambridge English(FCE) Preparation Group | https://www.facebook.com/groups/1774855952548246/ | 14,000 | private | not shown |
+| B2-First - FCE- First Certificate | https://www.facebook.com/groups/476375503047128/ | 12,000 | private | not shown |
+| Success With Cambridge English Examinations FCE CAE CPE | URL not captured | 8,700 | public | 10+ |
+| B2 First (FCE) Cambridge English Exam | https://www.facebook.com/groups/b2first/ | 2,100 | private | not shown |
+| TEAM B2 FIRST (FCE) - ANH NGỮ CIE&SIT (Vietnamese) | https://www.facebook.com/groups/1194759694221561/ | 534 | public | not shown |
+| engxam \| Speaking (B2 First FCE) | https://www.facebook.com/groups/694604885196280/ | 34 | public | not shown |
+
+Larger groups that include FCE but are not B2 First-specific: CAMBRIDGE EXAMS EN TUCUMAN (KET, PET, FCE, CAE, CPE), Argentina, 112,000, private, 20+ a day; Cambridge English C1/C2, 104,000, public; Cambridge English Starters, Movers, Flyers, KET, PET, 26,000, public, 10+ a day (young learners, wrong level). Group URLs for these not captured.
+
+**Czech-language groups found** (no Czech group is named "FCE" or "B2 First" with real size)
+
+| Group | URL | Members | Access | Posts per day |
+|---|---|---|---|---|
+| Hledám učitele, hledám studenty - jazyky, doučování, příprava na ... | URL not captured | 20,000 | public | 10+ |
+| Učitelé angličtiny - rady, tipy | https://www.facebook.com/groups/223695065089955/ | 3,800 | public | 4 |
+| MATURITA 2027 - příprava na maturitu | https://www.facebook.com/groups/788301129081498/ | 4,700 | private | 2 |
+| MATURITA 2027 - příprava na maturitu (second group) | https://www.facebook.com/groups/1088267675052714/ | 1,100 | public | 5 |
+| Anglictina Zdarma | https://www.facebook.com/groups/anglictinazdarma/ | 1,500 | public | not shown |
+| 2AJ304 Příprava na FCE II (a university course group) | URL not captured | 229 | public | not shown |
+| BPA zkoušky Cambridge | URL not captured | 48 | public | not shown |
+| Zkoušky Cambridge English na FMV VŠE | URL not captured | 4 | public | not shown |
+
+"F1 CZ/SK Club" matched the search for "FCE B2 First" but it is a Formula 1 fan group: not relevant.
+
+**Reading:** the real B2 First crowd on Facebook is international (12,000 to 20,000 per group), all but one private, so a post needs a join request and the admin's permission. Czech candidates have no dedicated FCE group of size. Closest Czech fits: "Učitelé angličtiny - rady, tipy" (teachers, 3,800, public) and the maturita groups (students who may take FCE instead of the English maturita). Self-promotion rules were not read because I did not open any group.
+
+### 1c. Where Czech and Slovak students discuss the exam, gap-fill 2026-12-16
+
+Searches (WebSearch, standard mode): "FCE příprava B2 First zkouška zkušenosti fórum"; "B2 First zkouška zkušenosti reddit OR forum OR diskuze Modrý koník OR emimino FCE"; "maturita angličtina B2 certifikát FCE diskuze studenti discord OR reddit OR fórum". Facebook search terms are in 1b.
+
+- **Forums:** thin. Only two forum-style hits:
+  - https://www.poradte.cz/skola/15882-zkousky-fce.html : a short poradte.cz thread asking about starting FCE preparation; one reply suggests a B2 grammar book and films with subtitles. The search summary was all I read, not the page.
+  - https://www.modrykonik.sk/forum/studium-skoly-a-vysoke-skoly/jazykova-skuska/ : Modrý koník (Slovak site), thread comparing the Slovak state B2 exam with Cambridge B2. Summary only, page not opened.
+  - emimino: no result for FCE or B2 First.
+- **Reddit (Czech):** r/czech (646,805) had 0 exam-related titles in 500 recent posts. r/learnczech (10,669) is about learning Czech, not English. r/Cesko exists only as an old archive (33 posts, newest 2020). See 1a.
+- **Discord (Czech):** not searched beyond the one query above, which returned no Discord result. Not found.
+- **Maturita link:** a finance.cz PR article and the Cambridge Czech leaflet say many Czech schools accept FCE in place of the maturita English exam (not universal): https://www.finance.cz/pr-clanky/503114-maturita-z-anglictiny-fce and https://www.cambridgeenglish.org/cz/Images/459418-cambridge-english-qualifications-general-leaflet.pdf. This explains why the maturita Facebook groups in 1b are the closest Czech audience. Stated from search summaries, pages not opened.
+- **Slovak:** only the Modrý koník thread above. Nothing else found.
+
+**Reading:** Czech FCE candidates talk mostly inside Facebook maturita and teacher groups and inside schools, not on public forums or Reddit. Public Czech FCE discussion is close to nonexistent in what I could reach.
+
 ---
 
 ## 2. Short-video and Instagram creators
@@ -95,6 +185,24 @@ Named as FCE providers without a URL on the listing: Hello Language Centre, Evro
 
 Rows 13-18 are schools that appear on the FCE listing but whose offer I could not confirm as FCE-specific. The firm count of schools with confirmed FCE prep is 8 to 9 (rows 1-8 and 12).
 
+### 3a. Contact pages for the 9 schools with confirmed FCE prep, 2026-12-16
+
+Business contacts only. Opened with WebFetch. Where my first guessed URL returned 404 I say so.
+
+| # | School | Contact page opened | Public email | Form | Named contact |
+|---|---|---|---|---|---|
+| 1 | London Institute Praha | https://londoninstitute.cz/kontakt/ | info@londoninstitute.cz | Yes, on the page (fields: name, e-mail, course, message) | none listed |
+| 2 | Bohemia Institut | https://www.bi.cz/kontakt/ | info@bi.cz | none | none listed |
+| 3 | AKCENT International House Prague | https://www.akcent.cz/en/contact returned "Stránka nenalezena" but showed footer details; menu says /en/o-nas-detail/kontakt | akcent@akcent.cz | none found | none listed |
+| 4 | EnglishStay | https://www.englishstay.cz/kontakt | info@englishstay.cz | Yes, on the page | Ing. Tomáš Voříšek, ředitel a koordinátor (director and coordinator) |
+| 5 | Skolapark (P.A.R.K.) | https://www.skolapark.cz/skola/priprava-na-zkousky-cambridge-english (https://www.skolapark.cz/kontakt returned 404; the page links https://www.skolapark.cz/skola/kontakty) | infobrno@skolapark.cz | no contact form; enrolment form at /skola/prihlaska-ke-studiu | none ("kancelář JŠ P.A.R.K.") |
+| 6 | Masaryk University language centre | https://jazykovka.phil.muni.cz/jazykove-kurzy/pripravne-kurzy-ke-zkouskam-cambridge (https://jazykovka.phil.muni.cz/kontakty returned 404) | pilarova@phil.muni.cz | Yes, on the course page | Markéta Pilařová (named for these Cambridge courses) |
+| 7 | Jazyková škola s právem SJZ Brno | https://www.sjs-brno.cz/kontakt | sjs-brno@sjs-brno.cz | Yes ("Kontaktní formulář") | none listed |
+| 8 | ILC Brno | https://www.ilcbrno.cz/ (https://www.ilcbrno.cz/cz/kontakt returned 404; contact page given as https://www.ilcbrno.cz/cz/kontakty) | info@ilcbrno.cz | Yes, on the homepage | none listed |
+| 12 | University of West Bohemia, ISLS (Plzeň) | https://isls.zcu.cz/kontakt | isls@ujp.zcu.cz | none found | Bc. Zdeňka Hončarová, main coordinator ("Hlavní koordinátorka MLJŠ"); English: Mgr. Vendula Kokošková |
+
+Phone numbers were also shown on most pages; I left them out. EnglishStay's page also lists two other staff roles, not recorded here.
+
 ### Teacher networks
 
 - **AMATE is not the English-teachers association.** A directory (tirfonline.org) describes AMATE as the "Association of Teacher Educators" (Asociace metodiků). The Association of Teachers of English of the Czech Republic is ATECR, founded January 1990. Source: https://www.tirfonline.org/resource/asociacemetodiku-association-of-teacher-educators-amate/ and https://www.tirfonline.org/resource/association-of-teachers-of-the-czech-republic-atecr/. The directory suggested amate.cz and atecr.com as their sites; I did not open either.
@@ -128,6 +236,30 @@ Source: https://www.cambridgeenglish.org/Images/743891-examination-dates-2027.pd
 | Oct | Sat 9 |
 | Nov | Sat 6, Tue 23 |
 | Dec | Sat 11 |
+
+### 4a. Czech B2 First dates for January to June 2027, gap-fill 2026-12-16
+
+Source: British Council CZ spreadsheet, linked from https://www.britishcouncil.cz/en/exam/cambridge/dates-fees-locations as "deadlines_jan-jun_2027.pdf": https://www.britishcouncil.cz/sites/default/files/deadlines_jan-jun_2027_0.pdf (6 pages, titled "Deadlines Jan-Jun 2027.xlsx"). Chrome showed it as images, so I read it from screenshots of pages 1 to 5. Text extraction and WebFetch failed (timeout). Page 6 and the Plzeň, Zlín (part) and České Budějovice (part) rows were not read. "CB" = computer-based, "PB" = paper-based. "FCE" in the file = B2 First. "Closing" = registration deadline; "late" = late deadline where the file shows one. Dates are day/month/2027. The Ostrava rows show exam dates with the year 2026 (16/01, 20/02, 17/04, 15/05) while their results windows are in 2027, so I read these as typos for 2027 but cannot confirm it.
+
+| Centre | Mode | B2 First exam date: closing (late closing) |
+|---|---|---|
+| Prague | CB | 16/01: 30/12/2026; 22/01: 06/01; 13/02: 28/01; 19/02: 03/02; 12/03: 24/02; 09/04: 24/03; 24/04: 08/04; 14/05: 28/04; 12/06: 27/05 |
+| Prague | PB | 19/06: 11/05 (25/05) |
+| VŠE (Praha) | CB | 15/01: 30/12/2026; 17/04: 01/04; 15/05: 29/04; 17/09: 02/09 (listed, no windows yet) |
+| Brno | PB | 12/03: 04/02 (16/02); 29/05: 21/04 (05/05); 19/06: 11/05 (25/05) |
+| Ostrava / Frýdek-Místek | CB | 20/03: 10/03 (16/03); 19/06: 09/06 (15/06) and a second 19/06 row: 11/05 (25/05); also 16/01, 20/02, 17/04, 15/05 with the year typo above |
+| Pardubice | PB | 12/03: 07/02 (19/02); 08/06: 06/05 (15/05) |
+| Zlín | CB | 08/01: 20/12/2026; 25/01: 10/01; 18/03: 10/03; 11/05: 25/04 |
+| Jihlava | CB / PB | CB 29/05: 20/05; PB 19/06: 14/05 (28/05) |
+| České Budějovice | PB | 12/03: 11/02 (23/02); further rows not read |
+
+B2 First for Schools (FCEfS) runs on separate dates (for example Prague CB 23/01, 20/02, 20/03, 17/04, 15/05, 18/06; Brno PB 19/05); full list not recorded.
+
+Cross-check against the Cambridge global paper calendar in section 4: Czech paper (PB) B2 First dates seen are 12/03, 29/05 and 19/06, and the global calendar lists Fri 12 Mar, Sat 29 May and Sat 19 Jun, so they match. Computer-based dates are not on that global PDF.
+
+**Registration lead time:** about 2 to 4 weeks before the exam for computer-based (for example Prague 12/03 closes 24/02), 5 to 6 weeks for paper (Brno 12/03 closes 04/02). The nearest sessions to today (2026-12-16) are Prague CB 16/01 (closed 30/12/2026) and Zlín CB 08/01 (closed 20/12/2026).
+
+**Authorised centres other than British Council:** Akademie J. A. Komenského: a search for its Cambridge dates returned nothing about it, so not found. Brno and Ostrava dates above are the British Council's own. Škrivánek still shows "New exam dates are being prepared" (section 6). Other centres: not checked.
 
 ### Revision signal from Czech courses (listing, same day)
 
@@ -229,3 +361,47 @@ Use this to re-check. "Useful" means it fed a fact above. Some TikTok search pag
 | https://www.jazykovezkousky.cz/FCE | Listing of 14 providers with prices and dates | 2026-12-16 | Yes |
 | https://www.tirfonline.org/resource/asociacemetodiku-association-of-teacher-educators-amate/ and https://www.tirfonline.org/resource/association-of-teachers-of-the-czech-republic-atecr/ | Seen only as search results (descriptions of AMATE and ATECR), not opened | 2026-12-16 | Yes, via snippet |
 | Search-result pages not opened: skolapark.cz, jazykovka.phil.muni.cz, ilcbrno.cz, isls.zcu.cz, discord.com/servers/ielts-prep-868524158743633981, english-with-chandra.thinkific.com | Facts taken from the search summaries only | 2026-12-16 | Partly |
+
+### Gap-fill 2026-12-16 (second pass)
+
+Searches and commands run:
+
+14. `reddit rules r/EnglishLearning`, `r/Cambridge`, `r/CambridgeExams`, `r/IELTS`, `r/TEFL`, `r/ENGLISH`, `r/czech` , useful (rules text; CambridgeExams "no rules found").
+15. `reddit search " " r/<sub> --json` for EnglishLearning, IELTS, TEFL, czech, Cambridge, FCE (500 posts each); ENGLISH and learnczech timed out, so `reddit r/ENGLISH` and `reddit r/learnczech` (100 each); `r/Cesko` (33 posts, old) , useful (title counts in 1a). Output files in the session scratchpad only.
+16. `reddit find "FCE B2 First exam"` and `reddit find "Cambridge B2 First preparation"` , not useful (banking-exam and medicine-interview subs).
+17. Arctic Shift subreddit prefix searches (curl) for EnglishLearning, IELTS, TEFL, ENGLISH, czech, Cambridge, learnczech, czechrepublic, Cesko, FCE, CambridgeEnglish, cambridgeexams, B2first and others , useful (subscriber counts; no exam subreddit exists).
+18. Facebook group searches: "FCE B2 First", "Cambridge exam", "FCE příprava", "Cambridge zkoušky", "angličtina matura B2" , useful (1b).
+19. WebSearch "FCE příprava B2 First zkouška zkušenosti fórum" , partly useful (poradte.cz thread).
+20. WebSearch "Cambridge B2 First 2027 termíny zkoušek přihlášky uzávěrka Česká republika" , partly useful (confirmed global dates; no Czech deadlines).
+21. WebSearch "B2 First zkouška zkušenosti reddit OR forum OR diskuze Modrý koník OR emimino FCE" , not useful (official PDFs only).
+22. WebSearch "maturita angličtina B2 certifikát FCE diskuze studenti discord OR reddit OR fórum" , useful (poradte, modrykonik.sk, maturita link).
+23. WebSearch "Akademie J. A. Komenského Cambridge FCE B2 First zkouška termíny 2027" , not useful (nothing about the Akademie).
+
+### Pages and posts, gap-fill 2026-12-16
+
+| URL | What I saw | Date seen | Useful |
+|---|---|---|---|
+| https://old.reddit.com / `reddit rules` via https://redlib.reallyaweso.me | Live rules text for 6 subs (see 1a) | 2026-12-16 | Yes |
+| https://arctic-shift.photon-reddit.com/api/subreddits/search?subreddit_prefix=EnglishLearning (and the other prefixes listed in search 17) | Subscribers: EnglishLearning 739,892; IELTS 137,078; TEFL 102,693; ENGLISH 193,772; czech 646,805; learnczech 10,669; cambridge 113,023; czechrepublic 54,531. Records updated 2026-11-23. FCE, CambridgeEnglish, cambridgeexams, B2first: no exam sub. | 2026-12-16 | Yes |
+| https://www.facebook.com/search/groups/?q=FCE%20B2%20First | 7 groups, e.g. 20,000, 14,000, 12,000 members; 4 private | 2026-12-16 | Yes |
+| https://www.facebook.com/search/groups/?q=Cambridge%20exam | 16 groups; B2 First/FCE ones plus IGCSE and YLE groups | 2026-12-16 | Yes |
+| https://www.facebook.com/search/groups/?q=FCE%20p%C5%99%C3%ADprava | 16 groups, mostly SCIO and university groups; one FCE group (229 members) | 2026-12-16 | Partly |
+| https://www.facebook.com/search/groups/?q=Cambridge%20zkou%C5%A1ky | 4 groups, all under 50 members except an unrelated 553 | 2026-12-16 | Partly |
+| https://www.facebook.com/search/groups/?q=angli%C4%8Dtina%20matura%20B2 | 8 groups, maturita and teacher groups (4,700, 3,800, 1,500, 1,100) | 2026-12-16 | Yes |
+| https://www.britishcouncil.cz/en/exam/cambridge/dates-fees-locations (Chrome, second visit) | Links to deadlines_jan-jun_2027.pdf and timetable_deadlines_aug-dec_2026.pdf | 2026-12-16 | Yes |
+| https://www.britishcouncil.cz/sites/default/files/deadlines_jan-jun_2027_0.pdf | Opened in Chrome viewer, 6 pages, read pages 1 to 5 as screenshots; WebFetch timed out ("No data for 30s") | 2026-12-16 | Yes (4a) |
+| https://londoninstitute.cz/kontakt/ | Email, form, no named person | 2026-12-16 | Yes |
+| https://www.bi.cz/kontakt/ | Email, no form | 2026-12-16 | Yes |
+| https://www.akcent.cz/en/contact | "Stránka nenalezena" but footer contact shown | 2026-12-16 | Partly |
+| https://www.englishstay.cz/kontakt | Email, form, named director | 2026-12-16 | Yes |
+| https://www.skolapark.cz/kontakt | 404 | 2026-12-16 | Blocked |
+| https://www.skolapark.cz/skola/priprava-na-zkousky-cambridge-english | Email infobrno@skolapark.cz, contact page link | 2026-12-16 | Yes |
+| https://jazykovka.phil.muni.cz/kontakty | 404 | 2026-12-16 | Blocked |
+| https://jazykovka.phil.muni.cz/jazykove-kurzy/pripravne-kurzy-ke-zkouskam-cambridge | Named contact, email, form | 2026-12-16 | Yes |
+| https://www.sjs-brno.cz/kontakt | Email, form | 2026-12-16 | Yes |
+| https://www.ilcbrno.cz/cz/kontakt | 404 | 2026-12-16 | Blocked |
+| https://www.ilcbrno.cz/ | Email, phone, form on the homepage, contact page link /cz/kontakty | 2026-12-16 | Yes |
+| https://www.ilcbrno.cz/cz/kurzy/deti-a-mladez/pripravne-kurzy-ke-zkouskam-pro-deti-a-mladez/zkousky-vseobecne-anglictiny-cambridge/b2-first-fce/tfcea-uc_1630 | 404 on fetch (the listing link no longer works) | 2026-12-16 | Blocked |
+| https://isls.zcu.cz/kontakt | Named coordinator, email, subject contacts | 2026-12-16 | Yes |
+| curl to https://www.britishcouncil.cz/... (3 URLs) | No response (HTTP 000) | 2026-12-16 | Blocked |
+| https://www.poradte.cz/skola/15882-zkousky-fce.html and https://www.modrykonik.sk/forum/studium-skoly-a-vysoke-skoly/jazykova-skuska/ | Seen in search results only, not opened | 2026-12-16 | Partly (summary) |
