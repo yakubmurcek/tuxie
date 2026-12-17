@@ -22,17 +22,25 @@ Add items to a JSON file in `src/items/bank/` following `src/items/types.ts`. `n
 
 ## How we ship
 
-Three stages, one branch each. Keep it this light until there are real users.
+Three stages, two long-lived branches. Keep it this light until there are real users.
 
 | Stage | Branch | Where | Who sees it |
 |---|---|---|---|
 | Dev | `dev` | http://tuxie (Vite dev server on atlas, hot reload) | Jakub, on the tailnet |
 | Preview | `dev` | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev | friends, testers |
-| Production | `main` | `npm run deploy` → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone |
+| Production | `main` | every push to `main` deploys by itself → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone |
 
-Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Both deploy scripts run `npm run check` first. Auth: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the env (from `secrets`). Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`). Roll back: `wrangler rollback`.
+Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`).
 
-- All work lands on `dev` in small commits; each message says what changed for the player and why.
-- `.github/workflows/check.yml` runs `npm run check` on every push and PR. Red means it does not go to `main`.
-- `main` changes only through a reviewed PR from `dev`; the PR says how to roll it back (revert the merge commit).
-- Bigger decisions and their reasons live in `docs/` (e.g. `docs/b2-first-notes.md`) and in the PR text.
+**A release, start to finish**
+
+1. All work lands on `dev` in small commits; each message says what changed for the player and why. `.github/workflows/check.yml` runs `npm run check` on every push and PR.
+2. A session opens one PR `dev` → `main` (title in plain words, body says what changes for players and how to roll back) and hands it over with `tasks ready <task> <pr>`. A push to `dev` after that hand-off holds the release until it is handed over again.
+3. Beacon's merge gate (on atlas, every minute) merges it by itself when the rules in `.agent/automerge.json` hold: both check runs green on the current `main`, a fresh AI reviewer passes it against its task, at most 2 releases a day between 9:00 and 21:00. It uses a **merge commit and keeps `dev`**. After each release `dev` is one merge commit behind `main`; the gate brings it up to date first, which is expected.
+4. The push to `main` runs `.github/workflows/deploy.yml`: `npm ci && npm run deploy` (PostHog key check, `npm run check`, `wrangler deploy`) with the GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. A red deploy leaves the previous version live. Redeploy by hand: Actions → deploy → Run workflow.
+
+**What still needs a human merge.** A release that touches `.github/`, `.agent/`, `CLAUDE.md` or database SQL (`supabase/`, `*.sql`), or is bigger than 1500 lines or 40 files, waits: the gate posts a "Needs you: merge?" card on its task. Merge it on GitHub with **Create a merge commit** (never squash) and **do not delete `dev`**. The rules file itself is read from `main` on GitHub, so a change to it only counts once a human has merged it.
+
+**Roll back.** `npx wrangler rollback` puts the previous Worker version live at once; then `git revert -m 1 <merge commit>` on `main` and merge that into `dev`. One reverted release stops the gate's auto-merges for Tuxie until Jakub allows them again.
+
+The repo is private on the free plan, so GitHub has no branch protection here: the gate's own checks (green runs, review, deny paths) are the only guard before `main`. Keep "Automatically delete head branches" off in the repo settings, or GitHub would delete `dev` on every release.

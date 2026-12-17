@@ -1,0 +1,29 @@
+# Ships production: every push to main (a merged release PR from dev) runs `npm run deploy`,
+# which checks the PostHog key, runs `npm run check`, then `wrangler deploy` to Cloudflare Workers.
+# A red deploy leaves the previous version live. Redeploy by hand: Actions → deploy → Run workflow.
+# Roll back: `wrangler rollback` (previous Worker version), then revert the merge commit on main.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
