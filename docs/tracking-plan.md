@@ -5,9 +5,10 @@ Goal: find sentences that confuse people, see where players drop off, and learn 
 Store: Workers Analytics Engine dataset `tuxie_events` (`worker/events.ts`), queried with the Analytics Engine SQL API. Raw rows are kept 3 months there; export them monthly to our own storage (to build).
 
 ## Tier 1: anonymous, no consent needed (no ID, no cookie, no IP)
-Live now:
-- `visit`, `return` (finished a round on an earlier day), `round_start` (answered sentence 1), `round_done`, `signup`; each with source (`?src=`) and country.
+Live on dev (production still runs the first demo until release PR #4 ships):
+- `visit`, `round_start` (answered sentence 1), `round_done`, `comeback` (see the target below), `signup`; each with source (`?src=` or `?utm_source=`, read from the address, never stored) and country.
 - `answer` per sentence: item id, outcome (found / missed / looks-good-wrong / clean-ok / clean-wrong), tapped word, picked option, right or wrong, ms to first tap, ms to answer.
+- `return` is still accepted by the worker but no longer sent (d9ba400); old rows count return visits, not people.
 
 Planned (add to `answer` or new events when the redesign lands):
 - every tap in order, not only the first; hint shown (idle 8 s) and whether it helped; time spent reading the rule before "Next".
@@ -15,75 +16,30 @@ Planned (add to `answer` or new events when the redesign lands):
 - coach moments shown and skipped; waitlist form seen vs submitted; validation errors.
 - device class (phone / desktop) and viewport width bucket; app version.
 
-## Tier 2: needs a consent tap (one short question, after round 1)
-- A random install ID in local storage, to link one person's answers: learning curve per topic, day-2 / day-7 return per channel, sessions per week.
-- Tuxie's "by the way" answers (goal, exam date), see Beacon idea "mid-play questions".
-Ask once, after the first round, one line, Accept / No; measure the accept rate before relying on it.
+## Tier 2: PostHog EU, after one consent tap
+Built on dev (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for everyone (no device storage), and after "Can I watch how you play?" → yes, a device ID and session replay with inputs masked; Stop withdraws it. Team browsers and dev builds never load it. Details: `public/privacy.html`.
 
 ## Never
-- IPs, raw user agents, emails in events, fingerprinting, third-party trackers or ad pixels without consent.
+- IPs, raw user agents, emails in events, fingerprinting, ad pixels; any device storage for measurement without the consent tap.
 
-## Success target (proposal, waiting for Jakub's OK)
-**10 strangers (Jakub, 2026-12-16; was 20) who finish a round, then finish another round on a later day, within 14 days of launch** (launch: first week of January 2027, see `docs/launch-plan.md`).
-- Stranger = not a team browser and not a preview link. Built 2026-12-16 (dev e796359): opening the app once with `?team=1` sets a yes/no flag in `localStorage` (not an ID) and every later event from that browser is `team`; the worker tags every `*.workers.dev` host other than `tuxie.` as `friends`. Jakub sets `?team=1` once per browser on each of his devices; agents' scripted visits use it too.
-- Each tester opens our link once on every device before launch; devices that played before launch day don't count (the counter starts at launch, and a pre-launch `comeback` already fired).
+## Success target (agreed by Jakub, 2026-12-16)
+**10 strangers who finish a round, then finish another round on a later day, within 14 days of launch** (Jakub cut it from the proposed 20; launch: first week of January 2027, see `docs/launch-plan.md`).
+- Count = sum of `comeback` rows from strangers. `comeback` fires once per device, on the finished round that adds the player's second local calendar day, at least 8 h after their first round (`isComeback` in `src/progress.ts`), so one sitting across midnight doesn't count. It reuses the weekly-goal progress the app already keeps: no ID, no new storage, no consent.
+- Stranger = not a team browser and not a preview link. Opening the app once with `?team=1` sets a yes/no flag in `localStorage` on our own devices (our opt-out, not a player ID), and every later event from that browser is `team`; the worker tags every `*.workers.dev` host other than `tuxie.` as `friends`. Jakub sets `?team=1` once per browser on each of his devices; agents' scripted visits use it too.
+- Devices that played before launch day don't count: the counter starts at launch, and their `comeback` may already have fired.
 - Counted per device, not per person: one person on a phone and a laptop counts twice, and clearing the browser resets them. Without an ID this is the closest honest count.
-- Below 10 after 14 days: the round or the channel doesn't work yet. Read the funnel below to see which.
+- A returning player who types the address has no `?src=`, so comebacks per source are mostly blank; read the total, not per channel.
+- Below 10 after 14 days: the round or the channel doesn't work yet. Read the funnel to see which.
 
-### What was fixed before launch (done 2026-12-16, dev e796359)
-- `return` fires on every page load once any earlier day has a finished round (`src/main.tsx`). Reloads and several visits on one day all count, and the person doesn't have to finish a round on the later day. It counts return *visits*, not people.
-- Fix: a new anonymous `comeback` event, sent once per device: in `finishRound`, when `progress.days` goes from exactly 1 to 2 entries (not "2 or more and today is new", which would fire every new day). Days must be the player's local date; today `progress.ts` uses the UTC date, so a Czech round at 00:30 and another at 01:10 would count as two days. No backfill: devices already past 2 days when it ships never fire, which is fine before launch. It reuses the progress the app already keeps for the weekly goal, so it needs no ID, no new storage and no consent. The target = sum of `comeback` rows.
-- `signup` is written by the worker with an empty source, so the funnel per source stops before sign-up. Fix: the client sends its source with the waitlist request.
-- A returning player who types the address has no `?src=`, so `return` and `comeback` per source are mostly blank. Real per-channel return needs the tier-2 install ID; until then return is read in total, not per channel.
+## Readout
+`npm run readout` (`scripts/readout.mjs`, the queries live there only) prints, for strangers only:
+- line 1: comebacks since launch against the target of 10 (`TUXIE_LAUNCH=yyyy-mm-dd` or `--launch`; until then it says "not launched yet"),
+- the funnel per source for the last 7 days (`--since yyyy-mm-dd` for another start): visits → started → finished → signups → comebacks,
+- the 10 most-missed sentences (at least 10 answers each, ranked by miss share, not raw misses, because sentence 1 gets the most answers).
 
-## Weekly readout (queries drafted, not run yet)
-Analytics Engine SQL API: `POST https://api.cloudflare.com/client/v4/accounts/<account_id>/analytics_engine/sql`, body = the SQL, header `Authorization: Bearer <token>` (Account Analytics: Read). The vault `CLOUDFLARE_API_TOKEN` can read it (checked 2026-12-16); `npm run readout` runs these.
-Columns (from `eventPoint` in `worker/events.ts`): `blob1` event, `blob2` source, `blob3` country; for `answer`: `blob4` item, `blob5` spot, `blob6` tapped word, `blob7` picked fix, `double2` ok (1/0), `double3` ms to first tap, `double4` ms to answer. Rows are sampled, so every count is `SUM(_sample_interval)`, never `count()`.
+It needs `CLOUDFLARE_API_TOKEN` (Account Analytics: Read; the vault's token can read it) and optionally `CLOUDFLARE_ACCOUNT_ID`. Rows are sampled, so every count is `SUM(_sample_interval)`. Columns (`eventPoint` in `worker/events.ts`): `blob1` event, `blob2` source, `blob3` country; for `answer`: `blob4` item, `blob5` spot, `blob6` tapped word, `blob7` picked fix, `double2` ok (1/0), `double3` ms to first tap, `double4` ms to answer.
 
-Funnel per source, last 7 days:
-```sql
-SELECT blob2 AS source,
-  sumIf(_sample_interval, blob1 = 'visit') AS visits,
-  sumIf(_sample_interval, blob1 = 'round_start') AS round_starts,
-  sumIf(_sample_interval, blob1 = 'round_done') AS rounds_done,
-  sumIf(_sample_interval, blob1 = 'signup') AS signups,
-  sumIf(_sample_interval, blob1 = 'return') AS return_visits,
-  sumIf(_sample_interval, blob1 = 'comeback') AS comebacks
-FROM tuxie_events
-WHERE timestamp > NOW() - INTERVAL '7' DAY AND blob2 NOT IN ('team', 'friends', 'deploycheck')
-GROUP BY source
-ORDER BY visits DESC
-FORMAT JSON
-```
-
-Fixed: the first tap is kept per sentence in `sessionStorage`, so a reload in the fix step still sends the answer.
-
-The 10 most-missed sentences, last 7 days. Ranked by miss share, not raw misses, because sentence 1 of a round gets the most answers (people drop off later). At least 10 answers, so one confused player can't top the list:
-```sql
-SELECT blob4 AS item,
-  SUM(_sample_interval) AS answers,
-  SUM(_sample_interval * (1 - double2)) / SUM(_sample_interval) AS miss_share,
-  quantileExactWeighted(0.5)(double4, _sample_interval) AS median_ms,
-  topKWeighted(3)(blob6, _sample_interval) AS top_tapped
-FROM tuxie_events
-WHERE blob1 = 'answer' AND timestamp > NOW() - INTERVAL '7' DAY AND blob2 NOT IN ('team', 'friends', 'deploycheck')
-GROUP BY item
-HAVING answers >= 10
-ORDER BY miss_share DESC
-LIMIT 10
-FORMAT JSON
-```
-
-Target counter, from launch day (fill in the date):
-```sql
-SELECT SUM(_sample_interval) AS comebacks
-FROM tuxie_events
-WHERE blob1 = 'comeback' AND timestamp >= toDateTime('2027-01-04 00:00:00')
-  AND timestamp < toDateTime('2027-01-18 00:00:00') AND blob2 NOT IN ('team', 'friends', 'deploycheck')
-FORMAT JSON
-```
-
-`npm run readout` (`scripts/readout.mjs`) runs the funnel, the comeback count against the target of 10 and the most-missed sentences; `-- --since 2027-01-04` counts from launch day. Not built yet: a weekly job posting it to Beacon.
+Weekly: a job on atlas posts the readout to Beacon's inbox every Monday morning (linux-setup workflow `tuxie-readout`).
 
 ## Research is data too
 Every source an agent opens while researching (TikToks, posts, threads, school pages, search queries) is logged with its URL, what was seen, the numbers shown and whether it was useful, in the research file itself (e.g. `docs/launch-channels.md` "Everything I opened"). Jakub checks that agents looked at the right things (2026-12-16).
