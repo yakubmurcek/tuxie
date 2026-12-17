@@ -13,7 +13,7 @@ Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `kno
 1. A trustworthy link (Beacon "trustworthy domain") with `?src=` tags per channel, so every visit is counted by source. Counting is live already.
 2. The success target is agreed (Beacon "success target"): 20 strangers who finish a round and come back on a later day, within 14 days.
 3. Every team browser is excluded on the domain strangers get: open it once with `?team=1` on Jakub's Mac Chrome, iPhone and hal3000, and in every agent browser profile. The flag is per domain, so a new custom domain needs this again.
-4. PostHog project settings (Jakub's login): cookieless tracking on, session replay on, "Discard client IP data" on, data retention at most 12 months, all as the privacy notice says; production build has `VITE_POSTHOG_KEY` (`npm run deploy` refuses without it).
+4. PostHog (EU, free plan, 1 project shared with KhaZix watch; filter Tuxie by host): cookieless tracking and session replay switched on 2026-12-17; replay kept 30 days, events 1 year (free plan); client IP not discarded project-wide because KhaZix uses geo. Key in `.env.production`; `npm run deploy` refuses a build without it.
 5. Open risk, not solved: many B2 First candidates are under 15, the Czech age to consent alone (GDPR Art. 8, Czech law 110/2019 §7); the replay yes may need a parent's yes for them.
 6. The offer text matches reality. The daily drill email is either built or no longer promised.
 
