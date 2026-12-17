@@ -9,11 +9,17 @@ const auth = { Authorization: `Bearer ${token}` }
 
 const TARGET = 10
 const TARGET_DAYS = 14
+// --name yyyy-mm-dd or --name=yyyy-mm-dd; a missing or impossible date stops the run instead of being ignored.
 function dateArg(name, fallback) {
-  const i = process.argv.indexOf(name)
-  const v = i > 0 ? process.argv[i + 1] : fallback
-  if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`${name} takes yyyy-mm-dd`)
-  return v || null
+  const args = process.argv.slice(2)
+  const eq = args.find((a) => a.startsWith(`${name}=`))
+  const i = args.indexOf(name)
+  const v = eq ? eq.slice(name.length + 1) : i >= 0 ? args[i + 1] : fallback
+  if (v === undefined && i >= 0) throw new Error(`${name} takes yyyy-mm-dd`)
+  if (!v) return null
+  const ok = /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v
+  if (!ok) throw new Error(`${name} takes a real date as yyyy-mm-dd, got ${v}`)
+  return v
 }
 const since = dateArg('--since')
 const launch = dateArg('--launch', process.env.TUXIE_LAUNCH)

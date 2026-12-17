@@ -26,7 +26,8 @@ Built on dev (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for ev
 **10 strangers who finish a round, then finish another round on a later day, within 14 days of launch** (Jakub cut it from the proposed 20; launch: first week of January 2027, see `docs/launch-plan.md`).
 - Count = sum of `comeback` rows from strangers. `comeback` fires once per device, on the finished round that adds the player's second local calendar day, at least 8 h after their first round (`isComeback` in `src/progress.ts`), so one sitting across midnight doesn't count. It reuses the weekly-goal progress the app already keeps: no ID, no new storage, no consent.
 - Stranger = not a team browser and not a preview link. Opening the app once with `?team=1` sets a yes/no flag in `localStorage` on our own devices (our opt-out, not a player ID), and every later event from that browser is `team`; the worker tags every `*.workers.dev` host other than `tuxie.` as `friends`. Jakub sets `?team=1` once per browser on each of his devices; agents' scripted visits use it too.
-- Devices that played before launch day don't count: the counter starts at launch, and their `comeback` may already have fired.
+- The counter starts at launch day: a comeback that fired before launch is left out, but a device that first played before launch and comes back after launch counts. So every tester opens the app with `?team=1` on each device before launch.
+- Known gap: if the round that adds the second day comes less than 8 h after the first (Mon 22:00, Tue 05:30), `comeback` never fires for that device, even when they return later. Undercounts; fix in `isComeback` before launch.
 - Counted per device, not per person: one person on a phone and a laptop counts twice, and clearing the browser resets them. Without an ID this is the closest honest count.
 - A returning player who types the address has no `?src=`, so comebacks per source are mostly blank; read the total, not per channel.
 - Below 10 after 14 days: the round or the channel doesn't work yet. Read the funnel to see which.
@@ -39,7 +40,7 @@ Built on dev (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for ev
 
 It needs `CLOUDFLARE_API_TOKEN` (Account Analytics: Read; the vault's token can read it) and optionally `CLOUDFLARE_ACCOUNT_ID`. Rows are sampled, so every count is `SUM(_sample_interval)`. Columns (`eventPoint` in `worker/events.ts`): `blob1` event, `blob2` source, `blob3` country; for `answer`: `blob4` item, `blob5` spot, `blob6` tapped word, `blob7` picked fix, `double2` ok (1/0), `double3` ms to first tap, `double4` ms to answer.
 
-Weekly: a job on atlas posts the readout to Beacon's inbox every Monday morning (linux-setup workflow `tuxie-readout`).
+Weekly (once linux-setup PR #690 is merged and installed): a job on atlas runs this from `origin/dev` and posts it to Beacon's inbox every Monday 09:00 (workflow `tuxie-readout`). The launch day goes in `TUXIE_LAUNCH` in `/etc/default/tuxie-readout` on atlas.
 
 ## Research is data too
 Every source an agent opens while researching (TikToks, posts, threads, school pages, search queries) is logged with its URL, what was seen, the numbers shown and whether it was useful, in the research file itself (e.g. `docs/launch-channels.md` "Everything I opened"). Jakub checks that agents looked at the right things (2026-12-16).
