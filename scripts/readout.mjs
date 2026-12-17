@@ -50,14 +50,14 @@ FROM tuxie_events WHERE blob1 = 'answer' AND ${window} AND ${notUs}
 GROUP BY item HAVING answers >= 10 ORDER BY miss_share DESC LIMIT 10`)
 
 // The target counts from launch day for 14 days, whatever window the funnel uses.
-let headline = `📊 Tuxie: not launched yet, so no target count (set TUXIE_LAUNCH)`
+let headline = `Tuxie: not launched yet, so no target count (set TUXIE_LAUNCH)`
 if (launch) {
   const end = new Date(Date.parse(`${launch}T00:00:00Z`) + TARGET_DAYS * 86_400_000).toISOString().slice(0, 10)
   const [row] = await sql(`SELECT SUM(_sample_interval) AS comebacks FROM tuxie_events
 WHERE blob1 = 'comeback' AND timestamp >= toDateTime('${launch} 00:00:00') AND timestamp < toDateTime('${end} 00:00:00') AND ${notUs}`)
   const n = Number(row?.comebacks ?? 0)
   const over = Date.now() >= Date.parse(`${end}T00:00:00Z`)
-  headline = `📊 Tuxie: ${n} of ${TARGET} strangers came back on a later day (14 days from ${launch}${over ? ', window closed' : ''})`
+  headline = `Tuxie: ${n} of ${TARGET} strangers came back on a later day (14 days from ${launch}${over ? ', window closed' : ''})`
 }
 console.log(headline)
 console.log(`\nStrangers only, ${since ? `since ${since}` : 'last 7 days'}.\n`)
