@@ -1,12 +1,12 @@
 {
-  "why": "Tuxie keeps two branches (Jakub, 2026-12-16): agents work on dev, main is production and every push to main deploys (.github/workflows/deploy.yml). A release is one PR dev -> main that a session opens and hands over with `tasks ready`; it merges by itself with a merge commit (dev is kept and main stays an ancestor of dev, so no history splits) when both check runs are green on the current main and a fresh reviewer passes it against its task, at most 2 a day in working hours. Size cap from the dev history: the first build day (2026-12-16) was ~8000 lines in one release, most single commits are under 300 lines; a release over 1500 lines or 40 files waits for a session's or Jakub's merge, as does any release touching CI, these rules, CLAUDE.md or database SQL. Sentence items still need validate.ts plus this reviewer's read (CLAUDE.md). One reverted release stops it. Read only from main on GitHub; changing it needs a human merge.",
+  "why": "Tuxie keeps two branches (Jakub, 2026-12-16): agents work on dev, main is production and every push to main deploys (.github/workflows/deploy.yml). A release is one PR dev -> main that a session opens and hands over with `tasks ready`; it merges by itself with a merge commit (dev is kept and main stays an ancestor of dev, so no history splits) when both check runs are green on the current main and a fresh reviewer passes it against its task, at most 2 a day in working hours. Size cap: 400 lines / 30 files, the studied limit for one review (SmartBear/Cisco) and every other repo's gate; releases stay small by shipping often (DORA small batches): a session that finishes a task on dev opens the release PR right away; a bigger release waits for a session's or Jakub's merge, as does any release touching CI, these rules, CLAUDE.md or database SQL. Sentence items still need validate.ts plus this reviewer's read (CLAUDE.md). One reverted release stops it. Read only from main on GitHub; changing it needs a human merge.",
   "repo": "yakubmurcek/tuxie",
   "types": [
     "*"
   ],
   "per_day": 2,
-  "max_lines": 1500,
-  "max_files": 40,
+  "max_lines": 400,
+  "max_files": 30,
   "hours": [
     9,
     21
