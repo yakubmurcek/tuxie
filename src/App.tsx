@@ -1,98 +1,111 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { interludeAfter, type Interlude } from './coach'
 import { BANK } from './items/bank'
-import type { Item, PatternId } from './items/types'
-import {
-  MAX_LEVEL,
-  PATTERN_NAMES,
-  daysThisWeek,
-  finishRound,
-  loadProgress,
-  pickRound,
-  recordAnswer,
-  saveProgress,
-  type Progress,
-} from './progress'
-import { Round } from './Round'
-import { Waitlist } from './Waitlist'
-
-type Screen = { name: 'home' } | { name: 'round'; items: Item[]; index: number; results: boolean[] } | { name: 'summary'; items: Item[]; results: boolean[] }
-
-const WEEK_GOAL = 4
+import { CoachMoment, LookSummary } from './LookScreens'
+import { finishRound, isComeback, loadProgress, pickThemedRound, recordAnswer, saveProgress, type Progress } from './progress'
+import { BlindSpots } from './Results'
+import { RoundLook } from './RoundLook'
+import { track } from './track'
+import { loadScreen, saveScreen, type Screen } from './session'
+import { Tuxie } from './Tuxie'
 
 export default function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress())
-  const [screen, setScreen] = useState<Screen>({ name: 'home' })
+  // New visitors skip the start screen and land straight on their first sentence.
+  const [screen, setScreen] = useState<Screen>(() => {
+    const saved = loadScreen(BANK)
+    return saved.name === 'home' && progress.rounds === 0
+      ? { name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] }
+      : saved
+  })
+  useEffect(() => saveScreen(screen), [screen])
 
   const update = (p: Progress) => {
     setProgress(p)
     saveProgress(p)
   }
 
-  const start = () => setScreen({ name: 'round', items: pickRound(BANK, progress), index: 0, results: [] })
+  // Tuxie's word between two sentences; not saved, it is gone on reload.
+  const [interlude, setInterlude] = useState<Interlude | null>(null)
+  // The last moment shown this round, kept after it closes so two tips never come back to back.
+  const lastMoment = useRef<Interlude['kind'] | null>(null)
+
+  const start = () => {
+    lastMoment.current = null
+    setScreen({ name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] })
+  }
 
   if (screen.name === 'round') {
     const item = screen.items[screen.index]
+    const onDone = (ok: boolean) => {
+      let p = recordAnswer(progress, item, ok)
+      const results = [...screen.results, ok]
+      if (screen.index === 0) track('round_start')
+      if (screen.index + 1 < screen.items.length) {
+        update(p)
+        setScreen({ ...screen, index: screen.index + 1, results })
+        const moment = interludeAfter({ item, results, total: screen.items.length, lastKind: lastMoment.current })
+        lastMoment.current = moment?.kind ?? null
+        setInterlude(moment)
+      } else {
+        const before = p
+        p = finishRound(p)
+        update(p)
+        track('round_done')
+        if (isComeback(before, p)) track('comeback')
+        setScreen({ name: 'summary', items: screen.items, results })
+      }
+    }
+    const firstEver = progress.rounds === 0 && screen.index === 0
     return (
-      <main>
-        <Header />
-        <Round
+      <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
+        <RoundLook
           key={item.id}
           item={item}
+          firstEver={firstEver}
           index={screen.index}
           total={screen.items.length}
-          onDone={(ok) => {
-            let p = recordAnswer(progress, item, ok)
-            const results = [...screen.results, ok]
-            if (screen.index + 1 < screen.items.length) {
-              update(p)
-              setScreen({ ...screen, index: screen.index + 1, results })
-            } else {
-              p = finishRound(p)
-              update(p)
-              setScreen({ name: 'summary', items: screen.items, results })
-            }
-          }}
+          streak={streakOf(screen.results)}
+          paused={!!interlude}
+          onDone={onDone}
         />
+        {interlude && <CoachMoment moment={interlude} onClose={() => setInterlude(null)} />}
       </main>
     )
   }
 
-  if (screen.name === 'summary') {
-    const score = screen.results.filter(Boolean).length
+  if (screen.name === 'summary')
     return (
       <main>
-        <Header />
-        <section className="card summary">
-          <p className="big">
-            {score}/{screen.results.length}
-          </p>
-          <p className="dots big-dots">
-            {screen.results.map((ok, i) => (
-              <i key={i} className={ok ? 'ok' : 'no'} title={PATTERN_NAMES[screen.items[i].pattern]} />
-            ))}
-          </p>
-          <button className="primary wide" onClick={start}>
-            ▶ Another 5
-          </button>
-          <Week progress={progress} />
-        </section>
-        <BlindSpots progress={progress} />
-        <Waitlist />
+        <LookSummary items={screen.items} results={screen.results} progress={progress} onAgain={start} />
       </main>
     )
-  }
 
   return (
     <main>
       <Header />
       <section className="hero">
-        <h1>Find the mistake.</h1>
-        <p>5 everyday English sentences. Spot the slip, fix it, learn the rule. About 90 seconds.</p>
+        <div className="hero-art">
+          <Tuxie mood="happy" size={120} />
+        </div>
+        <h1>Fewer slips on exam day.</h1>
+        <p>5 real-world sentences. Spot the grammar slip examiners mark down, fix it, learn the rule. About 90 seconds.</p>
         <Demo />
-        <button className="primary wide" onClick={start}>
+        <ol className="steps" aria-label="How it works">
+          <li>
+            <b>1</b> Spot
+          </li>
+          <li>
+            <b>2</b> Fix
+          </li>
+          <li>
+            <b>3</b> Learn
+          </li>
+        </ol>
+        <button className="primary wide dock" onClick={start}>
           {progress.rounds ? '▶ Next round' : '▶ Start'}
         </button>
-        <small>For B1–B2 learners · free · no account</small>
+        <small>For Cambridge B2 First candidates · free · no account</small>
       </section>
       {progress.rounds > 0 && <BlindSpots progress={progress} />}
     </main>
@@ -102,7 +115,10 @@ export default function App() {
 function Header() {
   return (
     <header>
-      <span className="logo">🐧 Tuxie</span>
+      <span className="logo">
+        <Tuxie size={34} />
+        Tuxie
+      </span>
     </header>
   )
 }
@@ -111,48 +127,19 @@ function Header() {
 function Demo() {
   return (
     <div className="demo" aria-hidden>
-      <span>She</span> <span className="miss">work</span> <span>from home on Fridays.</span>
+      <div className="demo-bubble">
+        <span>She</span> <span className="miss">work</span> <span>from home on Fridays.</span>
+      </div>
       <div className="demo-fix">
-        <s>work</s> → <b>works</b>
+        <s>work</s> <span className="arrow">→</span> <b>works</b>
       </div>
     </div>
   )
 }
 
-function Week({ progress }: { progress: Progress }) {
-  const n = daysThisWeek(progress)
-  return (
-    <div className="week">
-      <span>
-        This week: <b>{Math.min(n, 7)}</b> of {WEEK_GOAL} days
-      </span>
-      <span className="bar">
-        <i style={{ width: `${Math.min(100, (n / WEEK_GOAL) * 100)}%` }} />
-      </span>
-    </div>
-  )
-}
-
-/** Where the learner slips: one bar per grammar pattern, coloured by level. */
-function BlindSpots({ progress }: { progress: Progress }) {
-  const ids = [...new Set(BANK.map((i) => i.pattern))] as PatternId[]
-  return (
-    <section className="card spots">
-      <h2>Your blind spots</h2>
-      {ids.map((id) => {
-        const s = progress.patterns[id]
-        const level = s ? s.level : -1
-        const label = level < 0 ? 'not tried' : level <= 1 ? 'weak' : level <= 3 ? 'getting there' : 'solid'
-        return (
-          <div className="spot" key={id}>
-            <span>{PATTERN_NAMES[id]}</span>
-            <span className={`meter l${Math.max(0, level)}`}>
-              <i style={{ width: level < 0 ? '0%' : `${((level + 1) / (MAX_LEVEL + 1)) * 100}%` }} />
-            </span>
-            <small>{label}</small>
-          </div>
-        )
-      })}
-    </section>
-  )
+/** Right answers in a row at the end of the round so far. */
+function streakOf(results: boolean[]) {
+  let n = 0
+  for (let i = results.length - 1; i >= 0 && results[i]; i--) n++
+  return n
 }

@@ -1,4 +1,5 @@
 import type { Item, PatternId } from './items/types'
+import { playableThemes, themeOf, type Theme } from './themes'
 
 /** How a learner is doing on one grammar pattern. Kept on the device only. */
 export interface PatternStat {
@@ -16,6 +17,8 @@ export interface Progress {
   patterns: Partial<Record<PatternId, PatternStat>>
   /** ISO dates (yyyy-mm-dd) with at least one finished round, for the weekly goal. */
   days: string[]
+  /** When the first round was finished (ms since 1970), so a round just after midnight isn't a comeback. */
+  firstDoneAt?: number
 }
 
 const KEY = 'tuxie.progress.v1'
@@ -56,16 +59,32 @@ export function recordAnswer(p: Progress, item: Item, ok: boolean): Progress {
   }
 }
 
+/** The player's own calendar date (yyyy-mm-dd, local time), so a round at 00:30 in Prague counts for that day. */
+export function localDay(d = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+/** A comeback needs a real gap, not one sitting across midnight. */
+export const COMEBACK_GAP_MS = 8 * 60 * 60 * 1000
+
+/**
+ * True at most once per device: the finished round that adds the player's second day, at least
+ * 8 hours after their first round. This is the success target's count.
+ */
+export const isComeback = (before: Progress, after: Progress, now = Date.now()) =>
+  before.days.length === 1 && after.days.length === 2 && now - (before.firstDoneAt ?? 0) >= COMEBACK_GAP_MS
+
 export function finishRound(p: Progress, today = new Date()): Progress {
-  const day = today.toISOString().slice(0, 10)
-  return { ...p, rounds: p.rounds + 1, days: p.days.includes(day) ? p.days : [...p.days, day].slice(-60) }
+  const day = localDay(today)
+  return { ...p, firstDoneAt: p.firstDoneAt ?? today.getTime(), rounds: p.rounds + 1, days: p.days.includes(day) ? p.days : [...p.days, day].slice(-60) }
 }
 
 /** Days with a finished round in the 7 days ending today (the "4 of 7 days" weekly goal). */
 export function daysThisWeek(p: Progress, today = new Date()): number {
   const from = new Date(today)
   from.setDate(from.getDate() - 6)
-  const start = from.toISOString().slice(0, 10)
+  const start = localDay(from)
   return p.days.filter((d) => d >= start).length
 }
 
@@ -118,4 +137,20 @@ export const PATTERN_NAMES: Record<PatternId, string> = {
   countable: 'Much, many, advice',
   'question-order': 'Question order',
   comparative: 'Bigger, more, than',
+}
+
+/** The next round stays in one scene of life; scenes take turns, round by round. */
+export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random): { theme: Theme | null; items: Item[] } {
+  const themes = playableThemes(bank)
+  if (!themes.length) return { theme: null, items: pickRound(bank, p, 5, rand) }
+  const theme = themes[p.rounds % themes.length]
+  return { theme, items: pickRound(bank.filter((i) => themeOf(i.context) === theme.id), p, 5, rand) }
+}
+
+/** How one pattern shows on the blind-spot map: share right, a colour and a short label. */
+export function spotOf(s: PatternStat | undefined): { rate: number | null; tone: 'none' | 'bad' | 'mid' | 'good'; label: string } {
+  if (!s || s.tries === 0) return { rate: null, tone: 'none', label: 'not tried' }
+  const rate = s.right / s.tries
+  const tone = rate >= 0.8 ? 'good' : rate >= 0.5 ? 'mid' : 'bad'
+  return { rate, tone, label: `${s.right} of ${s.tries} right` }
 }

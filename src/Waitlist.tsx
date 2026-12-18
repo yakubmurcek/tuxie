@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { visitSource } from './track'
+import { Tuxie } from './Tuxie'
 
 /** Version of the notice shown next to the form; stored with each sign-up as proof of what they agreed to. */
-export const NOTICE_VERSION = '2026-12-16'
+export const NOTICE_VERSION = '2026-12-17.1'
 
 type State = 'idle' | 'sending' | 'done' | 'error'
 
@@ -17,7 +19,7 @@ export function Waitlist() {
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, noticeVersion: NOTICE_VERSION, source: 'round-summary' }),
+        body: JSON.stringify({ email, noticeVersion: NOTICE_VERSION, source: 'round-summary', channel: visitSource() }),
       })
       const body = (await res.json().catch(() => ({}))) as { error?: string }
       if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.')
@@ -31,15 +33,18 @@ export function Waitlist() {
   if (state === 'done')
     return (
       <div className="waitlist done">
-        <b>You're on the list. 🎉</b>
-        <p>We'll email you when new rounds and the app are ready.</p>
+        <Tuxie mood="cheer" size={56} className="wl-tux" />
+        <b>You're on the list.</b>
+        <p>You'll get the first drills as soon as they start.</p>
       </div>
     )
 
   return (
     <form className="waitlist" onSubmit={submit}>
-      <b>Want more rounds?</b>
-      <p>Tuxie is new. Leave your email and we'll tell you when the full app is out.</p>
+      <Tuxie mood="happy" size={56} className="wl-tux" />
+      <span className="wl-kicker">Early access · free</span>
+      <b>A B2 First drill every morning</b>
+      <p>We're launching a 5-sentence drill by email, every day until your exam. Join now to get it first. Cheaper than paying for the exam twice.</p>
       <div className="row">
         <input
           type="email"
@@ -57,7 +62,7 @@ export function Waitlist() {
       </div>
       {state === 'error' && <p className="err">{message}</p>}
       <small>
-        Only for Tuxie launch news. Unsubscribe any time. <a href="/privacy.html">Privacy</a>
+        Only Tuxie drills and news. Unsubscribe any time. <a href="/privacy.html">Privacy</a>
       </small>
     </form>
   )
