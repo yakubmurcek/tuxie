@@ -15,6 +15,7 @@ concurrency:
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main' # a by-hand run from another branch never deploys it
+    environment: production # the Cloudflare keys live only here, and the environment admits only main
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
