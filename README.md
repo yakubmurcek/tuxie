@@ -22,25 +22,22 @@ Add items to a JSON file in `src/items/bank/` following `src/items/types.ts`. `n
 
 ## How we ship
 
-Three stages, two long-lived branches. Keep it this light until there are real users.
+One branch, `main`, is production. Every change is a short branch and one pull request into `main` (squash merge, branch deleted); every push to `main` deploys.
 
-| Stage | Branch | Where | Who sees it |
-|---|---|---|---|
-| Dev | `dev` | http://tuxie (Vite dev server on atlas, hot reload) | Jakub, on the tailnet |
-| Preview | `dev` | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev | friends, testers |
-| Production | `main` | every push to `main` deploys by itself → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone |
+| Stage      | Where                                                                                  | Who sees it           |
+| ---------- | -------------------------------------------------------------------------------------- | --------------------- |
+| Dev        | http://tuxie (Vite dev server on atlas, hot reload)                                    | Jakub, on the tailnet |
+| Preview    | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev          | friends, testers      |
+| Production | every push to `main` → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone              |
 
 Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`).
 
-**A release, start to finish**
+**A change, start to finish**
 
-1. All work lands on `dev` in small commits; each message says what changed for the player and why. `.github/workflows/check.yml` runs `npm run check` on every push and PR.
-2. Ship small and often: when a session finishes a task on `dev`, it opens one PR `dev` → `main` (title in plain words, body says what changes for players and how to roll back) and hands it over with `tasks ready <task> <pr>`. A push to `dev` after that hand-off holds the release until it is handed over again.
-3. Beacon's merge gate (on atlas, every minute) merges it by itself when the rules in `.agent/automerge.json` hold: both check runs green on the current `main`, a fresh AI reviewer passes it against its task, at most 2 releases a day between 9:00 and 21:00. It uses a **merge commit and keeps `dev`**. After each release `dev` is one merge commit behind `main`; the gate brings it up to date first, which is expected.
-4. The push to `main` runs `.github/workflows/deploy.yml`: `npm ci && npm run deploy` (PostHog key check, `npm run check`, `wrangler deploy`) with the GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. A red deploy leaves the previous version live. Redeploy by hand: Actions → deploy → Run workflow.
+1. A session works on a short branch off the current `main` (`git worktree add`), one finished task per PR, titled `type(scope): summary` in plain words; the body says what changes for players and how to roll back. `.github/workflows/check.yml` runs `npm run check` on the PR.
+2. The session hands it over with `tasks ready <task> <pr>`. Beacon's merge gate merges it by itself when the rules in `.agent/automerge.json` hold: every required check green on an up-to-date branch, a fresh AI reviewer passes it against its task, at most 2 a day between 9:00 and 21:00. The ruleset on `main` blocks direct pushes, force-pushes and merges with red or stale checks.
+3. The push to `main` runs `.github/workflows/deploy.yml`: `npm ci && npm run deploy` (PostHog key check, `npm run check`, `wrangler deploy`) with the GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. A red deploy leaves the previous version live. Redeploy by hand: Actions → deploy → Run workflow.
 
-**What still needs a human merge.** A release that touches `.github/`, `.agent/`, `CLAUDE.md` or database SQL (`supabase/`, `*.sql`), or is bigger than 400 lines or 30 files (the studied limit for one review), waits: the gate posts a "Needs you: merge?" card on its task. Merge it on GitHub with **Create a merge commit** (never squash) and **do not delete `dev`**. The rules file itself is read from `main` on GitHub, so a change to it only counts once a human has merged it.
+**What still needs a human merge.** A PR touching CI (`.github/`), the gate rules (`.agent/`), `CLAUDE.md`, build or deploy config (`package.json`, lockfiles, `wrangler.jsonc`, `vite.config.*`) or database SQL (`supabase/`, `*.sql`), or bigger than 400 lines or 30 files (the studied limit for one review), waits: the gate posts a "Needs you: merge?" card on its task. The rules file itself is read from `main` on GitHub, so a change to it only counts once a human has merged it.
 
-**Roll back.** `npx wrangler rollback` puts the previous Worker version live at once; then `git revert -m 1 <merge commit>` on `main` and merge that into `dev`. One reverted release stops the gate's auto-merges for Tuxie until Jakub allows them again.
-
-The repo is private on the free plan, so GitHub has no branch protection here: the gate's own checks (green runs, review, deny paths) are the only guard before `main`. Keep "Automatically delete head branches" off in the repo settings, or GitHub would delete `dev` on every release.
+**Roll back.** `npx wrangler rollback` puts the previous Worker version live at once; then a PR reverting the squash commit on `main`. One reverted merge stops the gate's auto-merges for Tuxie until Jakub allows them again.
