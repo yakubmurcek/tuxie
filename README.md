@@ -22,17 +22,22 @@ Add items to a JSON file in `src/items/bank/` following `src/items/types.ts`. `n
 
 ## How we ship
 
-Three stages, one branch each. Keep it this light until there are real users.
+One branch, `main`, is production. Every change is a short branch and one pull request into `main` (squash merge, branch deleted); every push to `main` deploys.
 
-| Stage | Branch | Where | Who sees it |
-|---|---|---|---|
-| Dev | `dev` | http://tuxie (Vite dev server on atlas, hot reload) | Jakub, on the tailnet |
-| Preview | `dev` | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev | friends, testers |
-| Production | `main` | `npm run deploy` → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone |
+| Stage      | Where                                                                                  | Who sees it           |
+| ---------- | -------------------------------------------------------------------------------------- | --------------------- |
+| Dev        | http://tuxie (Vite dev server on atlas, hot reload)                                    | Jakub, on the tailnet |
+| Preview    | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev          | friends, testers      |
+| Production | every push to `main` → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone              |
 
-Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Both deploy scripts run `npm run check` first. Auth: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the env (from `secrets`). Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`). Roll back: `wrangler rollback`.
+Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`).
 
-- All work lands on `dev` in small commits; each message says what changed for the player and why.
-- `.github/workflows/check.yml` runs `npm run check` on every push and PR. Red means it does not go to `main`.
-- `main` changes only through a reviewed PR from `dev`; the PR says how to roll it back (revert the merge commit).
-- Bigger decisions and their reasons live in `docs/` (e.g. `docs/b2-first-notes.md`) and in the PR text.
+**A change, start to finish**
+
+1. A session works on a short branch off the current `main` (`git worktree add`), one finished task per PR, titled `type(scope): summary` in plain words; the body says what changes for players and how to roll back. `.github/workflows/check.yml` runs `npm run check` on the PR.
+2. The session hands it over with `tasks ready <task> <pr>`. Beacon's merge gate merges it by itself when the rules in `.agent/automerge.json` hold: every required check green on an up-to-date branch, a fresh AI reviewer passes it against its task, at most 2 a day between 9:00 and 21:00. The ruleset on `main` blocks direct pushes, force-pushes and merges with red or stale checks.
+3. The push to `main` runs `.github/workflows/deploy.yml`: `npm ci && npm run deploy` (PostHog key check, `npm run check`, `wrangler deploy`) with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the GitHub environment `production`, which only `main` can use. A red deploy leaves the previous version live. Redeploy by hand: Actions → deploy → Run workflow.
+
+**What still needs a human merge.** A PR touching CI (`.github/`), the gate rules (`.agent/`), `CLAUDE.md`, build or deploy config (`package.json`, lockfiles, `wrangler.jsonc`, `vite.config.*`, `scripts/`) or database SQL (`supabase/`, `*.sql`), or bigger than 400 lines or 30 files (the studied limit for one review), waits: the gate posts a "Needs you: merge?" card on its task. The rules file itself is read from `main` on GitHub, so a change to it only counts once a human has merged it.
+
+**Roll back.** `npx wrangler rollback` puts the previous Worker version live at once; then a PR reverting the squash commit on `main`. One reverted merge stops the gate's auto-merges for Tuxie until Jakub allows them again.
