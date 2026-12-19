@@ -66,11 +66,11 @@ export function localDay(d = new Date()): string {
 }
 
 /** A comeback needs a real gap, not one sitting across midnight. */
-export const COMEBACK_GAP_MS = 8 * 60 * 60 * 1000
+export const COMEBACK_GAP_MS = 3 * 60 * 60 * 1000
 
 /**
  * True at most once per device: the finished round that adds the player's second day, at least
- * 8 hours after their first round. This is the success target's count.
+ * 3 hours after their first round. This is the success target's count.
  */
 export const isComeback = (before: Progress, after: Progress, now = Date.now()) =>
   before.days.length === 1 && after.days.length === 2 && now - (before.firstDoneAt ?? 0) >= COMEBACK_GAP_MS
