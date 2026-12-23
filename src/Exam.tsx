@@ -3,6 +3,7 @@ import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import type { Progress } from './progress'
 import { Report } from './Report'
+import { clearStep, loadStep, saveStep } from './session'
 import { countWords, markAnswer, MARKS_EACH, modelAnswer, PER_SET, usesKey, type Transformation } from './transform'
 import { buzz } from './useRound'
 
@@ -63,20 +64,28 @@ export function ExamSet({
 }
 
 function Question({ t, n, total, onNext }: { t: Transformation; n: number; total: number; onNext: (marks: number) => void }) {
-  const [answer, setAnswer] = useState('')
-  const [marks, setMarks] = useState<0 | 1 | 2 | null>(null)
+  // A reload lands on the same question with the same answer, so a checked one can't be answered twice.
+  const [saved] = useState(() => loadStep<{ answer: string; marks: 0 | 1 | 2 } | null>(t.id, null))
+  const [answer, setAnswer] = useState(saved?.answer ?? '')
+  const [marks, setMarks] = useState<0 | 1 | 2 | null>(saved?.marks ?? null)
   const input = useRef<HTMLInputElement>(null)
   const words = countWords(answer)
   const fits = words >= 2 && words <= 5
-  const ready = fits && usesKey(t, answer)
+  const keyed = usesKey(t, answer)
+  const ready = fits && keyed
+
+  const finish = (m: 0 | 1 | 2) => {
+    setMarks(m)
+    saveStep(t.id, { answer, marks: m })
+  }
 
   const check = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!ready) return
+    if (!ready || marks !== null) return
     input.current?.blur()
     const m = markAnswer(t, answer)
     buzz(m === MARKS_EACH)
-    setMarks(m)
+    finish(m)
   }
 
   return (
@@ -114,14 +123,14 @@ function Question({ t, n, total, onNext }: { t: Transformation; n: number; total
       </section>
       {marks === null ? (
         <>
-          <p className="exam-rules" aria-live="polite">
-            <span className={fits ? 'ok' : ''}>{words} of 2–5 words</span>
-            <span className={usesKey(t, answer) ? 'ok' : ''}>uses {t.key}</span>
+          <p className="exam-rules">
+            <span className={fits ? 'ok' : ''}>{fits && '✓ '}{words} of 2–5 words</span>
+            <span className={keyed ? 'ok' : ''}>{keyed ? `✓ ${t.key} used` : `${t.key} still missing`}</span>
           </p>
           <button className="primary wide" disabled={!ready}>
             Check
           </button>
-          <button type="button" className="exam-skip" onClick={() => setMarks(0)}>
+          <button type="button" className="exam-skip" onClick={() => finish(0)}>
             Show me the answer
           </button>
         </>
@@ -135,11 +144,14 @@ function Question({ t, n, total, onNext }: { t: Transformation; n: number; total
           </div>
           {marks < MARKS_EACH && answer.trim() && (
             <p className="yours">
-              You wrote: <b>{answer.trim()}</b>
+              You wrote: <b className="ph-mask">{answer.trim()}</b>
             </p>
           )}
           <p className="lk-rule">{t.rule}</p>
-          <button type="button" className="primary wide" onClick={() => onNext(marks)} autoFocus>
+          <button type="button" className="primary wide" onClick={() => {
+              clearStep(t.id)
+              onNext(marks)
+            }} autoFocus>
             {n === total ? 'See my marks' : 'Next'} <Icon name="arrow" size={18} />
           </button>
           <Report item={t.id} />

@@ -79,7 +79,7 @@ export default function App() {
       const exam = progress.exam ?? { seen: [], marks: 0, outOf: 0 }
       const p: Progress = {
         ...progress,
-        exam: { seen: [...new Set([...exam.seen, item.id])], marks: exam.marks + marks, outOf: exam.outOf + MARKS_EACH },
+        exam: { seen: [...exam.seen.filter((id) => id !== item.id), item.id], marks: exam.marks + marks, outOf: exam.outOf + MARKS_EACH },
       }
       if (screen.index + 1 === screen.items.length) {
         finish(p)
@@ -157,7 +157,7 @@ export default function App() {
         <div className="hero-art">
           <Tuxie mood="happy" size={120} />
         </div>
-        <h1>{days !== null && days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : 'Fewer slips on exam day.'}</h1>
+        <h1 className="ph-mask">{days !== null && days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : 'Fewer slips on exam day.'}</h1>
         <p>5 real-world sentences. Spot the grammar slip examiners mark down, fix it, learn the rule. About 90 seconds.</p>
         {progress.rounds === 0 && <Demo />}
         <ol className="steps" aria-label="How it works">

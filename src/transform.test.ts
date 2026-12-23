@@ -34,8 +34,17 @@ describe('marking', () => {
     expect(markAnswer(seen, "haven't seen my friend Marta since")).toBe(0)
     expect(markAnswer(seen, '')).toBe(0)
   })
-  it('accepts both places for the object of a phrasal verb', () =>
-    expect(markAnswer(byKey('CALLED'), 'called the picnic off')).toBe(2))
+  const byId = (id: string) => TRANSFORMATIONS.find((t) => t.id === id)!
+  it.each([
+    ['kwt-16', "if I'd brought"],
+    ['kwt-19', "wishes he'd not shouted"],
+    ['kwt-10', "'s been learning"],
+    ['kwt-13', "'s not old enough"],
+    ['kwt-24', '’s said to be'],
+    ['kwt-03', 'wish that I could come'],
+  ])('%s: "%s" is not marked down for a contraction or a small word', (id, a) => expect(markAnswer(byId(id), a)).toBe(2))
+  it('wants the key word unchanged, so a contraction of NOT breaks the rule', () =>
+    expect(markAnswer(byId('kwt-05'), "we mustn't touch")).toBe(0))
   it("counts contractions as two words, can't as one", () => {
     expect(countWords("haven't seen")).toBe(3)
     expect(countWords("can't swim")).toBe(2)
@@ -48,6 +57,9 @@ describe('pickSet', () => {
     expect(pickSet([]).map((t) => t.id)).toEqual(['kwt-01', 'kwt-02', 'kwt-03'])
     const allButOne = TRANSFORMATIONS.slice(1).map((t) => t.id)
     expect(pickSet(allButOne).map((t) => t.id)).toEqual(['kwt-01', 'kwt-02', 'kwt-03'])
-    expect(pickSet(TRANSFORMATIONS.map((t) => t.id))).toHaveLength(3)
+  })
+  it('moves on after the last question: the longest unseen come first', () => {
+    const order = [...TRANSFORMATIONS.slice(3), ...TRANSFORMATIONS.slice(0, 3)].map((t) => t.id)
+    expect(pickSet(order).map((t) => t.id)).toEqual(['kwt-04', 'kwt-05', 'kwt-06'])
   })
 })

@@ -28,7 +28,7 @@ export function Plan({ progress, onExamDate }: { progress: Progress; onExamDate:
   return (
     <section className="card plan">
       <div className="spots-head">
-        <h2>{days === null ? 'When is your exam?' : days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to go` : days === 0 ? 'Exam day. Good luck!' : 'How did it go?'}</h2>
+        <h2 className="ph-mask">{days === null ? 'When is your exam?' : days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to go` : days === 0 ? 'Exam day. Good luck!' : 'How did it go?'}</h2>
         <Tuxie mood="happy" size={44} />
       </div>
       <label className="plan-row">
