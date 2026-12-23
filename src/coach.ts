@@ -26,6 +26,10 @@ const TIPS: Record<PatternId, string[]> = {
   article: ['A, an, the: tested in Use of English Part 2.', 'Missing articles: a top Writing slip.'],
   'question-order': ['Questions come up a lot in Speaking.', 'Fast speech, wrong order. Watch it.'],
   comparative: ['Comparisons: Use of English Parts 2 and 4.', 'Clean comparatives help your essay.'],
+  passive: ['Passives: a Part 4 regular.', 'A clean passive shows range in Writing.'],
+  conditional: ['If and wish: Part 4 tests both.', 'Conditionals show range in Writing.'],
+  relative: ['Who, which, that: Use of English Part 2.', 'Relative clauses make essays flow.'],
+  'phrasal-verb': ['Phrasal verbs: look out in Part 1.', 'One small particle, one whole mark.'],
 }
 
 const HINTS: Record<PatternId, string[]> = {
@@ -37,6 +41,10 @@ const HINTS: Record<PatternId, string[]> = {
   article: ['Check a, an and the.', 'Is every noun introduced right?'],
   'question-order': ['Is it a question? Check the order.', 'Where does the helping verb go?'],
   comparative: ['Something is compared. Check it.', 'Bigger, more, than: check that part.'],
+  passive: ['Who does the action here?', 'Look at be and the verb after it.'],
+  conditional: ['Real or imaginary? Check both verbs.', 'Look at the verb after if or wish.'],
+  relative: ['Person or thing? Check the link word.', 'Look at the word joining the parts.'],
+  'phrasal-verb': ['Verb plus small word: do they match?', 'Check the little word after the verb.'],
 }
 
 const HALFWAY = ['Two to go. Keep that focus.', 'B2 First opens doors. Two more.', 'Two more, then your blind-spot map.']

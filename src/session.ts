@@ -1,4 +1,5 @@
 import type { Item } from './items/types'
+import { TRANSFORMATIONS, type Transformation } from './transform'
 import { THEMES, type Theme } from './themes'
 
 /**
@@ -9,6 +10,7 @@ export type Screen =
   | { name: 'home' }
   | { name: 'round'; theme: Theme | null; items: Item[]; index: number; results: boolean[] }
   | { name: 'summary'; items: Item[]; results: boolean[] }
+  | { name: 'exam'; items: Transformation[]; index: number; marks: number[] }
 
 const KEY = 'tuxie.screen.v1'
 
@@ -16,6 +18,7 @@ type Stored =
   | { name: 'home' }
   | { name: 'round'; theme: string | null; ids: string[]; index: number; results: boolean[] }
   | { name: 'summary'; ids: string[]; results: boolean[] }
+  | { name: 'exam'; ids: string[]; index: number; marks: number[] }
 
 export function saveScreen(s: Screen, storage: Pick<Storage, 'setItem'> = sessionStorage) {
   const stored: Stored =
@@ -23,7 +26,9 @@ export function saveScreen(s: Screen, storage: Pick<Storage, 'setItem'> = sessio
       ? s
       : s.name === 'round'
         ? { name: 'round', theme: s.theme?.id ?? null, ids: s.items.map((i) => i.id), index: s.index, results: s.results }
-        : { name: 'summary', ids: s.items.map((i) => i.id), results: s.results }
+        : s.name === 'exam'
+          ? { name: 'exam', ids: s.items.map((i) => i.id), index: s.index, marks: s.marks }
+          : { name: 'summary', ids: s.items.map((i) => i.id), results: s.results }
   try {
     storage.setItem(KEY, JSON.stringify(stored))
   } catch {
@@ -36,6 +41,10 @@ export function loadScreen(bank: Item[], storage: Pick<Storage, 'getItem'> = ses
   try {
     const s = JSON.parse(storage.getItem(KEY) ?? 'null') as Stored | null
     if (!s || s.name === 'home') return { name: 'home' }
+    if (s.name === 'exam') {
+      const items = s.ids.map((id) => TRANSFORMATIONS.find((t) => t.id === id))
+      return items.every((t) => !!t) ? { name: 'exam', items, index: s.index, marks: s.marks } : { name: 'home' }
+    }
     const byId = new Map(bank.map((i) => [i.id, i]))
     const items = s.ids.map((id) => byId.get(id))
     if (items.some((i) => !i)) return { name: 'home' }

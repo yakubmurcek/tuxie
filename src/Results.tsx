@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Icon } from './Icons'
 import { BANK } from './items/bank'
 import type { PatternId } from './items/types'
 import { daysThisWeek, PATTERN_NAMES, spotOf, type Progress } from './progress'
@@ -40,8 +41,12 @@ export function Week({ progress }: { progress: Progress }) {
   )
 }
 
-/** Where the learner slips: one bar per grammar pattern = share answered right, weakest first. */
-export function BlindSpots({ progress }: { progress: Progress }) {
+/** Topics shown before "Show all": enough to act on without a long scroll. */
+const TOP_SPOTS = 4
+
+/** Where the learner slips: one tile per grammar topic, weakest first. A tap practises that topic. */
+export function BlindSpots({ progress, onTopic }: { progress: Progress; onTopic: (pattern: PatternId) => void }) {
+  const [all, setAll] = useState(false)
   const ids = [...new Set(BANK.map((i) => i.pattern))] as PatternId[]
   const rows = ids
     .map((id) => ({ id, ...spotOf(progress.patterns[id]) }))
@@ -50,20 +55,34 @@ export function BlindSpots({ progress }: { progress: Progress }) {
     <section className="card spots">
       <div className="spots-head">
         <h2>Your blind spots</h2>
-        <small>Weakest first</small>
+        <small>Tap to practise</small>
       </div>
       <div className="spot-grid">
-        {rows.map((r, n) => (
-          <div className={`spot ${r.tone}`} key={r.id} style={{ '--n': n } as React.CSSProperties}>
-            <span className="spot-pct">{r.rate === null ? '–' : `${Math.round(r.rate * 100)}%`}</span>
+        {(all ? rows : rows.slice(0, TOP_SPOTS)).map((r, n) => (
+          <button
+            className={`spot ${r.tone}`}
+            key={r.id}
+            style={{ '--n': n } as React.CSSProperties}
+            onClick={() => onTopic(r.id)}
+            aria-label={`Practise ${PATTERN_NAMES[r.id]}, ${r.label}`}
+          >
+            <span className="spot-top">
+              <span className="spot-pct">{r.rate === null ? 'New' : `${Math.round(r.rate * 100)}%`}</span>
+              <Icon name="arrow" size={18} />
+            </span>
             <span className="spot-name">{PATTERN_NAMES[r.id]}</span>
             <span className={`meter ${r.tone}`}>
               <i style={{ width: `${Math.max(r.rate === null ? 0 : 6, (r.rate ?? 0) * 100)}%` }} />
             </span>
             <small>{r.label}</small>
-          </div>
+          </button>
         ))}
       </div>
+      {!all && (
+        <button className="ghost spots-all" onClick={() => setAll(true)}>
+          Show all {rows.length} topics
+        </button>
+      )}
     </section>
   )
 }

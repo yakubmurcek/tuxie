@@ -35,4 +35,11 @@ describe('funnel events', () => {
     expect(parseEvent('{"e":"answer","a":{"item":"<script>","spot":"found"}}')).toBeNull()
     expect(parseEvent('{"e":"answer","a":{"item":"sva-03","spot":"hacked"}}')).toBeNull()
   })
+
+  it('counts a reported sentence by item and reason only', () => {
+    const e = parseEvent('{"e":"report","src":"share","r":{"item":"sva-03","reason":"also-right","note":"me@x.cz"}}')
+    expect(eventPoint(e!, 'CZ').blobs).toEqual(['report', 'share', 'CZ', 'sva-03', 'also-right'])
+    expect(parseEvent('{"e":"report","r":{"item":"sva-03","reason":"free text"}}')).toBeNull()
+    expect(parseEvent('{"e":"report","r":null}')).toBeNull()
+  })
 })

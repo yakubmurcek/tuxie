@@ -11,6 +11,10 @@ export type PatternId =
   | 'countable' // much/many, uncountable nouns (advice, information)
   | 'question-order' // do-support and word order in questions
   | 'comparative' // comparative and superlative forms
+  | 'passive' // be + past participle, reporting passives
+  | 'conditional' // if-sentences, wish and regret
+  | 'relative' // who/which/that/whose, no repeated pronoun
+  | 'phrasal-verb' // the right particle: call off, put off, take up
 
 export interface ErrorItem {
   kind: 'error'

@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { emptyProgress, finishRound, isComeback, localDay, spotOf } from './progress'
+import { BANK } from './items/bank'
+import {
+  daysToExam,
+  dueRepeats,
+  emptyProgress,
+  finishRound,
+  isComeback,
+  localDay,
+  pickThemedRound,
+  pickTopicRound,
+  recordAnswer,
+  spotOf,
+} from './progress'
 
 describe('blind-spot map', () => {
   it('shows a topic answered right every time as good, not weak', () =>
@@ -28,5 +40,59 @@ describe('days and comebacks', () => {
     const late = finishRound(emptyProgress(), new Date(2027, 0, 5, 23, 50))
     const after = finishRound(late, new Date(2027, 0, 6, 0, 10))
     expect(isComeback(late, after, new Date(2027, 0, 6, 0, 10).getTime())).toBe(false)
+  })
+})
+
+describe('missed sentences come back', () => {
+  const miss = BANK.find((i) => i.id === 'sva-01')!
+  const day = new Date(2027, 0, 5, 10)
+  const afterMiss = finishRound(recordAnswer(emptyProgress(), miss, false), day)
+
+  it('waits one round on the same day, but not until the next day', () => {
+    expect(dueRepeats(BANK, afterMiss, day)).toEqual([])
+    expect(dueRepeats(BANK, finishRound(afterMiss, day), day)).toEqual([miss])
+    expect(dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))).toEqual([miss])
+  })
+  it('puts it in the next round and keeps five sentences with one correct one', () => {
+    for (let n = 0; n < 50; n++) {
+      const { items } = pickThemedRound(BANK, afterMiss, Math.random, new Date(2027, 0, 6, 9))
+      expect(items).toContain(miss)
+      expect(new Set(items).size).toBe(5)
+      expect(items.filter((i) => i.kind === 'clean')).toHaveLength(1)
+    }
+  })
+  it('stops once it is answered right', () => {
+    const fixed = recordAnswer(afterMiss, miss, true)
+    expect(dueRepeats(BANK, fixed, new Date(2027, 0, 7))).toEqual([])
+  })
+  it('works for players from before this existed', () => {
+    const old = { ...finishRound(emptyProgress(), day), missed: undefined }
+    expect(dueRepeats(BANK, old, new Date(2027, 0, 6))).toEqual([])
+  })
+})
+
+describe('rounds', () => {
+  it("a newcomer's first sentence always holds a mistake", () => {
+    for (let n = 0; n < 50; n++) expect(pickThemedRound(BANK, emptyProgress()).items[0].kind).toBe('error')
+  })
+  it('every topic fills a round of its own', () => {
+    for (const pattern of new Set(BANK.map((i) => i.pattern))) {
+      const { items } = pickTopicRound(BANK, finishRound(emptyProgress()), pattern)
+      expect(items).toHaveLength(5)
+      expect(items.every((i) => i.pattern === pattern)).toBe(true)
+    }
+  })
+})
+
+describe('days to the exam', () => {
+  const on = (examDate?: string) => daysToExam({ ...emptyProgress(), examDate }, new Date(2027, 2, 27, 23, 30))
+  it('counts calendar days, also across the clock change', () => {
+    expect(on('2027-03-29')).toBe(2)
+    expect(on('2027-03-27')).toBe(0)
+    expect(on('2027-03-20')).toBe(-7)
+  })
+  it('is null without a usable date', () => {
+    expect(on()).toBeNull()
+    expect(on('soon')).toBeNull()
   })
 })

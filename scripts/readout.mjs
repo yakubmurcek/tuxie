@@ -41,6 +41,10 @@ const missed = await sql(`SELECT blob4 AS item,
 FROM tuxie_events WHERE blob1 = 'answer' AND ${window} AND ${notUs}
 GROUP BY item HAVING answers >= 10 ORDER BY miss_share DESC LIMIT 10`)
 
+const reports = await sql(`SELECT blob4 AS item, blob5 AS reason, SUM(_sample_interval) AS reports
+FROM tuxie_events WHERE blob1 = 'report' AND ${window} AND ${notUs}
+GROUP BY item, reason ORDER BY reports DESC LIMIT 20`)
+
 const comebacks = funnel.reduce((n, r) => n + Number(r.comebacks), 0)
 console.log(`Tuxie numbers ${since ? `since ${since}` : 'for the last 7 days'} (strangers only)\n`)
 console.log(`Came back on a later day: ${comebacks} of 10 (target)\n`)
@@ -50,3 +54,7 @@ else console.table(funnel.map((r) => ({ ...r, source: r.source || '(none)' })))
 console.log('Most-missed sentences (at least 10 answers):')
 if (missed.length) console.table(missed)
 else console.log('  not enough answers yet')
+if (reports.length) {
+  console.log('Sentences players reported as wrong (read these first):')
+  console.table(reports)
+}

@@ -9,6 +9,10 @@ const PATTERNS = new Set([
   'countable',
   'question-order',
   'comparative',
+  'passive',
+  'conditional',
+  'relative',
+  'phrasal-verb',
 ])
 
 /** Split a sentence into word tokens the learner can tap (punctuation stays attached to its word). */

@@ -19,6 +19,12 @@ export interface Progress {
   days: string[]
   /** When the first round was finished (ms since 1970), so a round just after midnight isn't a comeback. */
   firstDoneAt?: number
+  /** Sentences answered wrong and not yet put right: id → the round number of the miss. */
+  missed?: Record<string, number>
+  /** The player's exam date (yyyy-mm-dd), if they gave one. Stays on the device. */
+  examDate?: string
+  /** Part 4 questions already done, and the marks collected on them. */
+  exam?: { seen: string[]; marks: number; outOf: number }
 }
 
 const KEY = 'tuxie.progress.v1'
@@ -52,8 +58,12 @@ export function recordAnswer(p: Progress, item: Item, ok: boolean): Progress {
     level: ok ? Math.min(MAX_LEVEL, s.level + 1) : Math.max(0, s.level - 2),
     lastRound: p.rounds + 1,
   }
+  const missed = { ...p.missed }
+  if (ok) delete missed[item.id]
+  else missed[item.id] = p.rounds + 1
   return {
     ...p,
+    missed,
     seen: p.seen.includes(item.id) ? p.seen : [...p.seen, item.id],
     patterns: { ...p.patterns, [item.pattern]: next },
   }
@@ -93,7 +103,7 @@ export function daysThisWeek(p: Progress, today = new Date()): number {
  * Weak and long-unpractised patterns come first; unseen sentences before seen ones.
  * `rand` is injectable so tests are repeatable.
  */
-export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.random): Item[] {
+export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.random, maxPerPattern = 2): Item[] {
   const seen = new Set(p.seen)
   const need = (pattern: PatternId) => {
     const s = p.patterns[pattern]
@@ -108,13 +118,13 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
   const errors = byScore(bank.filter((i) => i.kind === 'error'))
   const cleans = byScore(bank.filter((i) => i.kind === 'clean'))
 
-  // At most two items from one pattern per round, so a round mixes rules.
+  // At most two items from one pattern per round, so a round mixes rules (a topic round lifts this).
   const picked: Item[] = []
   const perPattern = new Map<PatternId, number>()
   for (const item of errors) {
     if (picked.length >= size - 1) break
     const n = perPattern.get(item.pattern) ?? 0
-    if (n >= 2) continue
+    if (n >= maxPerPattern) continue
     perPattern.set(item.pattern, n + 1)
     picked.push(item)
   }
@@ -137,14 +147,70 @@ export const PATTERN_NAMES: Record<PatternId, string> = {
   countable: 'Much, many, advice',
   'question-order': 'Question order',
   comparative: 'Bigger, more, than',
+  passive: 'Passive',
+  conditional: 'If and wish',
+  relative: 'Who, which, that',
+  'phrasal-verb': 'Phrasal verbs',
 }
 
-/** The next round stays in one scene of life; scenes take turns, round by round. */
-export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random): { theme: Theme | null; items: Item[] } {
+const MAX_REPEATS = 2
+
+/**
+ * Missed sentences ready to come back, oldest miss first: after at least one round in between, or on a
+ * later day (recalling after a gap is what makes it stick).
+ */
+export function dueRepeats(bank: Item[], p: Progress, today = new Date()): Item[] {
+  const newDay = p.days.at(-1) !== localDay(today)
+  const missed = p.missed ?? {}
+  return bank
+    .filter((i) => i.id in missed && (newDay || p.rounds + 1 - missed[i.id] >= 2))
+    .sort((a, b) => missed[a.id] - missed[b.id])
+    .slice(0, MAX_REPEATS)
+}
+
+/** Swap due repeats into a round, each for a sentence of the same kind, so the one-clean-sentence rule holds. */
+function withRepeats(round: Item[], due: Item[]): Item[] {
+  const out = [...round]
+  for (const item of due) {
+    if (out.includes(item)) continue
+    const at = out.findIndex((i) => i.kind === item.kind && !due.includes(i))
+    if (at >= 0) out[at] = item
+  }
+  return out
+}
+
+/** A newcomer's first sentence always holds a mistake: Tuxie has just asked them to find one. */
+function mistakeFirst(round: Item[]): Item[] {
+  const at = round.findIndex((i) => i.kind === 'error')
+  return at > 0 ? [round[at], ...round.slice(0, at), ...round.slice(at + 1)] : round
+}
+
+export interface Round {
+  theme: Theme | null
+  items: Item[]
+}
+
+/** The next round stays in one scene of life (scenes take turns), plus up to two sentences missed earlier. */
+export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random, today = new Date()): Round {
   const themes = playableThemes(bank)
-  if (!themes.length) return { theme: null, items: pickRound(bank, p, 5, rand) }
-  const theme = themes[p.rounds % themes.length]
-  return { theme, items: pickRound(bank.filter((i) => themeOf(i.context) === theme.id), p, 5, rand) }
+  const theme = themes.length ? themes[p.rounds % themes.length] : null
+  const pool = theme ? bank.filter((i) => themeOf(i.context) === theme.id) : bank
+  const items = pickRound(pool, p, 5, rand)
+  return { theme, items: p.rounds === 0 ? mistakeFirst(items) : withRepeats(items, dueRepeats(bank, p, today)) }
+}
+
+/** Five sentences on one grammar topic, picked from the blind-spot map or a teacher's link. */
+export function pickTopicRound(bank: Item[], p: Progress, pattern: PatternId, rand = Math.random): Round {
+  const items = pickRound(bank.filter((i) => i.pattern === pattern), p, 5, rand, 4)
+  return { theme: null, items: p.rounds === 0 ? mistakeFirst(items) : items }
+}
+
+/** Whole days from today to the exam; null without a date, negative once it has passed. */
+export function daysToExam(p: Progress, today = new Date()): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.examDate ?? '')
+  if (!m) return null
+  const utc = (y: number, mo: number, d: number) => Date.UTC(y, mo, d)
+  return Math.round((utc(+m[1], +m[2] - 1, +m[3]) - utc(today.getFullYear(), today.getMonth(), today.getDate())) / 86_400_000)
 }
 
 /** How one pattern shows on the blind-spot map: share right, a colour and a short label. */

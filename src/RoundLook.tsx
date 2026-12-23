@@ -7,6 +7,7 @@ import { lineFor } from './lines'
 import { reducedMotion } from './look'
 import { PATTERN_NAMES } from './progress'
 import { RichScene } from './Scene'
+import { Report } from './Report'
 import { trackAnswer, type AnswerStats } from './track'
 import type { Pose } from './Tuxie'
 import { clearStep, loadStep, saveStep } from './session'
@@ -18,6 +19,8 @@ const LEAVE_MS = 360
 interface Props {
   item: Item
   firstEver?: boolean
+  /** The player missed this sentence in an earlier round. */
+  again?: boolean
   index: number
   total: number
   /** Right answers in a row before this sentence (the combo). */
@@ -36,7 +39,7 @@ const flip = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 
  * edge with his flippers on it, switching corners as the moment changes (watching, hinting,
  * pointing, wincing) and jumping out in front of it when the answer is right.
  */
-export function RoundLook({ item, firstEver, index, total, streak, paused, onDone }: Props) {
+export function RoundLook({ item, firstEver, again, index, total, streak, paused, onDone }: Props) {
   const { phase, tapped, words, inSpan, options, tapWord, looksGood, pick, clear } = useRound(item)
   const [hint, setHint] = useState(false)
   const [leaving, setLeaving] = useState(false)
@@ -119,7 +122,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
   let line: string
   if (phase.step === 'spot') {
     say = hinting ? 'hint' : 'spot'
-    line = hinting ? hintFor(item) : lineFor(firstEver ? 'first' : streak >= 2 ? 'spotStreak' : 'spot', item.id)
+    line = hinting ? hintFor(item) : lineFor(firstEver ? 'first' : again ? 'again' : streak >= 2 ? 'spotStreak' : 'spot', item.id)
   } else if (phase.step === 'fix') {
     say = phase.foundIt ? 'found' : 'missed'
     line = lineFor(phase.foundIt ? 'found' : 'missed', item.id)
@@ -147,6 +150,11 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
         )}
       </div>
 
+      {firstEver && phase.step === 'spot' && (
+        <p className="lk-intro">
+          <b>Cambridge B2 First practice</b>5 sentences · 90 seconds · free
+        </p>
+      )}
       <div className="lk-gap" aria-hidden />
       <div className="lk-coach talk">
         <Bubble say={`${item.id}.${say}`} className="lk-bubble">
@@ -242,6 +250,7 @@ export function RoundLook({ item, firstEver, index, total, streak, paused, onDon
             <button className="primary" onClick={next} autoFocus>
               {index === total - 1 ? 'See my round' : 'Next'}
             </button>
+            <Report item={item.id} />
           </div>
         )}
       </div>

@@ -3,11 +3,13 @@ import { useEffect } from 'react'
 import { examLine, type Interlude } from './coach'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
-import type { Item } from './items/types'
+import { ExamCard } from './Exam'
+import type { Item, PatternId } from './items/types'
 import { lineFor, summaryMoment } from './lines'
 import { PATTERN_NAMES, type Progress } from './progress'
-import { BlindSpots, CountUp, Week } from './Results'
-import { sceneOf } from './Scene'
+import { Plan } from './Plan'
+import { BlindSpots, CountUp } from './Results'
+import { ShareRound } from './ShareRound'
 import type { Pose } from './Tuxie'
 import { Waitlist } from './Waitlist'
 
@@ -65,12 +67,21 @@ export function LookSummary({
   items,
   results,
   progress,
+  friendScore,
   onAgain,
+  onTopic,
+  onExam,
+  onExamDate,
 }: {
   items: Item[]
   results: boolean[]
   progress: Progress
+  /** Set when a friend's link opened this round. */
+  friendScore: number | null
   onAgain: () => void
+  onTopic: (pattern: PatternId) => void
+  onExam: () => void
+  onExamDate: (date: string | undefined) => void
 }) {
   const score = results.filter(Boolean).length
   const best = results.reduce((acc, ok) => ({ run: ok ? acc.run + 1 : 0, max: Math.max(acc.max, ok ? acc.run + 1 : 0) }), { run: 0, max: 0 }).max
@@ -87,14 +98,25 @@ export function LookSummary({
           <p className="combo hot lk-best">
             <Icon name="crystal" size={18} /> Best run <b>×{best}</b>
           </p>
+          {friendScore !== null && (
+            <p className="lk-friend">
+              Your friend got <b>{friendScore}/{results.length}</b> on these.
+            </p>
+          )}
+          <p className="lk-res-hint">Tap a line to see the sentence and its rule.</p>
           <ol className="lk-results">
             {items.map((it, i) => (
               <li key={it.id} className={results[i] ? 'ok' : 'no'} style={{ '--n': i } as React.CSSProperties}>
-                <span className="lk-res-mark">
-                  <Icon name={results[i] ? 'check' : 'cross'} size={16} label={results[i] ? 'right' : 'missed'} />
-                </span>
-                <b>{PATTERN_NAMES[it.pattern]}</b>
-                <small>{sceneOf(it.context).who}</small>
+                <details>
+                  <summary>
+                    <span className="lk-res-mark">
+                      <Icon name={results[i] ? 'check' : 'cross'} size={16} label={results[i] ? 'right' : 'missed'} />
+                    </span>
+                    <b>{PATTERN_NAMES[it.pattern]}</b>
+                    <Icon name="chevron" size={20} className="lk-res-more" />
+                  </summary>
+                  <Reviewed item={it} />
+                </details>
               </li>
             ))}
           </ol>
@@ -109,11 +131,35 @@ export function LookSummary({
         <button className="primary wide" onClick={onAgain}>
           Another 5
         </button>
+        <ShareRound items={items} score={score} />
         <ConsentAsk />
-        <Week progress={progress} />
       </section>
-      <BlindSpots progress={progress} />
+      <BlindSpots progress={progress} onTopic={onTopic} />
+      <ExamCard progress={progress} onStart={onExam} />
+      <Plan progress={progress} onExamDate={onExamDate} />
       <Waitlist />
     </>
+  )
+}
+
+/** One sentence again at the end of the round: as it should be, with the slip crossed out, and the rule. */
+function Reviewed({ item }: { item: Item }) {
+  if (item.kind === 'clean')
+    return (
+      <div className="lk-review">
+        <p>{item.sentence}</p>
+        <small>No mistake here. {item.rule}</small>
+      </div>
+    )
+  const [before, after] = item.wrong.split(item.error)
+  return (
+    <div className="lk-review">
+      <p>
+        {before}
+        <s>{item.error}</s> <b>{item.fix}</b>
+        {after}
+      </p>
+      <small>{item.rule}</small>
+    </div>
   )
 }
