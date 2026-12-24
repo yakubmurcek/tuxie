@@ -28,10 +28,10 @@ The old plan bet on the big B2 First groups. **They are dead.** Two other places
 ## Before anyone sees it: today, 5 minutes
 
 1. 👤 Click Merge on [the ten improvements](https://github.com/yakubmurcek/tuxie/pull/10).
-2. 👤 Say yes to the address **tuxie.jakubmurcek.com**. It's free. It must come first: a player's progress is tied to the address, so moving later would wipe it.
-3. 🤖 Connect the address, check it on a phone, and mark your own devices so your visits don't count.
+2. ✅ The address **tuxie.jakubmurcek.com** is connected (24 December 2026, free). Never move it once strangers play: a player's progress is tied to the address.
+3. 👤 After the merge, open https://tuxie.jakubmurcek.com/?team=1 once on your phone and once on your computer, so your own visits don't count.
 
-All links below use that address and **don't work until step 3 is done**.
+The topic and Part 4 links below **work only after step 1**, because the version live today doesn't have them.
 
 ## Sunday 27 December: 10 minutes
 

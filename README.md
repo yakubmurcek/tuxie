@@ -40,7 +40,7 @@ One branch, `main`, is production. Every change is a short branch and one pull r
 | ---------- | -------------------------------------------------------------------------------------- | --------------------- |
 | Dev        | http://tuxie (Vite dev server on atlas, hot reload)                                    | Jakub, on the tailnet |
 | Preview    | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev          | friends, testers      |
-| Production | every push to `main` → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone              |
+| Production | every push to `main` → https://tuxie.jakubmurcek.com                                   | everyone              |
 
 Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`).
 
