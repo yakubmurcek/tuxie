@@ -12,7 +12,10 @@ Drafted 2026-12-16. Drafts: `docs/launch-drafts.md`. Evidence: `docs/launch-chan
 ## Before anything goes out (agent work)
 1. A trustworthy link (Beacon "trustworthy domain") with `?src=` tags per channel, so every visit is counted by source. Counting is live already.
 2. The success target is agreed (Beacon "success target"): 20 strangers who finish a round and come back on a later day, within 14 days.
-3. The offer text matches reality. The daily drill email is either built or no longer promised.
+3. Every team browser is excluded on the domain strangers get: open it once with `?team=1` on Jakub's Mac Chrome, iPhone and hal3000, and in every agent browser profile. The flag is per domain, so a new custom domain needs this again.
+4. PostHog (EU, free plan, 1 project shared with KhaZix watch; filter Tuxie by host): cookieless tracking and session replay switched on 2026-12-17; replay kept 30 days, events 1 year (free plan); client IP not discarded project-wide because KhaZix uses geo. Key in `.env.production`; `npm run deploy` refuses a build without it.
+5. Open risk, not solved: many B2 First candidates are under 15, the Czech age to consent alone (GDPR Art. 8, Czech law 110/2019 §7); the replay yes may need a parent's yes for them.
+6. The offer text matches reality. The daily drill email is either built or no longer promised.
 
 ## Channels, in order of expected strangers per hour of Jakub's time
 
@@ -50,6 +53,14 @@ Drafted 2026-12-16. Drafts: `docs/launch-drafts.md`. Evidence: `docs/launch-chan
 4. Post one prepared clip a day (1 minute a day, 14 days).
 5. Send 4 prepared creator messages, one a day, the first by 2026-12-18 (write each first line yourself).
 6. Decide on the Czech schools: call them (legal grey zone, see channel 3), or skip for now (default). If calling: 8–9 calls of 2 minutes in early January.
+
+## Money (Jakub OK 2026-12-16: ~€9 one-time exam pass, only after the success target is met)
+Jakub's goal: earn something, not a big business. Nothing paid until the success target is met (20 returning strangers), because his last four launches got 0–3 strangers and a paywall would test nothing.
+- Model: a one-time "exam pass" (all topics until your exam date), not a subscription, because candidates leave after the exam. Free: the first topics or one round a day.
+- Price anchor (App Store snapshots, 2026-12-16, unverified per region): Cambridge's own self-study tool US$7 for 1 month; "English B2 FCE" lifetime $10–25; "Cambridge B2 First Practice" one-time $20–23; "Use of English PRO" lifetime $40. Pick: about €9 (Jakub OK).
+- Needs first: more content (80 sentences in 4 topics today; Beacon "8 new grammar topics") and a checkout through a seller that handles EU VAT.
+- Second line: a class pack for teachers from channel 3, priced after the first teacher uses it.
+- Rough math: €500 a month ≈ 55 passes ≈ 1,100–2,750 players a month at a 2–5 % buy rate (typical freemium range, not measured for Tuxie).
 
 ## Not doing
 - Messaging friends as the launch. Paid ads before the funnel converts (rule 15). Mass DMs. Invented stories. Cold email to Czech schools (needs consent).

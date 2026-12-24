@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"tuxie","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","--port","5179"],"port":5179}]}
+{"version": "0.0.1", "configurations": [{"name": "tuxie", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5179"], "port": 5179}, {"name": "tuxie-prodbuild", "runtimeExecutable": "sh", "runtimeArgs": ["-c", "npm run build && npx vite preview --port 4179 --strictPort"], "port": 4179}]}

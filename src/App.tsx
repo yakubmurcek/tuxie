@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { interludeAfter, type Interlude } from './coach'
 import { BANK } from './items/bank'
 import { CoachMoment, LookSummary } from './LookScreens'
-import { finishRound, loadProgress, pickThemedRound, recordAnswer, saveProgress, type Progress } from './progress'
+import { finishRound, isComeback, loadProgress, pickThemedRound, recordAnswer, saveProgress, type Progress } from './progress'
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
 import { track } from './track'
@@ -48,9 +48,11 @@ export default function App() {
         lastMoment.current = moment?.kind ?? null
         setInterlude(moment)
       } else {
+        const before = p
         p = finishRound(p)
         update(p)
         track('round_done')
+        if (isComeback(before, p)) track('comeback')
         setScreen({ name: 'summary', items: screen.items, results })
       }
     }
