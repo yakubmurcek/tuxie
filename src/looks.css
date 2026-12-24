@@ -468,3 +468,6 @@ label.plan-row { align-items: center; }
 @media (prefers-reduced-motion: reduce) {
   .rs-typing i, .rs-reply p, .mn .rs .sentence { animation: none; }
 }
+
+/* Next stays in reach while a long explanation scrolls behind it. */
+.lk-reveal .primary { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; }

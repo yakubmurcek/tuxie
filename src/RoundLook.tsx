@@ -233,7 +233,7 @@ export function RoundLook({ item, firstEver, again, index, total, streak, paused
                 </p>
               </div>
             )}
-            <button className="primary" onClick={next} autoFocus>
+            <button className="primary" onClick={next} ref={focusStill}>
               {index === total - 1 ? 'See my round' : 'Next'}
             </button>
             <Report item={item.id} />
@@ -270,6 +270,9 @@ function YourPick({ item, picked, foundIt }: { item: ErrorItem; picked: string; 
     )
   return foundIt ? null : <p className="yours">Right fix. It still counts as a miss, because you didn't spot the slip first.</p>
 }
+
+/** Focus the button without scrolling to it, so the explanation above it isn't skipped. */
+export const focusStill = (el: HTMLElement | null) => el?.focus({ preventScroll: true })
 
 /** Progress through the round, and the run of right answers. `ok` is null until this sentence is answered. */
 export function Hud({ index, total, streak, ok }: { index: number; total: number; streak: number; ok: boolean | null }) {

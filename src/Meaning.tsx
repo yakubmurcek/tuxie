@@ -6,7 +6,7 @@ import type { MeaningItem } from './items/types'
 import { lineFor } from './lines'
 import { reducedMotion } from './look'
 import { Report } from './Report'
-import { Hud, LEAVE_MS } from './RoundLook'
+import { focusStill, Hud, LEAVE_MS } from './RoundLook'
 import { RichScene } from './Scene'
 import { clearStep, loadStep, saveStep } from './session'
 import { trackAnswer } from './track'
@@ -102,7 +102,7 @@ export function MeaningRound({ item, again, index, total, streak, onDone }: Prop
             </RichScene>
           ) : (
             <div className="rs mn-goal">
-              <small>{item.context}</small>
+              <small>{item.context}: what you want to say</small>
               <p>{item.setup}</p>
             </div>
           )}
@@ -136,7 +136,7 @@ export function MeaningRound({ item, again, index, total, streak, onDone }: Prop
               ))}
             </div>
             <p className="lk-rule">{item.rule}</p>
-            <button className="primary" onClick={next}>
+            <button className="primary" onClick={next} ref={focusStill}>
               {index === total - 1 ? 'See my round' : 'Next'}
             </button>
             <Report item={item.id} />
