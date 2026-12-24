@@ -24,6 +24,12 @@ describe('days and comebacks', () => {
     expect(isComeback(day2, day3, at(7, 9))).toBe(false)
   })
 
+  it('counts a late evening round plus the next early morning', () => {
+    const late = finishRound(emptyProgress(), new Date(2027, 0, 5, 22))
+    const morning = finishRound(late, new Date(2027, 0, 6, 5, 30))
+    expect(isComeback(late, morning, new Date(2027, 0, 6, 5, 30).getTime())).toBe(true)
+  })
+
   it('does not count one sitting across midnight as a comeback', () => {
     const late = finishRound(emptyProgress(), new Date(2027, 0, 5, 23, 50))
     const after = finishRound(late, new Date(2027, 0, 6, 0, 10))
