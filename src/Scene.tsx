@@ -39,10 +39,12 @@ function subjectFor(who: string) {
  * Each setting drawn so it reads as the real thing at a glance: a phone chat, a team-chat window,
  * an email being written, or an answer given across an interview desk or a shop counter. The
  * chrome is muted decoration only: no inputs, send buttons, back arrows or mic icons, because
- * nothing but the words and the answer buttons can be tapped.
+ * nothing but the words and the answer buttons can be tapped. With a `reply`, the other person answers
+ * underneath; 'typing' shows them writing.
  */
-export function RichScene({ context, children }: { context: string; children: ReactNode }) {
+export function RichScene({ context, reply, children }: { context: string; reply?: string; children: ReactNode }) {
   const s = sceneOf(context)
+  const answer = reply && <Reply text={reply} />
 
   if (s.kind === 'email')
     return (
@@ -60,6 +62,12 @@ export function RichScene({ context, children }: { context: string; children: Re
           <b>{subjectFor(s.who)}</b>
         </div>
         <div className="rs-mail-body">{children}</div>
+        {answer && (
+          <div className="rs-answer">
+            <b className="rs-from">{s.who} replied</b>
+            {answer}
+          </div>
+        )}
       </div>
     )
 
@@ -98,6 +106,17 @@ export function RichScene({ context, children }: { context: string; children: Re
                 {children}
               </div>
             </div>
+            {answer && (
+              <div className="rs-msg rs-answer">
+                <span className="rs-avatar sq" aria-hidden>
+                  L
+                </span>
+                <div>
+                  <span className="rs-name">Lena</span>
+                  {answer}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -116,6 +135,7 @@ export function RichScene({ context, children }: { context: string; children: Re
           <span className="rs-you-tag" aria-hidden>
             You
           </span>
+          {answer && <div className="rs-in">{answer}</div>}
         </div>
       </div>
     )
@@ -146,7 +166,25 @@ export function RichScene({ context, children }: { context: string; children: Re
         <span className="rs-receipt" aria-hidden>
           Delivered
         </span>
+        {answer && <div className="rs-in">{answer}</div>}
       </div>
+    </div>
+  )
+}
+
+/** What the other person answers, or three dots while they write it. */
+function Reply({ text }: { text: string }) {
+  return (
+    <div className="rs-reply" role="status">
+      {text === 'typing' ? (
+        <span className="rs-typing" aria-label="They are writing">
+          <i />
+          <i />
+          <i />
+        </span>
+      ) : (
+        <p key={text}>{text}</p>
+      )}
     </div>
   )
 }

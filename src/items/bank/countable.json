@@ -3,6 +3,7 @@
     "kind": "error",
     "id": "countable-01",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Text to a flatmate",
     "wrong": "Thanks for the advices about the flat, Sara.",
     "correct": "Thanks for the advice about the flat, Sara.",
@@ -11,6 +12,10 @@
     "distractors": [
       "advise",
       "an advice"
+    ],
+    "why": [
+      "'Advise' with an s is the verb. The noun is 'advice', with a c.",
+      "You can't count advice, so no 'an'. One bit is 'a piece of advice'."
     ],
     "rule": "'Advice' is uncountable, so it never takes -s: some advice.",
     "example": {
@@ -22,6 +27,7 @@
     "kind": "error",
     "id": "countable-02",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Email to a gym",
     "wrong": "I need some informations about the monthly membership.",
     "correct": "I need some information about the monthly membership.",
@@ -30,6 +36,10 @@
     "distractors": [
       "informing",
       "an information"
+    ],
+    "why": [
+      "'Informing' is a verb form. After 'some' you need the noun.",
+      "You can't count information, so no 'an'. 'Some' is enough."
     ],
     "rule": "'Information' is uncountable, so it never takes -s.",
     "example": {
@@ -41,6 +51,7 @@
     "kind": "error",
     "id": "countable-03",
     "pattern": "countable",
+    "point": "much-many",
     "context": "Text to a friend",
     "wrong": "How much people are coming to the party on Saturday?",
     "correct": "How many people are coming to the party on Saturday?",
@@ -49,6 +60,10 @@
     "distractors": [
       "a lot",
       "lot of"
+    ],
+    "why": [
+      "'How' goes with much or many, never with 'a lot'.",
+      "'How' goes with much or many, never with 'lot of'."
     ],
     "rule": "'People' is countable, so ask 'How many people'.",
     "example": {
@@ -60,6 +75,7 @@
     "kind": "error",
     "id": "countable-04",
     "pattern": "countable",
+    "point": "singular-mass",
     "context": "Message to a colleague",
     "wrong": "The news about the train strike are not good.",
     "correct": "The news about the train strike is not good.",
@@ -68,6 +84,10 @@
     "distractors": [
       "were",
       "been"
+    ],
+    "why": [
+      "'Were' is plural too. 'News' looks plural but is singular.",
+      "'Been' needs 'has' before it. It can't be the main verb."
     ],
     "rule": "'News' looks plural but is uncountable, so it takes a singular verb: is.",
     "example": {
@@ -79,6 +99,7 @@
     "kind": "error",
     "id": "countable-05",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Travel chat",
     "wrong": "I packed too much luggages for a weekend trip.",
     "correct": "I packed too much luggage for a weekend trip.",
@@ -87,6 +108,10 @@
     "distractors": [
       "a luggage",
       "bags"
+    ],
+    "why": [
+      "You can't count luggage, so no 'a'.",
+      "'Bags' can be counted, so it would need 'too many', not 'too much'."
     ],
     "rule": "'Luggage' is uncountable, so it has no plural -s.",
     "example": {
@@ -98,6 +123,7 @@
     "kind": "error",
     "id": "countable-06",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Text to a flatmate",
     "wrong": "We need to buy some new furnitures for the flat.",
     "correct": "We need to buy some new furniture for the flat.",
@@ -106,6 +132,10 @@
     "distractors": [
       "furnishes",
       "a furniture"
+    ],
+    "why": [
+      "'Furnishes' is a verb form. After 'new' you need the noun.",
+      "You can't count furniture, so no 'a'. 'Some' is enough."
     ],
     "rule": "'Furniture' is uncountable, so it has no plural -s.",
     "example": {
@@ -117,6 +147,7 @@
     "kind": "error",
     "id": "countable-07",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Email to a colleague",
     "wrong": "Can you send me your feedbacks on the presentation by Friday?",
     "correct": "Can you send me your feedback on the presentation by Friday?",
@@ -125,6 +156,10 @@
     "distractors": [
       "feed back",
       "feedbacked"
+    ],
+    "why": [
+      "As a noun it's one word: feedback.",
+      "After 'your' you need the noun, 'feedback'. It has no -ed form."
     ],
     "rule": "'Feedback' is uncountable, so it has no plural -s.",
     "example": {
@@ -136,6 +171,7 @@
     "kind": "error",
     "id": "countable-08",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Text to a friend",
     "wrong": "I have a lot of homeworks to finish tonight.",
     "correct": "I have a lot of homework to finish tonight.",
@@ -144,6 +180,10 @@
     "distractors": [
       "a homework",
       "home works"
+    ],
+    "why": [
+      "You can't count homework, so no 'a'. And 'a lot of' is already there.",
+      "It's one word, and it has no plural."
     ],
     "rule": "'Homework' is uncountable, so it has no plural -s.",
     "example": {
@@ -155,6 +195,7 @@
     "kind": "error",
     "id": "countable-09",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Email to members",
     "wrong": "The gym is replacing all of its old equipments next month.",
     "correct": "The gym is replacing all of its old equipment next month.",
@@ -163,6 +204,10 @@
     "distractors": [
       "equipped",
       "an equipment"
+    ],
+    "why": [
+      "'Equipped' is a verb form. After 'old' you need the noun.",
+      "You can't count equipment, so no 'an'."
     ],
     "rule": "'Equipment' is uncountable, so it has no plural -s.",
     "example": {
@@ -174,6 +219,7 @@
     "kind": "error",
     "id": "countable-10",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Text to a friend",
     "wrong": "My sister gave me a good piece of advices.",
     "correct": "My sister gave me a good piece of advice.",
@@ -183,7 +229,11 @@
       "advise",
       "an advice"
     ],
-    "rule": "After 'a piece of', use the uncountable noun in singular: a piece of advice.",
+    "why": [
+      "'Advise' with an s is the verb. The noun is 'advice', with a c.",
+      "'A piece of' already does the counting. No second 'an'."
+    ],
+    "rule": "After 'a piece of', use 'advice' with no 'an' and no -s: a piece of advice.",
     "example": {
       "wrong": "A piece of informations helped.",
       "right": "A piece of information helped."
@@ -193,6 +243,7 @@
     "kind": "error",
     "id": "countable-11",
     "pattern": "countable",
+    "point": "few-little",
     "context": "Slack message",
     "wrong": "There are too little chairs in the meeting room.",
     "correct": "There are too few chairs in the meeting room.",
@@ -201,6 +252,10 @@
     "distractors": [
       "much",
       "less"
+    ],
+    "why": [
+      "'Too much' means more than you want, and it goes with things you can't count.",
+      "'Less' compares two amounts. After 'too' you need few."
     ],
     "rule": "'Chairs' is countable plural, so use 'few', not 'little'.",
     "example": {
@@ -212,6 +267,7 @@
     "kind": "error",
     "id": "countable-12",
     "pattern": "countable",
+    "point": "much-many",
     "context": "Text to a colleague",
     "wrong": "We don't have many time before the train leaves.",
     "correct": "We don't have much time before the train leaves.",
@@ -220,6 +276,10 @@
     "distractors": [
       "few",
       "a few"
+    ],
+    "why": [
+      "'Few' goes with things you can count. You can't count time here.",
+      "'A few' goes with things you can count. You can't count time here."
     ],
     "rule": "'Time' is uncountable, so use 'much', not 'many'.",
     "example": {
@@ -231,6 +291,7 @@
     "kind": "error",
     "id": "countable-13",
     "pattern": "countable",
+    "point": "singular-mass",
     "context": "Airport message",
     "wrong": "Your luggage are still at the airport, I'm afraid.",
     "correct": "Your luggage is still at the airport, I'm afraid.",
@@ -239,6 +300,10 @@
     "distractors": [
       "were",
       "have"
+    ],
+    "why": [
+      "'Were' is plural too. 'Luggage' is singular, however many bags you have.",
+      "'Have' is plural, and the luggage is somewhere: it needs a form of 'be'."
     ],
     "rule": "'Luggage' is uncountable, so it takes a singular verb: is.",
     "example": {
@@ -250,6 +315,7 @@
     "kind": "error",
     "id": "countable-14",
     "pattern": "countable",
+    "point": "much-many",
     "context": "Text to a friend",
     "wrong": "How many money do you need for the deposit?",
     "correct": "How much money do you need for the deposit?",
@@ -258,6 +324,10 @@
     "distractors": [
       "few",
       "a lot"
+    ],
+    "why": [
+      "'How few' is for things you can count. You can't count 'money'.",
+      "'How' goes with much or many, never with 'a lot'."
     ],
     "rule": "'Money' is uncountable, so ask 'How much money'.",
     "example": {
@@ -269,6 +339,7 @@
     "kind": "error",
     "id": "countable-15",
     "pattern": "countable",
+    "point": "much-many",
     "context": "Message to a friend",
     "wrong": "There weren't much seats left on the evening flight.",
     "correct": "There weren't many seats left on the evening flight.",
@@ -277,6 +348,10 @@
     "distractors": [
       "little",
       "a lot"
+    ],
+    "why": [
+      "For amounts, 'little' goes with things you can't count. Seats can be counted.",
+      "'A lot' needs 'of' before a noun."
     ],
     "rule": "'Seats' is countable plural, so use 'many' in a negative sentence.",
     "example": {
@@ -288,6 +363,7 @@
     "kind": "error",
     "id": "countable-16",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Text to a friend",
     "wrong": "I got a good news from the recruiter today.",
     "correct": "I got good news from the recruiter today.",
@@ -296,6 +372,10 @@
     "distractors": [
       "a very good",
       "one good"
+    ],
+    "why": [
+      "'A' is still there. 'News' can't be counted, so it takes no 'a'.",
+      "'One' counts, and 'news' can't be counted."
     ],
     "rule": "'News' is uncountable, so it never takes 'a': good news.",
     "example": {
@@ -307,6 +387,7 @@
     "kind": "clean",
     "id": "countable-17",
     "pattern": "countable",
+    "point": "singular-mass",
     "context": "Message to a friend",
     "sentence": "The news about the flat is better than I expected.",
     "rule": "'News' is uncountable, so it takes a singular verb: is."
@@ -315,6 +396,7 @@
     "kind": "clean",
     "id": "countable-18",
     "pattern": "countable",
+    "point": "much-many",
     "context": "Airport chat",
     "sentence": "How much luggage are you taking to Lisbon?",
     "rule": "'Luggage' is uncountable, so 'much' and no plural -s are correct."
@@ -323,6 +405,7 @@
     "kind": "clean",
     "id": "countable-19",
     "pattern": "countable",
+    "point": "uncountable",
     "context": "Text to a friend",
     "sentence": "Could I ask you for a piece of advice about my CV?",
     "rule": "'A piece of advice' is the right way to count an uncountable noun."
@@ -331,6 +414,7 @@
     "kind": "clean",
     "id": "countable-20",
     "pattern": "countable",
+    "point": "few-little",
     "context": "Email to a colleague",
     "sentence": "A few colleagues gave me helpful feedback on my slides.",
     "rule": "'Feedback' is uncountable, so it has no -s, and 'a few' goes with 'colleagues'."

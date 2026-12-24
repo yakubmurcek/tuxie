@@ -1,3 +1,5 @@
+import type { PointId } from './points'
+
 /**
  * One practice item. Items are written and checked offline (see scripts/validate-items.ts);
  * the app never calls an AI model while someone plays.
@@ -20,6 +22,8 @@ export interface ErrorItem {
   kind: 'error'
   id: string
   pattern: PatternId
+  /** The one rule inside the pattern this sentence tests; a missed rule comes back in another sentence with the same point. */
+  point: PointId
   /** Where you'd see this sentence: "Slack message", "email to a landlord", "text to a friend". */
   context: string
   /** The sentence with exactly one mistake. */
@@ -32,6 +36,8 @@ export interface ErrorItem {
   fix: string
   /** Two plausible but wrong replacements for `error`. */
   distractors: [string, string]
+  /** Why each distractor is wrong here, in the same order: shown to the player who picked it. */
+  why: [string, string]
   /** One plain-language sentence naming what triggers the rule. */
   rule: string
   /** A short contrasting pair, different from the item sentence. */
@@ -42,6 +48,7 @@ export interface CleanItem {
   kind: 'clean'
   id: string
   pattern: PatternId
+  point: PointId
   context: string
   /** A fully correct sentence that tests the same pattern (the learner should tap "Looks good"). */
   sentence: string
@@ -49,4 +56,28 @@ export interface CleanItem {
   rule: string
 }
 
-export type Item = ErrorItem | CleanItem
+/** One of the two things you could send: the sentence, what the other person answers, and what you really said. */
+export interface Message {
+  text: string
+  reply: string
+  means: string
+}
+
+/**
+ * Two correct sentences that mean different things. The player knows what they want to say, sends one, and the
+ * other person replies to what it really said.
+ */
+export interface MeaningItem {
+  kind: 'meaning'
+  id: string
+  pattern: PatternId
+  point: PointId
+  context: string
+  /** What is going on and what the player wants to say; never quotes either sentence. */
+  setup: string
+  right: Message
+  other: Message
+  rule: string
+}
+
+export type Item = ErrorItem | CleanItem | MeaningItem

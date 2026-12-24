@@ -1,12 +1,212 @@
 [
-  {"kind": "error", "id": "passive-01", "pattern": "passive", "context": "Email to a client", "wrong": "Your order was send this morning and should arrive tomorrow.", "correct": "Your order was sent this morning and should arrive tomorrow.", "error": "was send", "fix": "was sent", "distractors": ["was sending", "has sent"], "rule": "The order didn't send itself: passive = was + past participle (sent).", "example": {"wrong": "The letter was write by hand.", "right": "The letter was written by hand."}},
-  {"kind": "error", "id": "passive-02", "pattern": "passive", "context": "Message about a trip", "wrong": "This bridge built in 1890, and it's still in use.", "correct": "This bridge was built in 1890, and it's still in use.", "error": "built", "fix": "was built", "distractors": ["is building", "has built"], "rule": "Someone built the bridge, so it needs the passive: was built.", "example": {"wrong": "The castle built in 1400.", "right": "The castle was built in 1400."}},
-  {"kind": "error", "id": "passive-03", "pattern": "passive", "context": "Text to a friend", "wrong": "The concert has cancelled because the singer is ill.", "correct": "The concert has been cancelled because the singer is ill.", "error": "has cancelled", "fix": "has been cancelled", "distractors": ["is cancelling", "was cancel"], "rule": "A concert can't cancel anything; it is cancelled by someone: has been cancelled.", "example": {"wrong": "The match has postponed.", "right": "The match has been postponed."}},
-  {"kind": "error", "id": "passive-04", "pattern": "passive", "context": "Email to a landlord", "wrong": "The heating must be repair before the winter.", "correct": "The heating must be repaired before the winter.", "error": "be repair", "fix": "be repaired", "distractors": ["repaired", "being repaired"], "rule": "After a modal verb the passive is be + past participle: must be repaired.", "example": {"wrong": "It can be do today.", "right": "It can be done today."}},
-  {"kind": "error", "id": "passive-05", "pattern": "passive", "context": "Slack message", "wrong": "Everyone's laptop will replaced next week.", "correct": "Everyone's laptop will be replaced next week.", "error": "will replaced", "fix": "will be replaced", "distractors": ["will replacing", "will been replaced"], "rule": "Future passive = will be + past participle: will be replaced.", "example": {"wrong": "The office will closed on Monday.", "right": "The office will be closed on Monday."}},
-  {"kind": "error", "id": "passive-06", "pattern": "passive", "context": "Message to a neighbour", "wrong": "Our car was stole from the street last night.", "correct": "Our car was stolen from the street last night.", "error": "was stole", "fix": "was stolen", "distractors": ["stole", "was stealing"], "rule": "The past participle of 'steal' is stolen: was stolen.", "example": {"wrong": "The window was broke by a ball.", "right": "The window was broken by a ball."}},
-  {"kind": "error", "id": "passive-07", "pattern": "passive", "context": "Hotel booking email", "wrong": "Is breakfast include in the price of the room?", "correct": "Is breakfast included in the price of the room?", "error": "include", "fix": "included", "distractors": ["including", "includes"], "rule": "Passive question = is + subject + past participle: is breakfast included?", "example": {"wrong": "Is lunch serve at noon?", "right": "Is lunch served at noon?"}},
-  {"kind": "error", "id": "passive-08", "pattern": "passive", "context": "Chat with a friend", "wrong": "That actor is said being very shy in real life.", "correct": "That actor is said to be very shy in real life.", "error": "being", "fix": "to be", "distractors": ["be", "been"], "rule": "After 'is said', use to + infinitive: is said to be shy.", "example": {"wrong": "She is said being rich.", "right": "She is said to be rich."}},
-  {"kind": "clean", "id": "passive-09", "pattern": "passive", "context": "Email to a team", "sentence": "The results will be announced at the meeting on Monday.", "rule": "Will be + past participle: someone will announce the results, so the passive is right."},
-  {"kind": "clean", "id": "passive-10", "pattern": "passive", "context": "Text to a flatmate", "sentence": "The lift is being repaired, so we have to take the stairs.", "rule": "'Is being repaired' means the repair is happening now, so 'being' belongs there."}
+  {
+    "kind": "error",
+    "id": "passive-01",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Email to a client",
+    "wrong": "Your order was send this morning and should arrive tomorrow.",
+    "correct": "Your order was sent this morning and should arrive tomorrow.",
+    "error": "was send",
+    "fix": "was sent",
+    "distractors": [
+      "was sending",
+      "has sent"
+    ],
+    "why": [
+      "'Was sending' means the order did the sending.",
+      "'Has sent' means the order sent something."
+    ],
+    "rule": "The order didn't send itself: passive = was + past participle (sent).",
+    "example": {
+      "wrong": "The letter was write by hand.",
+      "right": "The letter was written by hand."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-02",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Message about a trip",
+    "wrong": "This bridge built in 1890, and it's still in use.",
+    "correct": "This bridge was built in 1890, and it's still in use.",
+    "error": "built",
+    "fix": "was built",
+    "distractors": [
+      "is building",
+      "has built"
+    ],
+    "why": [
+      "'Is building' means the bridge is making something.",
+      "'Has built' means the bridge made something."
+    ],
+    "rule": "Someone built the bridge, so it needs the passive: was built.",
+    "example": {
+      "wrong": "The castle built in 1400.",
+      "right": "The castle was built in 1400."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-03",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Text to a friend",
+    "wrong": "The concert has cancelled because the singer is ill.",
+    "correct": "The concert has been cancelled because the singer is ill.",
+    "error": "has cancelled",
+    "fix": "has been cancelled",
+    "distractors": [
+      "is cancelling",
+      "was cancel"
+    ],
+    "why": [
+      "'Is cancelling' means the concert cancels something.",
+      "After 'was' you need the past participle: cancelled."
+    ],
+    "rule": "A concert can't cancel anything; it is cancelled by someone: has been cancelled.",
+    "example": {
+      "wrong": "The match has postponed.",
+      "right": "The match has been postponed."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-04",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Email to a landlord",
+    "wrong": "The heating must be repair before the winter.",
+    "correct": "The heating must be repaired before the winter.",
+    "error": "be repair",
+    "fix": "be repaired",
+    "distractors": [
+      "repaired",
+      "being repaired"
+    ],
+    "why": [
+      "After 'must' you still need 'be'.",
+      "After 'must', 'being' can't stand alone. Use be + repaired."
+    ],
+    "rule": "After a modal verb the passive is be + past participle: must be repaired.",
+    "example": {
+      "wrong": "It can be do today.",
+      "right": "It can be done today."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-05",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Slack message",
+    "wrong": "Everyone's laptop will replaced next week.",
+    "correct": "Everyone's laptop will be replaced next week.",
+    "error": "will replaced",
+    "fix": "will be replaced",
+    "distractors": [
+      "will replacing",
+      "will been replaced"
+    ],
+    "why": [
+      "'Will' can't be followed by an -ing form.",
+      "After 'will' comes the base form 'be', not 'been'."
+    ],
+    "rule": "Future passive = will be + past participle: will be replaced.",
+    "example": {
+      "wrong": "The office will closed on Monday.",
+      "right": "The office will be closed on Monday."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-06",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Message to a neighbour",
+    "wrong": "Our car was stole from the street last night.",
+    "correct": "Our car was stolen from the street last night.",
+    "error": "was stole",
+    "fix": "was stolen",
+    "distractors": [
+      "stole",
+      "was stealing"
+    ],
+    "why": [
+      "'Our car stole' means the car was the thief.",
+      "'Was stealing' means the car was the thief."
+    ],
+    "rule": "The past participle of 'steal' is stolen: was stolen.",
+    "example": {
+      "wrong": "The window was broke by a ball.",
+      "right": "The window was broken by a ball."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-07",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Hotel booking email",
+    "wrong": "Is breakfast include in the price of the room?",
+    "correct": "Is breakfast included in the price of the room?",
+    "error": "include",
+    "fix": "included",
+    "distractors": [
+      "including",
+      "includes"
+    ],
+    "why": [
+      "'Is including' means breakfast is adding something.",
+      "After 'is' you need the past participle, not a verb with -s."
+    ],
+    "rule": "Passive question = is + subject + past participle: is breakfast included?",
+    "example": {
+      "wrong": "Is lunch serve at noon?",
+      "right": "Is lunch served at noon?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-08",
+    "pattern": "passive",
+    "point": "reporting",
+    "context": "Chat with a friend",
+    "wrong": "That actor is said being very shy in real life.",
+    "correct": "That actor is said to be very shy in real life.",
+    "error": "being",
+    "fix": "to be",
+    "distractors": [
+      "be",
+      "been"
+    ],
+    "why": [
+      "After 'is said' you need 'to' before 'be'.",
+      "After 'is said' comes to + base verb, not a participle."
+    ],
+    "rule": "After 'is said', use to + infinitive: is said to be shy.",
+    "example": {
+      "wrong": "She is said being rich.",
+      "right": "She is said to be rich."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "passive-09",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Email to a team",
+    "sentence": "The results will be announced at the meeting on Monday.",
+    "rule": "Will be + past participle: someone will announce the results, so the passive is right."
+  },
+  {
+    "kind": "clean",
+    "id": "passive-10",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Text to a flatmate",
+    "sentence": "The lift is being repaired, so we have to take the stairs.",
+    "rule": "'Is being repaired' means the repair is happening now, so 'being' belongs there."
+  }
 ]

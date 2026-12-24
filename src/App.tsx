@@ -5,12 +5,14 @@ import type { PatternId } from './items/types'
 import { BANK } from './items/bank'
 import { isNewLink, parseLink } from './links'
 import { CoachMoment, LookSummary } from './LookScreens'
+import { MeaningRound } from './Meaning'
 import { Plan } from './Plan'
 import {
   daysToExam,
   finishRound,
   isComeback,
   loadProgress,
+  missedBefore,
   pickThemedRound,
   pickTopicRound,
   recordAnswer,
@@ -114,20 +116,33 @@ export default function App() {
         setScreen({ name: 'summary', items: screen.items, results })
       }
     }
+    const again = missedBefore(progress, item)
     const firstEver = progress.rounds === 0 && screen.index === 0
     return (
       <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
-        <RoundLook
-          key={item.id}
-          item={item}
-          firstEver={firstEver}
-          again={!!progress.missed?.[item.id]}
-          index={screen.index}
-          total={screen.items.length}
-          streak={streakOf(screen.results)}
-          paused={!!interlude}
-          onDone={onDone}
-        />
+        {item.kind === 'meaning' ? (
+          <MeaningRound
+            key={item.id}
+            item={item}
+            again={!!again}
+            index={screen.index}
+            total={screen.items.length}
+            streak={streakOf(screen.results)}
+            onDone={onDone}
+          />
+        ) : (
+          <RoundLook
+            key={item.id}
+            item={item}
+            firstEver={firstEver}
+            again={again}
+            index={screen.index}
+            total={screen.items.length}
+            streak={streakOf(screen.results)}
+            paused={!!interlude}
+            onDone={onDone}
+          />
+        )}
         {interlude && <CoachMoment moment={interlude} onClose={() => setInterlude(null)} />}
       </main>
     )

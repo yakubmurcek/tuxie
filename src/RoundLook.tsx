@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { HINT_DELAY_MS, hintFor } from './coach'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
-import type { ErrorItem, Item } from './items/types'
+import type { CleanItem, ErrorItem } from './items/types'
 import { lineFor } from './lines'
 import { reducedMotion } from './look'
 import { PATTERN_NAMES } from './progress'
@@ -14,13 +14,13 @@ import { clearStep, loadStep, saveStep } from './session'
 import { useRound } from './useRound'
 
 const CONFETTI = Array.from({ length: 14 }, (_, i) => i)
-const LEAVE_MS = 360
+export const LEAVE_MS = 360
 
 interface Props {
-  item: Item
+  item: ErrorItem | CleanItem
   firstEver?: boolean
-  /** The player missed this sentence in an earlier round. */
-  again?: boolean
+  /** The player missed this very sentence before, or its rule in another sentence. */
+  again?: 'same' | 'rule' | null
   index: number
   total: number
   /** Right answers in a row before this sentence (the combo). */
@@ -122,7 +122,7 @@ export function RoundLook({ item, firstEver, again, index, total, streak, paused
   let line: string
   if (phase.step === 'spot') {
     say = hinting ? 'hint' : 'spot'
-    line = hinting ? hintFor(item) : lineFor(firstEver ? 'first' : again ? 'again' : streak >= 2 ? 'spotStreak' : 'spot', item.id)
+    line = hinting ? hintFor(item) : lineFor(firstEver ? 'first' : again ? (again === 'same' ? 'again' : 'againRule') : streak >= 2 ? 'spotStreak' : 'spot', item.id)
   } else if (phase.step === 'fix') {
     say = phase.foundIt ? 'found' : 'missed'
     line = lineFor(phase.foundIt ? 'found' : 'missed', item.id)
@@ -132,23 +132,13 @@ export function RoundLook({ item, firstEver, again, index, total, streak, paused
   }
 
   const result = phase.step === 'reveal' ? (phase.ok ? 'is-right' : 'is-wrong') : ''
-  const combo = phase.step === 'reveal' ? (phase.ok ? streak + 1 : 0) : streak
   const showSpan = phase.step !== 'spot' && item.kind === 'error'
 
   return (
     <div
       className={`lk-round step-${phase.step} ${result} side-${side} ${out ? 'popped' : ''} ${hinting ? 'hinting' : ''} ${leaving ? 'leaving' : ''}`}
     >
-      <div className="meta lk-hud">
-        <span className="dots" aria-label={`Sentence ${index + 1} of ${total}`}>
-          {Array.from({ length: total }, (_, i) => (
-            <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
-          ))}
-        </span>
-        {(combo >= 2 || (phase.step === 'reveal' && !phase.ok && streak >= 2)) && (
-          <Combo n={combo} broke={phase.step === 'reveal' && !phase.ok} />
-        )}
-      </div>
+      <Hud index={index} total={total} streak={streak} ok={phase.step === 'reveal' ? phase.ok : null} />
 
       {firstEver && phase.step === 'spot' && (
         <p className="lk-intro">
@@ -226,11 +216,7 @@ export function RoundLook({ item, firstEver, again, index, total, streak, paused
           <div className={`lk-reveal ${phase.ok ? 'good' : 'bad'}`}>
             <span className="tag">{PATTERN_NAMES[item.pattern]}</span>
             <p className="lk-rule">{item.rule}</p>
-            {item.kind === 'error' && phase.picked && phase.picked !== item.fix && (
-              <p className="yours">
-                You picked <s>{phase.picked}</s>
-              </p>
-            )}
+            {item.kind === 'error' && phase.picked && <YourPick item={item} picked={phase.picked} foundIt={!!phase.foundIt} />}
             {item.kind === 'error' && (
               <div className="pair">
                 <p className="pair-wrong">
@@ -270,6 +256,34 @@ function KnockFix({ item, ok }: { item: ErrorItem; ok: boolean }) {
       </span>
       {after}
     </p>
+  )
+}
+
+/** What was wrong with the player's own answer, not just what the right one is. */
+function YourPick({ item, picked, foundIt }: { item: ErrorItem; picked: string; foundIt: boolean }) {
+  const at = item.distractors.indexOf(picked)
+  if (at >= 0)
+    return (
+      <p className="yours">
+        <s>{picked}</s> {item.why[at]}
+      </p>
+    )
+  return foundIt ? null : <p className="yours">Right fix. It still counts as a miss, because you didn't spot the slip first.</p>
+}
+
+/** Progress through the round, and the run of right answers. `ok` is null until this sentence is answered. */
+export function Hud({ index, total, streak, ok }: { index: number; total: number; streak: number; ok: boolean | null }) {
+  const combo = ok === null ? streak : ok ? streak + 1 : 0
+  const broke = ok === false
+  return (
+    <div className="meta lk-hud">
+      <span className="dots" aria-label={`Sentence ${index + 1} of ${total}`}>
+        {Array.from({ length: total }, (_, i) => (
+          <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
+        ))}
+      </span>
+      {(combo >= 2 || (broke && streak >= 2)) && <Combo n={combo} broke={broke} />}
+    </div>
   )
 }
 

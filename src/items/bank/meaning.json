@@ -1,0 +1,496 @@
+[
+  {
+    "kind": "meaning",
+    "id": "mean-verb-pattern-1",
+    "pattern": "verb-pattern",
+    "point": "stop",
+    "context": "Chat with a friend",
+    "setup": "You gave up coffee last month. Tell your friend.",
+    "right": {
+      "text": "I stopped drinking coffee.",
+      "reply": "Wow! How do you stay awake?",
+      "means": "You don't drink coffee any more."
+    },
+    "other": {
+      "text": "I stopped to drink coffee.",
+      "reply": "Good idea. Everyone needs a coffee break!",
+      "means": "You paused what you were doing so you could have a coffee."
+    },
+    "rule": "Stop + -ing: the action ends. Stop + to: the reason you paused."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-verb-pattern-2",
+    "pattern": "verb-pattern",
+    "point": "used-to",
+    "context": "Job interview",
+    "setup": "You work night shifts now, and they don't bother you.",
+    "right": {
+      "text": "I'm used to working nights.",
+      "reply": "Great, we have night shifts to fill.",
+      "means": "Nights feel normal to you."
+    },
+    "other": {
+      "text": "I used to work nights.",
+      "reply": "And why did you stop?",
+      "means": "You worked nights in the past, but not now."
+    },
+    "rule": "Be used to + -ing: it feels normal. Used to + verb: only in the past."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-past-vs-perfect-1",
+    "pattern": "past-vs-perfect",
+    "point": "since",
+    "context": "Text to a friend",
+    "setup": "You moved to Rome five years ago, and it's still your home.",
+    "right": {
+      "text": "I've lived in Rome for five years.",
+      "reply": "Then you can show me around!",
+      "means": "You still live there."
+    },
+    "other": {
+      "text": "I lived in Rome for five years.",
+      "reply": "Nice! Where do you live now?",
+      "means": "You don't live there any more."
+    },
+    "rule": "With 'for five years': 'have lived' means you still live there, 'lived' means it's over."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-past-vs-perfect-2",
+    "pattern": "past-vs-perfect",
+    "point": "been-gone",
+    "context": "Message to a colleague",
+    "setup": "Ana is in Paris at the moment. Your colleague is looking for her.",
+    "right": {
+      "text": "Ana has gone to Paris.",
+      "reply": "OK, when will she be back?",
+      "means": "She went, and she's still there."
+    },
+    "other": {
+      "text": "Ana has been to Paris.",
+      "reply": "Lovely. So is she at her desk now?",
+      "means": "She visited Paris some time before now, and she's back."
+    },
+    "rule": "Gone to: still there. Been to: went and came back."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-article-1",
+    "pattern": "article",
+    "point": "a-the",
+    "context": "Message to a group chat",
+    "setup": "You need somewhere to live near the park. You haven't found anything yet.",
+    "right": {
+      "text": "I'm looking for a flat near the park.",
+      "reply": "What's your budget?",
+      "means": "Any flat near the park would do."
+    },
+    "other": {
+      "text": "I'm looking for the flat near the park.",
+      "reply": "The one we saw last week? It's gone, sorry!",
+      "means": "You mean one particular flat that your friends know about."
+    },
+    "rule": "A: any one, new to the listener. The: the one you both know."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-article-2",
+    "pattern": "article",
+    "point": "no-article",
+    "context": "Text to a friend",
+    "setup": "A judge gave Tom two years for stealing cars. Tell a friend.",
+    "right": {
+      "text": "Tom went to prison.",
+      "reply": "Oh no! What did he do?",
+      "means": "He's a prisoner."
+    },
+    "other": {
+      "text": "Tom went to the prison.",
+      "reply": "Who was he visiting?",
+      "means": "He went to the building, but not as a prisoner."
+    },
+    "rule": "Prison with no article: as a prisoner. The prison: the building."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-countable-1",
+    "pattern": "countable",
+    "point": "few-little",
+    "context": "Text to a friend",
+    "setup": "You're new in town, and you've already met some nice people. You're happy.",
+    "right": {
+      "text": "I have a few friends here.",
+      "reply": "Lovely! Bring them on Saturday.",
+      "means": "You have some friends, and that's good."
+    },
+    "other": {
+      "text": "I have few friends here.",
+      "reply": "Oh no. Come out with us on Saturday!",
+      "means": "You have almost no friends, and that's sad."
+    },
+    "rule": "A few: some, and that's good. Few: almost none, and that's a problem."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-countable-2",
+    "pattern": "countable",
+    "point": "room",
+    "context": "Message about a trip",
+    "setup": "Your friends' car is nearly full. You hope you can squeeze in.",
+    "right": {
+      "text": "Is there room for me?",
+      "reply": "Sure, squeeze in at the back!",
+      "means": "You're asking about space."
+    },
+    "other": {
+      "text": "Is there a room for me?",
+      "reply": "It's a car, not a hotel!",
+      "means": "You're asking about a bedroom."
+    },
+    "rule": "Room with no 'a' means space. A room has walls and a door."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-question-order-1",
+    "pattern": "question-order",
+    "point": "who-subject",
+    "context": "Text to a flatmate",
+    "setup": "Sam's phone rang. You want to know who was on the other end.",
+    "right": {
+      "text": "Who called Sam?",
+      "reply": "His sister. She says hi.",
+      "means": "Someone called Sam. You want to know who."
+    },
+    "other": {
+      "text": "Who did Sam call?",
+      "reply": "Nobody. His phone rang, he just answered it.",
+      "means": "Sam called someone. You want to know who."
+    },
+    "rule": "No 'did' when 'who' does the action. With 'did', 'who' gets the action."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-question-order-2",
+    "pattern": "question-order",
+    "point": "like",
+    "context": "Message to a neighbour",
+    "setup": "Someone has moved in upstairs. You wonder if she's friendly.",
+    "right": {
+      "text": "What is she like?",
+      "reply": "Really kind. She baked us a cake!",
+      "means": "You're asking about her personality."
+    },
+    "other": {
+      "text": "What does she look like?",
+      "reply": "Tall, with short red hair.",
+      "means": "You're asking about her appearance."
+    },
+    "rule": "What is she like: her character. What does she look like: her appearance."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-comparative-1",
+    "pattern": "comparative",
+    "point": "than-as",
+    "context": "Chat with a friend",
+    "setup": "The new café is good. The old one was just a little better.",
+    "right": {
+      "text": "The new café is nearly as good as the old one.",
+      "reply": "Great, let's try it!",
+      "means": "There's only a small difference."
+    },
+    "other": {
+      "text": "The new café isn't nearly as good as the old one.",
+      "reply": "That bad? Let's stay at home.",
+      "means": "There's a big difference."
+    },
+    "rule": "Nearly as good: almost the same. Not nearly as good: much worse."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-comparative-2",
+    "pattern": "comparative",
+    "point": "superlative",
+    "context": "Hotel booking email",
+    "setup": "€80 a night is your limit. Less would be even better.",
+    "right": {
+      "text": "We can pay at most €80 a night.",
+      "reply": "We have a small room for €75.",
+      "means": "€80 or less."
+    },
+    "other": {
+      "text": "We can pay at least €80 a night.",
+      "reply": "Perfect! Our suite is €250.",
+      "means": "€80 or more."
+    },
+    "rule": "At most: that number or less. At least: that number or more."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-passive-1",
+    "pattern": "passive",
+    "point": "have-done",
+    "context": "Message to a neighbour",
+    "setup": "Painters came and did your whole flat. You didn't touch a brush.",
+    "right": {
+      "text": "We've had the flat painted.",
+      "reply": "Nice! How much did they charge?",
+      "means": "Someone else did the work for you."
+    },
+    "other": {
+      "text": "We've painted the flat.",
+      "reply": "All by yourselves? Your arms must hurt!",
+      "means": "You did the work."
+    },
+    "rule": "Have + thing + past participle: someone else did the job for you."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-passive-2",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Text to a friend",
+    "setup": "Another dog attacked yours in the park. Your dog is hurt.",
+    "right": {
+      "text": "My dog was bitten by another dog.",
+      "reply": "Poor thing! Have you seen a vet?",
+      "means": "The other dog did it."
+    },
+    "other": {
+      "text": "My dog bit another dog.",
+      "reply": "Oh no! Is the other dog OK?",
+      "means": "Your dog did it."
+    },
+    "rule": "Was bitten by: the subject gets the action. Bit: the subject does it."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-passive-3",
+    "pattern": "passive",
+    "point": "ed-ing",
+    "context": "Message to a group chat",
+    "setup": "This lecture is far too long. You want to leave.",
+    "right": {
+      "text": "I'm so bored.",
+      "reply": "Same. Shall we go?",
+      "means": "The lecture makes you feel this way."
+    },
+    "other": {
+      "text": "I'm so boring.",
+      "reply": "No you're not! We love you.",
+      "means": "You make other people feel this way."
+    },
+    "rule": "-ed: how you feel. -ing: what makes people feel that way."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-conditional-1",
+    "pattern": "conditional",
+    "point": "if-first",
+    "context": "Message about a trip",
+    "setup": "Your plane lands at six, and your mum is waiting for news.",
+    "right": {
+      "text": "I'll call you when the plane lands.",
+      "reply": "Great, talk to you at six!",
+      "means": "It will land. You're only talking about the time."
+    },
+    "other": {
+      "text": "I'll call you if the plane lands.",
+      "reply": "IF?! Now I'm really worried!",
+      "means": "It might not land at all."
+    },
+    "rule": "When: you're sure it will happen. If: maybe it won't."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-conditional-2",
+    "pattern": "conditional",
+    "point": "if-second",
+    "context": "Text to a friend",
+    "setup": "Your week is completely full, so you can't help. Say it kindly.",
+    "right": {
+      "text": "If I had time, I'd help you move.",
+      "reply": "No worries, I'll ask Ben.",
+      "means": "You don't have time, so it's a no."
+    },
+    "other": {
+      "text": "If I have time, I'll help you move.",
+      "reply": "Great! I'll text you on Saturday.",
+      "means": "You might have time, so it's a maybe."
+    },
+    "rule": "If + past: not real now. If + present: a real chance."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-relative-1",
+    "pattern": "relative",
+    "point": "commas",
+    "context": "Email to a colleague",
+    "setup": "You have one brother. He lives in Oslo, and he's coming to visit.",
+    "right": {
+      "text": "My brother, who lives in Oslo, is visiting.",
+      "reply": "Nice! What does he do in Oslo?",
+      "means": "You have one brother. Oslo is extra information."
+    },
+    "other": {
+      "text": "My brother who lives in Oslo is visiting.",
+      "reply": "Lovely! Where do your other brothers live?",
+      "means": "You have more than one brother, and this is the one in Oslo."
+    },
+    "rule": "With commas: extra information. Without: it says which one you mean."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-relative-2",
+    "pattern": "relative",
+    "point": "who-subject",
+    "context": "Slack message",
+    "setup": "You phoned a customer this morning. Now she's at reception.",
+    "right": {
+      "text": "The woman who I called is here.",
+      "reply": "Oh good! What did you two talk about?",
+      "means": "You called her."
+    },
+    "other": {
+      "text": "The woman who called me is here.",
+      "reply": "What did she want when she rang?",
+      "means": "She called you."
+    },
+    "rule": "Who + I called: I did it. Who + called me: she did it."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-1",
+    "pattern": "phrasal-verb",
+    "point": "pv-look",
+    "context": "Message to a neighbour",
+    "setup": "Mia is on holiday, and you're feeding her cat.",
+    "right": {
+      "text": "I'm looking after Mia's cat.",
+      "reply": "How sweet! Is he eating well?",
+      "means": "You're taking care of the cat."
+    },
+    "other": {
+      "text": "I'm looking for Mia's cat.",
+      "reply": "Oh no! When did he run away?",
+      "means": "You can't find the cat."
+    },
+    "rule": "Look after: take care of. Look for: try to find."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-2",
+    "pattern": "phrasal-verb",
+    "point": "pv-off",
+    "context": "Message to a colleague",
+    "setup": "The meeting isn't today any more. It's on Friday.",
+    "right": {
+      "text": "They've put off the meeting.",
+      "reply": "OK, what's the new date?",
+      "means": "It will happen later."
+    },
+    "other": {
+      "text": "They've called off the meeting.",
+      "reply": "So no meeting at all? Yes!",
+      "means": "It won't happen."
+    },
+    "rule": "Put off: move to later. Call off: cancel."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-3",
+    "pattern": "phrasal-verb",
+    "point": "pv-out",
+    "context": "Text to a flatmate",
+    "setup": "The pizza in the fridge was a week old. It's in the bin now.",
+    "right": {
+      "text": "I threw out the pizza.",
+      "reply": "Good, it smelled awful.",
+      "means": "You put it in the bin."
+    },
+    "other": {
+      "text": "I threw up the pizza.",
+      "reply": "Ugh! Are you OK? Drink some water.",
+      "means": "You were sick."
+    },
+    "rule": "Throw out: put in the bin. Throw up: be sick."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-preposition-1",
+    "pattern": "preposition",
+    "point": "by-until",
+    "context": "Text to a friend",
+    "setup": "You have your friend's van. You want to keep it and give it back on Friday.",
+    "right": {
+      "text": "I need the van until Friday.",
+      "reply": "OK, bring it back on Friday.",
+      "means": "You keep it up to Friday."
+    },
+    "other": {
+      "text": "I need the van by Friday.",
+      "reply": "But you already have it!",
+      "means": "You have to get it on Friday or earlier."
+    },
+    "rule": "Until: it continues up to that day. By: it happens on that day or before."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-preposition-2",
+    "pattern": "preposition",
+    "point": "to-at",
+    "context": "Message to a colleague",
+    "setup": "The office was noisy, so Leo called your name across the room. He wasn't angry.",
+    "right": {
+      "text": "Leo shouted to me across the office.",
+      "reply": "Ha! Did the whole office turn round?",
+      "means": "He wanted you to hear him."
+    },
+    "other": {
+      "text": "Leo shouted at me across the office.",
+      "reply": "Why? What did you do?",
+      "means": "He was angry with you."
+    },
+    "rule": "Shout to: so the person can hear. Shout at: usually because you're angry."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-sva-1",
+    "pattern": "sva",
+    "point": "same-form",
+    "context": "Message about a trip",
+    "setup": "Every one of the farmer's sheep is out on the road!",
+    "right": {
+      "text": "The sheep have escaped!",
+      "reply": "All of them? Call the farmer!",
+      "means": "More than one sheep got out."
+    },
+    "other": {
+      "text": "The sheep has escaped!",
+      "reply": "Just one? It'll come back.",
+      "means": "One sheep got out."
+    },
+    "rule": "Sheep looks the same for one or many. The verb shows how many."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-sva-2",
+    "pattern": "sva",
+    "point": "same-form",
+    "context": "Text to a flatmate",
+    "setup": "You share a tank with five fish, and nobody has fed them today.",
+    "right": {
+      "text": "The fish are hungry.",
+      "reply": "Sorry! I'll feed them all now.",
+      "means": "You mean all the fish."
+    },
+    "other": {
+      "text": "The fish is hungry.",
+      "reply": "Which one?",
+      "means": "You mean one fish."
+    },
+    "rule": "Fish looks the same for one or many. The verb shows how many."
+  }
+]

@@ -1,3 +1,4 @@
+import { POINTS } from './points'
 import type { Item } from './types'
 
 const PATTERNS = new Set([
@@ -40,6 +41,7 @@ export function problems(item: Item): string[] {
   const out: string[] = []
   if (!item.id) out.push('missing id')
   if (!PATTERNS.has(item.pattern)) out.push(`unknown pattern ${item.pattern}`)
+  if (!Object.hasOwn(POINTS, item.point)) out.push(`unknown point ${item.point}`)
   if (!item.context?.trim()) out.push('missing context')
   if (!item.rule?.trim()) out.push('missing rule')
   if (item.rule && item.rule.length > 180) out.push('rule longer than 180 chars')
@@ -49,7 +51,21 @@ export function problems(item: Item): string[] {
     return out
   }
 
-  const { wrong, correct, error, fix, distractors, example } = item
+  if (item.kind === 'meaning') {
+    const { setup, right, other } = item
+    if (!setup?.trim()) out.push('missing setup')
+    if (setup?.length > 120) out.push('setup longer than 120 chars')
+    for (const m of [right, other]) {
+      if (!m?.text?.trim() || !m.reply?.trim() || !m.means?.trim()) return [...out, 'each message needs text, reply and means']
+      if (m.text.length > 60) out.push('message longer than 60 chars')
+      if (setup.toLowerCase().includes(m.text.toLowerCase())) out.push('setup gives a sentence away')
+    }
+    if (norm(right.text) === norm(other.text)) out.push('both messages are the same')
+    if (right.reply === other.reply) out.push('both replies are the same')
+    return out
+  }
+
+  const { wrong, correct, error, fix, distractors, why, example } = item
   if (!wrong || !correct || !error || !fix) return [...out, 'missing wrong/correct/error/fix']
   if (wrong.split(error).length !== 2) out.push(`error "${error}" must occur exactly once in wrong`)
   if (!spanOf(wrong, error)) out.push(`error "${error}" is not whole words`)
@@ -58,12 +74,18 @@ export function problems(item: Item): string[] {
   if (norm(wrong) === norm(correct)) out.push('wrong equals correct')
   const options = [fix, ...(distractors ?? [])].map((o) => o.toLowerCase().trim())
   if (distractors?.length !== 2) out.push('need exactly 2 distractors')
+  if (why?.length !== 2 || why.some((w) => !w?.trim())) out.push('each distractor needs its reason')
+  if (why?.some((w) => w.length > 120)) out.push('reason longer than 120 chars')
   if (new Set(options).size !== 3) out.push('fix and distractors must be 3 distinct options')
   if (options.includes(error.toLowerCase().trim())) out.push('a distractor repeats the error itself')
   if (!example?.wrong?.trim() || !example?.right?.trim()) out.push('missing example pair')
   if (example && norm(example.right) === norm(correct)) out.push('example repeats the item sentence')
   return out
 }
+
+/** The correct sentence an item teaches. */
+export const sentenceOf = (item: Item) =>
+  item.kind === 'error' ? item.correct : item.kind === 'clean' ? item.sentence : item.right.text
 
 /** Problems across a whole bank, including duplicate ids and sentences. */
 export function bankProblems(items: Item[]): string[] {
@@ -74,7 +96,7 @@ export function bankProblems(items: Item[]): string[] {
     for (const p of problems(item)) out.push(`${item.id}: ${p}`)
     if (ids.has(item.id)) out.push(`${item.id}: duplicate id`)
     ids.add(item.id)
-    const s = (item.kind === 'error' ? item.correct : item.sentence).toLowerCase()
+    const s = sentenceOf(item).toLowerCase()
     if (sentences.has(s)) out.push(`${item.id}: duplicate sentence`)
     sentences.add(s)
   }

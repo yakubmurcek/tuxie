@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { Item } from './items/types'
+import type { CleanItem, ErrorItem } from './items/types'
 import { spanOf, tokenize } from './items/validate'
 import { clearStep, loadStep, saveStep } from './session'
 
@@ -18,7 +18,7 @@ export type Phase =
   | { step: 'reveal'; ok: boolean; picked?: string; foundIt?: boolean }
 
 /** Same order every time for the same sentence, so a reload doesn't move the options around. */
-function stableShuffle<T>(xs: T[], seed: string): T[] {
+export function stableShuffle<T>(xs: T[], seed: string): T[] {
   let h = 2166136261
   for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
   const a = [...xs]
@@ -34,7 +34,7 @@ function stableShuffle<T>(xs: T[], seed: string): T[] {
  * One sentence's answer flow (spot → fix → reveal), shared by every look. The step is saved per
  * sentence so a reload lands on the same spot.
  */
-export function useRound(item: Item) {
+export function useRound(item: ErrorItem | CleanItem) {
   const [phase, setPhase] = useState<Phase>(() => loadStep(item.id, { step: 'spot' } as Phase))
   const [tapped, setTapped] = useState<number | null>(() => loadStep<number | null>(`${item.id}.tap`, null))
   useEffect(() => saveStep(item.id, phase), [item.id, phase])

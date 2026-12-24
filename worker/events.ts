@@ -14,8 +14,9 @@ export interface FunnelEvent {
 
 export interface AnswerStats {
   item: string
-  /** 'found' = tapped the mistake, 'missed' = tapped another word, 'clean-ok' / 'clean-wrong' for correct sentences. */
-  spot: 'found' | 'missed' | 'looks-good-wrong' | 'clean-ok' | 'clean-wrong'
+  /** 'found' = tapped the mistake, 'missed' = tapped another word, 'clean-ok' / 'clean-wrong' for correct sentences,
+   *  'meant' / 'not-meant' for a choice between two meanings. */
+  spot: 'found' | 'missed' | 'looks-good-wrong' | 'clean-ok' | 'clean-wrong' | 'meant' | 'not-meant'
   /** The word the player tapped (empty for "Looks good"). */
   tapped: string
   /** The fix option they picked (empty if none). */
@@ -28,7 +29,7 @@ export interface AnswerStats {
 
 const ITEM_ID = /^[a-z0-9-]{1,40}$/
 const REASONS = ['also-right', 'unnatural', 'rule-unclear']
-const SPOTS = ['found', 'missed', 'looks-good-wrong', 'clean-ok', 'clean-wrong']
+const SPOTS = ['found', 'missed', 'looks-good-wrong', 'clean-ok', 'clean-wrong', 'meant', 'not-meant']
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '')
 const ms = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(v, 600_000)) : 0)
 

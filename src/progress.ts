@@ -1,3 +1,5 @@
+import { BANK } from './items/bank'
+import type { PointId } from './items/points'
 import type { Item, PatternId } from './items/types'
 import { playableThemes, themeOf, type Theme } from './themes'
 
@@ -21,6 +23,8 @@ export interface Progress {
   firstDoneAt?: number
   /** Sentences answered wrong and not yet put right: id → the round number of the miss. */
   missed?: Record<string, number>
+  /** Rules missed once and later put right: point → the round it was put right in. A new miss removes it. */
+  fixed?: Partial<Record<PointId, number>>
   /** The player's exam date (yyyy-mm-dd), if they gave one. Stays on the device. */
   examDate?: string
   /** Part 4 questions already done, and the marks collected on them. */
@@ -49,7 +53,18 @@ export function saveProgress(p: Progress, storage: Pick<Storage, 'setItem'> = lo
   }
 }
 
-/** Record one answer. `ok` = found and fixed the mistake (or rightly said "looks good"). */
+const byId = new Map(BANK.map((i) => [i.id, i]))
+
+/** The missed sentences that test the same rule as this one, itself included. */
+const missesOf = (p: Progress, item: Item) => Object.keys(p.missed ?? {}).filter((id) => id === item.id || byId.get(id)?.point === item.point)
+
+/** Has the player missed this rule before, and was it in this very sentence or in another one? */
+export function missedBefore(p: Progress, item: Item): 'same' | 'rule' | null {
+  if (p.missed?.[item.id] !== undefined) return 'same'
+  return missesOf(p, item).length ? 'rule' : null
+}
+
+/** Record one answer. `ok` = found and fixed the mistake, rightly said "looks good", or sent what was meant. */
 export function recordAnswer(p: Progress, item: Item, ok: boolean): Progress {
   const s = p.patterns[item.pattern] ?? { tries: 0, right: 0, level: 0, lastRound: 0 }
   const next: PatternStat = {
@@ -59,11 +74,18 @@ export function recordAnswer(p: Progress, item: Item, ok: boolean): Progress {
     lastRound: p.rounds + 1,
   }
   const missed = { ...p.missed }
-  if (ok) delete missed[item.id]
-  else missed[item.id] = p.rounds + 1
+  const fixed = { ...p.fixed }
+  const before = missesOf(p, item)
+  // One open miss per rule: a right answer closes it, a new miss moves it to the sentence just missed.
+  for (const id of before) delete missed[id]
+  if (!ok) {
+    missed[item.id] = p.rounds + 1
+    delete fixed[item.point]
+  } else if (before.length) fixed[item.point] = p.rounds + 1
   return {
     ...p,
     missed,
+    fixed,
     seen: p.seen.includes(item.id) ? p.seen : [...p.seen, item.id],
     patterns: { ...p.patterns, [item.pattern]: next },
   }
@@ -99,7 +121,7 @@ export function daysThisWeek(p: Progress, today = new Date()): number {
 }
 
 /**
- * Pick the next round: `size` items, one of them a clean sentence, the rest mistakes.
+ * Pick the next round: `size` items, one of them a clean sentence and one a choice of meaning, the rest mistakes.
  * Weak and long-unpractised patterns come first; unseen sentences before seen ones.
  * `rand` is injectable so tests are repeatable.
  */
@@ -117,18 +139,19 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
 
   const errors = byScore(bank.filter((i) => i.kind === 'error'))
   const cleans = byScore(bank.filter((i) => i.kind === 'clean'))
+  const extras = [cleans[0], byScore(bank.filter((i) => i.kind === 'meaning'))[0]].filter((i) => !!i)
 
   // At most two items from one pattern per round, so a round mixes rules (a topic round lifts this).
   const picked: Item[] = []
   const perPattern = new Map<PatternId, number>()
   for (const item of errors) {
-    if (picked.length >= size - 1) break
+    if (picked.length >= size - extras.length) break
     const n = perPattern.get(item.pattern) ?? 0
     if (n >= maxPerPattern) continue
     perPattern.set(item.pattern, n + 1)
     picked.push(item)
   }
-  if (cleans[0]) picked.push(cleans[0])
+  picked.push(...extras)
 
   // Shuffle so the clean sentence is not always last.
   for (let k = picked.length - 1; k > 0; k--) {
@@ -156,8 +179,9 @@ export const PATTERN_NAMES: Record<PatternId, string> = {
 const MAX_REPEATS = 2
 
 /**
- * Missed sentences ready to come back, oldest miss first: after at least one round in between, or on a
- * later day (recalling after a gap is what makes it stick).
+ * Missed rules ready to come back, oldest miss first: after at least one round in between, or on a later day
+ * (recalling after a gap is what makes it stick). Each comes back in another sentence on the same rule, so it
+ * can't be passed by remembering the words; the same sentence only returns when the bank has no other.
  */
 export function dueRepeats(bank: Item[], p: Progress, today = new Date()): Item[] {
   const newDay = p.days.at(-1) !== localDay(today)
@@ -166,6 +190,13 @@ export function dueRepeats(bank: Item[], p: Progress, today = new Date()): Item[
     .filter((i) => i.id in missed && (newDay || p.rounds + 1 - missed[i.id] >= 2))
     .sort((a, b) => missed[a.id] - missed[b.id])
     .slice(0, MAX_REPEATS)
+    .map((i) => sibling(bank, p, i) ?? i)
+}
+
+/** Another sentence on the same rule: unseen before seen, one with a mistake to find before a correct one. */
+function sibling(bank: Item[], p: Progress, item: Item): Item | undefined {
+  const cost = (i: Item) => (p.seen.includes(i.id) ? 2 + p.seen.indexOf(i.id) / p.seen.length : 0) + (i.kind === 'clean' ? 1 : 0)
+  return bank.filter((i) => i.point === item.point && i.id !== item.id).sort((a, b) => cost(a) - cost(b))[0]
 }
 
 /** Swap due repeats into a round, each for a sentence of the same kind, so the one-clean-sentence rule holds. */
@@ -179,10 +210,10 @@ function withRepeats(round: Item[], due: Item[]): Item[] {
   return out
 }
 
-/** A newcomer's first sentence always holds a mistake: Tuxie has just asked them to find one. */
-function mistakeFirst(round: Item[]): Item[] {
-  const at = round.findIndex((i) => i.kind === 'error')
-  return at > 0 ? [round[at], ...round.slice(0, at), ...round.slice(at + 1)] : round
+/** A newcomer finds a mistake first (Tuxie has just asked for one), then sees what their English says to someone. */
+function newcomerOrder(round: Item[]): Item[] {
+  const lead: Item[] = [round.find((i) => i.kind === 'error'), round.find((i) => i.kind === 'meaning')].filter((i) => !!i)
+  return [...lead, ...round.filter((i) => !lead.includes(i))]
 }
 
 export interface Round {
@@ -196,13 +227,13 @@ export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random, t
   const theme = themes.length ? themes[p.rounds % themes.length] : null
   const pool = theme ? bank.filter((i) => themeOf(i.context) === theme.id) : bank
   const items = pickRound(pool, p, 5, rand)
-  return { theme, items: p.rounds === 0 ? mistakeFirst(items) : withRepeats(items, dueRepeats(bank, p, today)) }
+  return { theme, items: p.rounds === 0 ? newcomerOrder(items) : withRepeats(items, dueRepeats(bank, p, today)) }
 }
 
 /** Five sentences on one grammar topic, picked from the blind-spot map or a teacher's link. */
 export function pickTopicRound(bank: Item[], p: Progress, pattern: PatternId, rand = Math.random): Round {
   const items = pickRound(bank.filter((i) => i.pattern === pattern), p, 5, rand, 4)
-  return { theme: null, items: p.rounds === 0 ? mistakeFirst(items) : items }
+  return { theme: null, items: p.rounds === 0 ? newcomerOrder(items) : items }
 }
 
 /** Whole days from today to the exam; null without a date, negative once it has passed. */
