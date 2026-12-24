@@ -208,5 +208,77 @@
     "context": "Email to a shop",
     "sentence": "I'd like to return the shoes that I bought last week.",
     "rule": "'That' stands for the shoes, and no extra 'them' is needed."
+  },
+  {
+    "kind": "error",
+    "id": "relative-11",
+    "pattern": "relative",
+    "point": "no-extra",
+    "context": "Text to a flatmate",
+    "wrong": "This is the jacket that I bought it in Berlin.",
+    "correct": "This is the jacket that I bought in Berlin.",
+    "error": "bought it",
+    "fix": "bought",
+    "distractors": [
+      "bought them",
+      "bought that"
+    ],
+    "why": [
+      "'Them' repeats the jacket too, and it's plural.",
+      "'That' already comes before 'I'. Don't say it twice."
+    ],
+    "rule": "'That' already stands for the jacket, so don't add 'it'.",
+    "example": {
+      "wrong": "The song that I love it is old.",
+      "right": "The song that I love is old."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-12",
+    "pattern": "relative",
+    "point": "whose",
+    "context": "Chat with a friend",
+    "wrong": "I have a friend which mother is a judge.",
+    "correct": "I have a friend whose mother is a judge.",
+    "error": "which",
+    "fix": "whose",
+    "distractors": [
+      "who",
+      "that"
+    ],
+    "why": [
+      "'Who' doesn't show whose mother it is.",
+      "'That' doesn't show whose mother it is."
+    ],
+    "rule": "'Whose' links the friend to something of theirs: whose mother.",
+    "example": {
+      "wrong": "I met a man which car was stolen.",
+      "right": "I met a man whose car was stolen."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-13",
+    "pattern": "relative",
+    "point": "which-comment",
+    "context": "Slack message",
+    "wrong": "Leo fixed the printer in five minutes, what surprised everyone.",
+    "correct": "Leo fixed the printer in five minutes, which surprised everyone.",
+    "error": "what",
+    "fix": "which",
+    "distractors": [
+      "that",
+      "who"
+    ],
+    "why": [
+      "After a comma, 'that' can't comment on the sentence before. 'Which' can.",
+      "'Who' is for people. The surprise is how fast he did it."
+    ],
+    "rule": "Comma + which comments on everything you said before it.",
+    "example": {
+      "wrong": "She passed, what made us happy.",
+      "right": "She passed, which made us happy."
+    }
   }
 ]

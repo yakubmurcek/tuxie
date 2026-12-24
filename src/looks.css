@@ -471,3 +471,5 @@ label.plan-row { align-items: center; }
 
 /* Next stays in reach while a long explanation scrolls behind it. */
 .lk-reveal .primary { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

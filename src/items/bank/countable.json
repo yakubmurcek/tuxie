@@ -418,5 +418,29 @@
     "context": "Email to a colleague",
     "sentence": "A few colleagues gave me helpful feedback on my slides.",
     "rule": "'Feedback' is uncountable, so it has no -s, and 'a few' goes with 'colleagues'."
+  },
+  {
+    "kind": "error",
+    "id": "countable-21",
+    "pattern": "countable",
+    "point": "room",
+    "context": "Text to a flatmate",
+    "wrong": "There isn't a room for another chair in my bedroom.",
+    "correct": "There isn't room for another chair in my bedroom.",
+    "error": "a room",
+    "fix": "room",
+    "distractors": [
+      "one room",
+      "rooms"
+    ],
+    "why": [
+      "'One room' counts places with walls. You mean space.",
+      "'Rooms' are places with walls, and 'isn't' is singular."
+    ],
+    "rule": "When 'room' means space, it takes no 'a': there isn't room.",
+    "example": {
+      "wrong": "Is there a room for my bag in the car?",
+      "right": "Is there room for my bag in the car?"
+    }
   }
 ]

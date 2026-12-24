@@ -15,6 +15,7 @@ export interface PatternStat {
 
 export interface Progress {
   rounds: number
+  /** Sentences answered, longest ago first. */
   seen: string[]
   patterns: Partial<Record<PatternId, PatternStat>>
   /** ISO dates (yyyy-mm-dd) with at least one finished round, for the weekly goal. */
@@ -76,17 +77,22 @@ export function recordAnswer(p: Progress, item: Item, ok: boolean): Progress {
   const missed = { ...p.missed }
   const fixed = { ...p.fixed }
   const before = missesOf(p, item)
-  // One open miss per rule: a right answer closes it, a new miss moves it to the sentence just missed.
-  for (const id of before) delete missed[id]
   if (!ok) {
+    // One open miss per rule: a new miss moves it to the sentence just missed.
+    for (const id of before) delete missed[id]
     missed[item.id] = p.rounds + 1
     delete fixed[item.point]
-  } else if (before.length) fixed[item.point] = p.rounds + 1
+  } else {
+    // Only a later round puts a miss right: moments after reading the rule proves nothing.
+    const earlier = before.filter((id) => missed[id] <= p.rounds)
+    for (const id of earlier) delete missed[id]
+    if (earlier.length) fixed[item.point] = p.rounds + 1
+  }
   return {
     ...p,
     missed,
     fixed,
-    seen: p.seen.includes(item.id) ? p.seen : [...p.seen, item.id],
+    seen: [...p.seen.filter((id) => id !== item.id), item.id],
     patterns: { ...p.patterns, [item.pattern]: next },
   }
 }
@@ -189,11 +195,12 @@ export function dueRepeats(bank: Item[], p: Progress, today = new Date()): Item[
   return bank
     .filter((i) => i.id in missed && (newDay || p.rounds + 1 - missed[i.id] >= 2))
     .sort((a, b) => missed[a.id] - missed[b.id])
+    .filter((i, n, all) => all.findIndex((j) => j.point === i.point) === n)
     .slice(0, MAX_REPEATS)
     .map((i) => sibling(bank, p, i) ?? i)
 }
 
-/** Another sentence on the same rule: unseen before seen, one with a mistake to find before a correct one. */
+/** Another sentence on the same rule: unseen first, then the one seen longest ago, one with a mistake to find before a correct one. */
 function sibling(bank: Item[], p: Progress, item: Item): Item | undefined {
   const cost = (i: Item) => (p.seen.includes(i.id) ? 2 + p.seen.indexOf(i.id) / p.seen.length : 0) + (i.kind === 'clean' ? 1 : 0)
   return bank.filter((i) => i.point === item.point && i.id !== item.id).sort((a, b) => cost(a) - cost(b))[0]
@@ -211,7 +218,7 @@ function withRepeats(round: Item[], due: Item[]): Item[] {
 }
 
 /** A newcomer finds a mistake first (Tuxie has just asked for one), then sees what their English says to someone. */
-function newcomerOrder(round: Item[]): Item[] {
+export function newcomerOrder(round: Item[]): Item[] {
   const lead: Item[] = [round.find((i) => i.kind === 'error'), round.find((i) => i.kind === 'meaning')].filter((i) => !!i)
   return [...lead, ...round.filter((i) => !lead.includes(i))]
 }

@@ -418,5 +418,29 @@
     "context": "Chat with a friend",
     "sentence": "I used to hate mornings, but now I run before work.",
     "rule": "After 'used to' for a past habit, the bare infinitive (hate) is correct."
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-21",
+    "pattern": "verb-pattern",
+    "point": "stop",
+    "context": "Text to a friend",
+    "wrong": "It has finally stopped to rain, so let's go for a walk.",
+    "correct": "It has finally stopped raining, so let's go for a walk.",
+    "error": "to rain",
+    "fix": "raining",
+    "distractors": [
+      "rain",
+      "rained"
+    ],
+    "why": [
+      "A bare verb can't follow 'stopped'. It needs -ing.",
+      "'Stopped' already shows it's over. What follows takes -ing."
+    ],
+    "rule": "Stop + -ing means the action ends: it has stopped raining.",
+    "example": {
+      "wrong": "Please stop to shout.",
+      "right": "Please stop shouting."
+    }
   }
 ]

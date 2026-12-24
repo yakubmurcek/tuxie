@@ -62,9 +62,7 @@ describe('missed rules come back', () => {
     expect([miss.id, back.id]).not.toContain(later.id)
   })
   it('falls back to the same sentence when the bank has no other for that rule', () => {
-    const only = BANK.find((i) => i.id === 'comparative-05')!
-    const p = finishRound(recordAnswer(emptyProgress(), only, false), day)
-    expect(dueRepeats(BANK, p, new Date(2027, 0, 6, 9))).toEqual([only])
+    expect(dueRepeats([miss], afterMiss, new Date(2027, 0, 6, 9))).toEqual([miss])
   })
   it('is put right by another sentence, and reopened by a new miss', () => {
     const [back] = dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))
@@ -76,6 +74,27 @@ describe('missed rules come back', () => {
     const again = recordAnswer(fixed, back, false)
     expect(Object.keys(again.missed!)).toEqual([back.id])
     expect(again.fixed).toEqual({})
+  })
+  it('is not put right by another sentence in the round it was missed in', () => {
+    const [back] = dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))
+    const sameRound = recordAnswer(recordAnswer(emptyProgress(), miss, false), back, true)
+    expect(Object.keys(sameRound.missed!)).toEqual([miss.id])
+    expect(sameRound.fixed).toEqual({})
+  })
+  it('goes through every sentence of a rule before one returns', () => {
+    let p = afterMiss
+    const met = [miss.id]
+    for (let d = 6; d < 14; d++) {
+      const [next] = dueRepeats(BANK, p, new Date(2027, 0, d, 9))
+      met.push(next.id)
+      p = finishRound(recordAnswer(p, next, false), new Date(2027, 0, d, 9))
+    }
+    const all = BANK.filter((i) => i.point === miss.point).length
+    expect(new Set(met.slice(0, all)).size).toBe(all)
+  })
+  it('gives each missed rule one place, also with old progress holding two misses of it', () => {
+    const p = { ...afterMiss, missed: { 'sva-01': 1, 'sva-02': 1, 'article-01': 1 } }
+    expect(dueRepeats(BANK, p, new Date(2027, 0, 6, 9)).map((i) => i.point).sort()).toEqual(['a-needed', 'sva-s'])
   })
   it('a first right answer is not a fixed rule', () => {
     expect(recordAnswer(emptyProgress(), miss, true).fixed).toEqual({})

@@ -208,5 +208,53 @@
     "context": "Message to a colleague",
     "sentence": "The more we test it, the fewer bugs we find.",
     "rule": "'The more…, the fewer…' is right, and bugs can be counted, so 'fewer' fits."
+  },
+  {
+    "kind": "error",
+    "id": "comparative-11",
+    "pattern": "comparative",
+    "point": "worse",
+    "context": "Slack message",
+    "wrong": "The traffic this morning was even more bad than yesterday.",
+    "correct": "The traffic this morning was even worse than yesterday.",
+    "error": "more bad",
+    "fix": "worse",
+    "distractors": [
+      "worst",
+      "badder"
+    ],
+    "why": [
+      "'Than' needs a comparative: worse. 'Worst' never goes with 'than'.",
+      "'Bad' doesn't take -er. It's irregular: bad, worse, worst."
+    ],
+    "rule": "'Bad' is irregular: bad, worse, worst.",
+    "example": {
+      "wrong": "My cold is more bad today.",
+      "right": "My cold is worse today."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "comparative-12",
+    "pattern": "comparative",
+    "point": "adverb-more",
+    "context": "Email to a team",
+    "wrong": "Please check the orders carefullier than last time.",
+    "correct": "Please check the orders more carefully than last time.",
+    "error": "carefullier",
+    "fix": "more carefully",
+    "distractors": [
+      "more careful",
+      "most carefully"
+    ],
+    "why": [
+      "'Careful' describes a person or thing. For how you check, use 'carefully'.",
+      "'Than' needs a comparative: more carefully. 'Most' never goes with 'than'."
+    ],
+    "rule": "To compare with 'carefully', use 'more': more carefully.",
+    "example": {
+      "wrong": "He drives safelier now.",
+      "right": "He drives more safely now."
+    }
   }
 ]

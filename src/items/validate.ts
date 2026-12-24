@@ -58,7 +58,7 @@ export function problems(item: Item): string[] {
     for (const m of [right, other]) {
       if (!m?.text?.trim() || !m.reply?.trim() || !m.means?.trim()) return [...out, 'each message needs text, reply and means']
       if (m.text.length > 60) out.push('message longer than 60 chars')
-      if (setup.toLowerCase().includes(m.text.toLowerCase())) out.push('setup gives a sentence away')
+      if (setup?.toLowerCase().includes(m.text.toLowerCase())) out.push('setup gives a sentence away')
     }
     if (norm(right.text) === norm(other.text)) out.push('both messages are the same')
     if (right.reply === other.reply) out.push('both replies are the same')

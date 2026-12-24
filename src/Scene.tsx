@@ -64,7 +64,7 @@ export function RichScene({ context, reply, children }: { context: string; reply
         <div className="rs-mail-body">{children}</div>
         {answer && (
           <div className="rs-answer">
-            <b className="rs-from">{s.who} replied</b>
+            <b className="rs-from">{reply === 'typing' ? s.who : `${s.who} replied`}</b>
             {answer}
           </div>
         )}
@@ -177,7 +177,8 @@ function Reply({ text }: { text: string }) {
   return (
     <div className="rs-reply" role="status">
       {text === 'typing' ? (
-        <span className="rs-typing" aria-label="They are writing">
+        <span className="rs-typing">
+          <span className="sr-only">They are writing</span>
           <i />
           <i />
           <i />

@@ -208,5 +208,53 @@
     "context": "Message to a colleague",
     "sentence": "Let's discuss the budget before we meet the client.",
     "rule": "'Discuss' takes its object directly, so there is no 'about' missing."
+  },
+  {
+    "kind": "error",
+    "id": "preposition-11",
+    "pattern": "preposition",
+    "point": "prep-arrive",
+    "context": "Message about a trip",
+    "wrong": "What time does your train arrive to the station?",
+    "correct": "What time does your train arrive at the station?",
+    "error": "arrive to",
+    "fix": "arrive at",
+    "distractors": [
+      "arrive by",
+      "arrive on"
+    ],
+    "why": [
+      "'Arrive by' goes with a time or a way to travel: by six, by train.",
+      "'Arrive on' goes with days: on Monday. A station takes 'at'."
+    ],
+    "rule": "Arrive at a station or a hotel, arrive in a city or a country. Never 'arrive to'.",
+    "example": {
+      "wrong": "We arrived to the hotel late.",
+      "right": "We arrived at the hotel late."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-12",
+    "pattern": "preposition",
+    "point": "by-until",
+    "context": "Text to a flatmate",
+    "wrong": "Take your time. The shop is open by nine tonight.",
+    "correct": "Take your time. The shop is open until nine tonight.",
+    "error": "by",
+    "fix": "until",
+    "distractors": [
+      "since",
+      "during"
+    ],
+    "why": [
+      "'Since' looks back to when something began.",
+      "'During' needs a period of time: during the evening."
+    ],
+    "rule": "'Until' says how long something continues: open until nine.",
+    "example": {
+      "wrong": "I'll wait by six, then I'll go home.",
+      "right": "I'll wait until six, then I'll go home."
+    }
   }
 ]

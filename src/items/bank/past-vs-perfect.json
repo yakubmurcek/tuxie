@@ -418,5 +418,29 @@
     "context": "Message to a landlord",
     "sentence": "How long have you known your landlord?",
     "rule": "'How long' about a situation that continues now takes the present perfect, so it is correct."
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-21",
+    "pattern": "past-vs-perfect",
+    "point": "ever",
+    "context": "Chat with a friend",
+    "wrong": "Have you ever eat sushi for breakfast?",
+    "correct": "Have you ever eaten sushi for breakfast?",
+    "error": "eat",
+    "fix": "eaten",
+    "distractors": [
+      "ate",
+      "eating"
+    ],
+    "why": [
+      "'Ate' is the past simple. After 'have you ever' you need the past participle.",
+      "After 'have you ever' you need the past participle, not -ing."
+    ],
+    "rule": "Have you ever + past participle: eaten.",
+    "example": {
+      "wrong": "Have you ever see snow?",
+      "right": "Have you ever seen snow?"
+    }
   }
 ]

@@ -208,5 +208,77 @@
     "context": "Hotel booking email",
     "sentence": "We'd like a room with a view of the sea.",
     "rule": "'A room' and 'a view' are new information; there is only one sea, so 'the sea'."
+  },
+  {
+    "kind": "error",
+    "id": "article-11",
+    "pattern": "article",
+    "point": "a-the",
+    "context": "Text to a friend",
+    "wrong": "I saw a great film last night. A film was about two chess players.",
+    "correct": "I saw a great film last night. The film was about two chess players.",
+    "error": "A film",
+    "fix": "The film",
+    "distractors": [
+      "Film",
+      "One film"
+    ],
+    "why": [
+      "You can count films, so one film needs 'a' or 'the'.",
+      "'One film' sounds as if you saw several. You mean the one you just mentioned."
+    ],
+    "rule": "First time: a film. After that, we both know which one: the film.",
+    "example": {
+      "wrong": "I bought a bag. A bag is blue.",
+      "right": "I bought a bag. The bag is blue."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-12",
+    "pattern": "article",
+    "point": "one-of",
+    "context": "Message about a trip",
+    "wrong": "Lisbon is one of the most beautiful city I've ever seen.",
+    "correct": "Lisbon is one of the most beautiful cities I've ever seen.",
+    "error": "city",
+    "fix": "cities",
+    "distractors": [
+      "town",
+      "citys"
+    ],
+    "why": [
+      "'Town' is singular too. After 'one of the', use a plural.",
+      "The plural is right, but the spelling changes: y becomes ies."
+    ],
+    "rule": "'One of the' picks from a group, so the noun is plural: cities.",
+    "example": {
+      "wrong": "She's one of my best friend.",
+      "right": "She's one of my best friends."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-13",
+    "pattern": "article",
+    "point": "these",
+    "context": "Message to a colleague",
+    "wrong": "Could you send me that documents before lunch?",
+    "correct": "Could you send me those documents before lunch?",
+    "error": "that",
+    "fix": "those",
+    "distractors": [
+      "this",
+      "them"
+    ],
+    "why": [
+      "'This' is singular too, but 'documents' is plural.",
+      "'Them' can't go before a noun. Use 'those'."
+    ],
+    "rule": "That + one thing, those + more than one.",
+    "example": {
+      "wrong": "Who are that people?",
+      "right": "Who are those people?"
+    }
   }
 ]

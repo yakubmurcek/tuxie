@@ -208,5 +208,77 @@
     "context": "Text to a flatmate",
     "sentence": "The lift is being repaired, so we have to take the stairs.",
     "rule": "'Is being repaired' means the repair is happening now, so 'being' belongs there."
+  },
+  {
+    "kind": "error",
+    "id": "passive-11",
+    "pattern": "passive",
+    "point": "reporting",
+    "context": "Message about a trip",
+    "wrong": "This restaurant is said having the best pizza in town.",
+    "correct": "This restaurant is said to have the best pizza in town.",
+    "error": "having",
+    "fix": "to have",
+    "distractors": [
+      "has",
+      "to having"
+    ],
+    "why": [
+      "After 'is said' you need to + base verb, not another main verb.",
+      "After 'is said to' comes the base verb: have."
+    ],
+    "rule": "Is said + to + base verb: is said to have.",
+    "example": {
+      "wrong": "He is said being rich.",
+      "right": "He is said to be rich."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-12",
+    "pattern": "passive",
+    "point": "have-done",
+    "context": "Message about a trip",
+    "wrong": "I need to have my phone repair before we leave.",
+    "correct": "I need to have my phone repaired before we leave.",
+    "error": "repair",
+    "fix": "repaired",
+    "distractors": [
+      "repairing",
+      "to repair"
+    ],
+    "why": [
+      "'Repairing' would mean the phone repairs something.",
+      "After 'have my phone' comes the past participle, not 'to' + verb."
+    ],
+    "rule": "Have + thing + past participle: someone else does the job for you.",
+    "example": {
+      "wrong": "She had her car washing.",
+      "right": "She had her car washed."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-13",
+    "pattern": "passive",
+    "point": "ed-ing",
+    "context": "Message to a group chat",
+    "wrong": "I'm really exciting about the concert on Saturday!",
+    "correct": "I'm really excited about the concert on Saturday!",
+    "error": "exciting",
+    "fix": "excited",
+    "distractors": [
+      "excite",
+      "excitement"
+    ],
+    "why": [
+      "'Excite' is the verb. After 'I'm' you need how you feel: excited.",
+      "'Excitement' is the noun. After 'I'm really' you need the adjective."
+    ],
+    "rule": "-ed is how you feel, -ing is what makes you feel it.",
+    "example": {
+      "wrong": "I'm interesting in art.",
+      "right": "I'm interested in art."
+    }
   }
 ]

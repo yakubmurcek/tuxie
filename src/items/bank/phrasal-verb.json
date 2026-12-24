@@ -208,5 +208,53 @@
     "context": "Message about a trip",
     "sentence": "We set off at six to avoid the traffic.",
     "rule": "'Set off' means start a journey."
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-11",
+    "pattern": "phrasal-verb",
+    "point": "pv-turn",
+    "context": "Chat with a friend",
+    "wrong": "The film is starting, so please turn on your phone.",
+    "correct": "The film is starting, so please turn off your phone.",
+    "error": "turn on",
+    "fix": "turn off",
+    "distractors": [
+      "turn up",
+      "turn over"
+    ],
+    "why": [
+      "'Turn up' makes the sound louder.",
+      "'Turn over' means flip to the other side."
+    ],
+    "rule": "Turn off: stop a machine. Turn on: start it.",
+    "example": {
+      "wrong": "Turn on the light and go to sleep.",
+      "right": "Turn off the light and go to sleep."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-12",
+    "pattern": "phrasal-verb",
+    "point": "pv-across",
+    "context": "Text to a flatmate",
+    "wrong": "I came over a great recipe while I was looking for something else.",
+    "correct": "I came across a great recipe while I was looking for something else.",
+    "error": "came over",
+    "fix": "came across",
+    "distractors": [
+      "came up",
+      "came out"
+    ],
+    "why": [
+      "'Come up' is for a question or a problem that appears.",
+      "'Come out' is for a new book or film."
+    ],
+    "rule": "'Come across' means find something by chance.",
+    "example": {
+      "wrong": "I came over an old letter.",
+      "right": "I came across an old letter."
+    }
   }
 ]

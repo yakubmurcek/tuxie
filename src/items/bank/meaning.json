@@ -492,5 +492,62 @@
       "means": "You mean one fish."
     },
     "rule": "Fish looks the same for one or many. The verb shows how many."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-past-vs-perfect-3",
+    "pattern": "past-vs-perfect",
+    "point": "been-gone",
+    "context": "Text to a flatmate",
+    "setup": "Leo went to the shop and came back with bread and milk.",
+    "right": {
+      "text": "Leo has been to the shop.",
+      "reply": "Great, so we have milk!",
+      "means": "He went and came back."
+    },
+    "other": {
+      "text": "Leo has gone to the shop.",
+      "reply": "OK, I'll text him to get milk.",
+      "means": "He's still out."
+    },
+    "rule": "Been to: went and came back. Gone to: still there."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-relative-3",
+    "pattern": "relative",
+    "point": "commas",
+    "context": "Message to a colleague",
+    "setup": "Your whole class studied hard, and everyone passed. Tell another teacher.",
+    "right": {
+      "text": "The students, who studied hard, passed.",
+      "reply": "The whole class? Well done!",
+      "means": "All of them studied hard, and all of them passed."
+    },
+    "other": {
+      "text": "The students who studied hard passed.",
+      "reply": "And the others?",
+      "means": "You're only talking about the ones who studied hard."
+    },
+    "rule": "With commas: extra information about all of them. Without: only that group."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-preposition-3",
+    "pattern": "preposition",
+    "point": "to-at",
+    "context": "Message to a neighbour",
+    "setup": "You played catch with your neighbour's little boy. Tell his mum.",
+    "right": {
+      "text": "I threw the ball to him.",
+      "reply": "Aw! Did he catch it?",
+      "means": "You wanted him to catch it."
+    },
+    "other": {
+      "text": "I threw the ball at him.",
+      "reply": "Hey! What did he do to you?",
+      "means": "You wanted to hit him."
+    },
+    "rule": "Throw to: so they can catch it. Throw at: to hit them."
   }
 ]

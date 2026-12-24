@@ -208,5 +208,29 @@
     "context": "Email to a client",
     "sentence": "Could you let me know which date suits you best?",
     "rule": "'Which date' is the subject, so the order is already right."
+  },
+  {
+    "kind": "error",
+    "id": "question-order-11",
+    "pattern": "question-order",
+    "point": "like",
+    "context": "Chat with a friend",
+    "wrong": "How is your new boss like?",
+    "correct": "What is your new boss like?",
+    "error": "How is",
+    "fix": "What is",
+    "distractors": [
+      "Which is",
+      "How was"
+    ],
+    "why": [
+      "'Which' asks you to choose. For a description, use 'what'.",
+      "'How' doesn't go with 'like' here. Use 'what'."
+    ],
+    "rule": "To ask for a description: what is … like?",
+    "example": {
+      "wrong": "How is the food like there?",
+      "right": "What is the food like there?"
+    }
   }
 ]

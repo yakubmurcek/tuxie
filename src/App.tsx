@@ -13,6 +13,7 @@ import {
   isComeback,
   loadProgress,
   missedBefore,
+  newcomerOrder,
   pickThemedRound,
   pickTopicRound,
   recordAnswer,
@@ -23,7 +24,7 @@ import {
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
 import { track } from './track'
-import { loadScreen, saveScreen, type Screen } from './session'
+import { clearSteps, loadScreen, saveScreen, type Screen } from './session'
 import { MARKS_EACH, pickSet } from './transform'
 import { Tuxie } from './Tuxie'
 
@@ -35,7 +36,8 @@ const roundScreen = (r: Round): Screen => ({ name: 'round', ...r, index: 0, resu
 const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.exam?.seen ?? []), index: 0, marks: [] })
 
 function firstScreen(progress: Progress): Screen {
-  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: FRESH_LINK.items })
+  if (FRESH_LINK) clearSteps()
+  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: progress.rounds ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items) })
   if (FRESH_LINK?.kind === 'topic') return roundScreen(pickTopicRound(BANK, progress, FRESH_LINK.pattern))
   if (FRESH_LINK?.kind === 'exam') return examScreen(progress)
   const saved = loadScreen(BANK)
