@@ -439,8 +439,8 @@
     ],
     "rule": "Stop + -ing means the action ends: it has stopped raining.",
     "example": {
-      "wrong": "Please stop to shout.",
-      "right": "Please stop shouting."
+      "wrong": "It stopped to snow at noon.",
+      "right": "It stopped snowing at noon."
     }
   }
 ]

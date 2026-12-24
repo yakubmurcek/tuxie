@@ -227,7 +227,7 @@
       "'Arrive by' goes with a time or a way to travel: by six, by train.",
       "'Arrive on' goes with days: on Monday. A station takes 'at'."
     ],
-    "rule": "Arrive at a station or a hotel, arrive in a city or a country. Never 'arrive to'.",
+    "rule": "Arrive at a station or a hotel, arrive in a city or a country. Never 'arrive to' a place.",
     "example": {
       "wrong": "We arrived to the hotel late.",
       "right": "We arrived at the hotel late."
@@ -239,8 +239,8 @@
     "pattern": "preposition",
     "point": "by-until",
     "context": "Text to a flatmate",
-    "wrong": "Take your time. The shop is open by nine tonight.",
-    "correct": "Take your time. The shop is open until nine tonight.",
+    "wrong": "Take your time. The shop stays open by nine tonight.",
+    "correct": "Take your time. The shop stays open until nine tonight.",
     "error": "by",
     "fix": "until",
     "distractors": [

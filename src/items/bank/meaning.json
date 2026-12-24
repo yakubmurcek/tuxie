@@ -520,12 +520,12 @@
     "context": "Message to a colleague",
     "setup": "Your whole class studied hard, and everyone passed. Tell another teacher.",
     "right": {
-      "text": "The students, who studied hard, passed.",
+      "text": "My students, who studied hard, all passed.",
       "reply": "The whole class? Well done!",
       "means": "All of them studied hard, and all of them passed."
     },
     "other": {
-      "text": "The students who studied hard passed.",
+      "text": "My students who studied hard all passed.",
       "reply": "And the others?",
       "means": "You're only talking about the ones who studied hard."
     },

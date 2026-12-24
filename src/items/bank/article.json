@@ -224,7 +224,7 @@
       "One film"
     ],
     "why": [
-      "You can count films, so one film needs 'a' or 'the'.",
+      "You can count films, so you need an article. We know which one now: the film.",
       "'One film' sounds as if you saw several. You mean the one you just mentioned."
     ],
     "rule": "First time: a film. After that, we both know which one: the film.",
@@ -249,7 +249,7 @@
     ],
     "why": [
       "'Town' is singular too. After 'one of the', use a plural.",
-      "The plural is right, but the spelling changes: y becomes ies."
+      "The plural is right, but the spelling isn't: one city, two cities."
     ],
     "rule": "'One of the' picks from a group, so the noun is plural: cities.",
     "example": {

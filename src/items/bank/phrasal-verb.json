@@ -215,22 +215,22 @@
     "pattern": "phrasal-verb",
     "point": "pv-turn",
     "context": "Chat with a friend",
-    "wrong": "The film is starting, so please turn on your phone.",
+    "wrong": "The film is starting, so please turn out your phone.",
     "correct": "The film is starting, so please turn off your phone.",
-    "error": "turn on",
+    "error": "turn out",
     "fix": "turn off",
     "distractors": [
-      "turn up",
-      "turn over"
+      "turn on",
+      "turn up"
     ],
     "why": [
-      "'Turn up' makes the sound louder.",
-      "'Turn over' means flip to the other side."
+      "'Turn on' means start it. During a film, you want the phone off.",
+      "'Turn up' makes the sound louder."
     ],
-    "rule": "Turn off: stop a machine. Turn on: start it.",
+    "rule": "Turn off: stop a machine or a phone. 'Turn out' is for lights.",
     "example": {
-      "wrong": "Turn on the light and go to sleep.",
-      "right": "Turn off the light and go to sleep."
+      "wrong": "Please turn out the TV.",
+      "right": "Please turn off the TV."
     }
   },
   {

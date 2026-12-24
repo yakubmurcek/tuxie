@@ -251,7 +251,7 @@
       "'Who' doesn't show whose mother it is.",
       "'That' doesn't show whose mother it is."
     ],
-    "rule": "'Whose' links the friend to something of theirs: whose mother.",
+    "rule": "'Whose' shows who someone or something belongs to: a friend whose mother is a judge.",
     "example": {
       "wrong": "I met a man which car was stolen.",
       "right": "I met a man whose car was stolen."
