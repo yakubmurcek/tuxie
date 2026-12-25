@@ -41,6 +41,9 @@ const PATHS = {
       <path d="M8.5 14.2a4.5 4.5 0 0 0 7 0M9 9.5v.5M15 9.5v.5" />
     </>
   ),
+  chevron: <path d="M6.5 9.5 12 15l5.5-5.5" />,
+  arrow: <path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" />,
+  share: <path d="M12 15V4M7.5 8 12 3.5 16.5 8M5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-5.5" />,
   plus: <path d="M12 5v14M5 12h14" />,
   more: <path d="M6 12h.01M12 12h.01M18 12h.01" />,
 } satisfies Record<string, ReactNode>

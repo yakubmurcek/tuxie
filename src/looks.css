@@ -362,3 +362,74 @@ main { gap: 16px; padding-top: 12px; }
 .consent-on { margin: 0; text-align: center; font-size: 14px; color: var(--muted); }
 .consent-on .link { background: none; border: 0; padding: 0 2px; color: var(--brand); font-weight: 800; text-decoration: underline; }
 .consent-ask a { color: var(--brand); font-weight: 700; }
+
+/* ───────── First visit: what this is, in the free space above Tuxie ───────── */
+.lk-intro { margin: 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.lk-intro b { display: block; color: var(--ink); font-family: var(--display); font-size: 18px; font-weight: 900; }
+
+/* ───────── Summary: review each sentence ───────── */
+.lk-res-hint, .lk-friend { grid-column: 1 / -1; margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.lk-friend { color: var(--ink); font-size: 16px; }
+.lk-results li { display: block; }
+.lk-results summary { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; border-radius: 12px; }
+.lk-results summary::-webkit-details-marker { display: none; }
+.lk-results summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 60%, transparent); }
+.lk-results { gap: 0; }
+.lk-res-more { margin-left: auto; color: var(--muted); transition: rotate 0.2s; }
+.lk-results details[open] .lk-res-more { rotate: 180deg; }
+.lk-review { padding: 4px 0 16px 40px; }
+.lk-review p { margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.lk-review s { color: var(--bad); }
+.lk-review b { color: var(--good); }
+.lk-results .lk-review small { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; }
+
+.share p { margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+.share .ghost { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* ───────── Blind spots are buttons ───────── */
+button.spot { font: inherit; text-align: left; cursor: pointer; }
+button.spot:active { scale: 0.97; }
+.spot-top { display: flex; align-items: center; justify-content: space-between; }
+.spot-top .ic { color: var(--muted); }
+.spots-all { min-height: 48px; padding: 10px; font-size: 16px; }
+
+/* ───────── Plan: exam date, weekly goal, reminder ───────── */
+.plan h2, .exam-card h2 { margin: 0; font-size: 22px; font-weight: 900; }
+.plan small { color: var(--muted); font-size: 13px; }
+.plan-row { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+label.plan-row { align-items: center; }
+.plan-row span { font-weight: 700; font-size: 15px; }
+.plan-row label { display: flex; flex-direction: column; gap: 8px; }
+.plan-row input, .plan-row select { font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); min-height: 48px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+.plan-row .ghost { min-height: 48px; padding: 8px 16px; font-size: 16px; }
+
+/* ───────── "Something wrong here?" ───────── */
+.report-open, .exam-skip { align-self: center; border: 0; background: none; padding: 12px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.report { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.report button { border: 2px solid var(--line); border-radius: 99px; background: #fff; min-height: 44px; padding: 8px 14px; font-size: 14px; font-weight: 700; }
+
+/* ───────── Part 4: key word transformations ───────── */
+.exam-card p, .exam-done p { margin: 0; line-height: 1.45; }
+.exam-card .tag, .exam-done .tag { background: color-mix(in srgb, var(--brand) 12%, #fff); color: var(--brand); padding: 4px 10px; }
+.exam { display: flex; flex-direction: column; gap: 16px; }
+.exam-count { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+.exam-q p { margin: 0; }
+.exam-lead { font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1.35; }
+.exam-key { color: var(--muted); font-size: 14px; }
+.exam-key b { display: inline-block; margin-left: 4px; padding: 4px 12px; border-radius: 10px; background: var(--brand); color: #fff; font-size: 16px; letter-spacing: 0.06em; }
+.exam-gap { font-size: 19px; font-weight: 600; line-height: 1.7; }
+.exam-gap input { font: inherit; font-weight: 800; width: 100%; min-height: 52px; padding: 8px 14px; border: 2px solid var(--brand); border-radius: 14px; background: #fff; color: var(--ink); }
+.exam-gap input::placeholder { color: var(--muted); font-weight: 500; }
+.exam-answer { color: var(--good); background: var(--good-bg); border-radius: 8px; padding: 2px 8px; }
+.exam-rules { margin: 0; display: flex; justify-content: center; gap: 16px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.exam-rules .ok { color: var(--good); }
+.exam-result { display: flex; flex-direction: column; gap: 12px; }
+.exam-result .lk-coach { margin: 0; padding: 0; }
+.exam-result .lk-coach .lk-bubble { margin-bottom: 32px; }
+.exam-result .yours { margin: 0; }
+.exam-result .primary { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.exam-done { align-items: center; text-align: center; }
+.exam-done .tag { align-self: center; }
+.share .ic { color: var(--brand); }
+.foot { text-align: center; color: var(--muted); font-size: 13px; }
+.foot a { color: var(--brand); font-weight: 700; }

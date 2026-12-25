@@ -9,6 +9,13 @@ function devApi(): Plugin {
   return {
     name: 'dev-api',
     configureServer(server) {
+      server.middlewares.use('/api/reminder', async (req, res) => {
+        const mod = await server.ssrLoadModule('/src/reminder.ts')
+        const out: Response = mod.reminderResponse(new URL(req.originalUrl ?? '/', `http://${req.headers.host}`))
+        res.statusCode = out.status
+        out.headers.forEach((v, k) => res.setHeader(k, v))
+        res.end(await out.text())
+      })
       server.middlewares.use('/api/waitlist', async (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405

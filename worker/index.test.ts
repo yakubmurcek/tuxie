@@ -43,7 +43,8 @@ describe('event sources', () => {
   it('keeps the channel on production', async () => {
     const { points, env } = capture()
     await worker.fetch(post('tuxie.jakubmurcek-com.workers.dev', 'tiktok'), env)
-    expect(points[0].blobs?.[1]).toBe('tiktok')
+    await worker.fetch(post('tuxie.jakubmurcek.com', 'cz-ucitele'), env)
+    expect(points.map((p) => p.blobs?.[1])).toEqual(['tiktok', 'cz-ucitele'])
   })
 
   it('tags every preview link as friends, so testers never count as strangers', async () => {

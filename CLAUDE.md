@@ -10,5 +10,6 @@ Phone web app: 90-second grammar rounds for Cambridge B2 First candidates. Vite 
 | Question | Read |
 |---|---|
 | How it ships (branch, preview, production, rollback) | README.md |
+| Getting first users (dated steps, exact words) | docs/go-public.md |
 | Design rules | docs/design.md |
 | Writing sentence items | docs/sentence-agent-handoff.md, docs/b2-first-notes.md |

@@ -6,6 +6,16 @@ Fix the grammar slips that cost marks in Cambridge B2 First: 90-second rounds. E
 - Progress stays on the device (`src/progress.ts`).
 - The waitlist (`api/waitlist.ts`) stores emails in Supabase through one locked-down function (`supabase/2026-12-16-waitlist.sql`).
 
+## Links into practice
+
+| Link | Opens |
+|---|---|
+| `/?topic=conditional` | five sentences on one topic (ids: `src/items/types.ts`); for teachers and posts |
+| `/?part4=1` | key word transformations (Use of English Part 4) |
+| `/?set=sva-01.article-03…&by=4` | exactly these sentences, with a friend's score to beat (made by "Challenge a friend") |
+
+Add `&src=<channel>` to any of them so visits are counted per channel (`npm run readout`).
+
 ## Run
 
 ```bash
@@ -18,6 +28,8 @@ Env for the waitlist API: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (see `.env.example
 
 ## Adding sentences
 
+Part 4 questions live in `src/items/transformations.json` (format: `src/transform.ts`); list every wording an examiner would accept.
+
 Add items to a JSON file in `src/items/bank/` following `src/items/types.ts`. `npm run check` rejects any item whose fix does not rebuild the correct sentence, whose mistake is not whole words, or whose options repeat. A person still reads every new item: the check can't tell whether English is natural.
 
 ## How we ship
@@ -28,7 +40,7 @@ One branch, `main`, is production. Every change is a short branch and one pull r
 | ---------- | -------------------------------------------------------------------------------------- | --------------------- |
 | Dev        | http://tuxie (Vite dev server on atlas, hot reload)                                    | Jakub, on the tailnet |
 | Preview    | `npm run preview:friends` → https://friends-tuxie.jakubmurcek-com.workers.dev          | friends, testers      |
-| Production | every push to `main` → https://tuxie.jakubmurcek-com.workers.dev (custom domain later) | everyone              |
+| Production | every push to `main` → https://tuxie.jakubmurcek.com                                   | everyone              |
 
 Hosting is Cloudflare Workers (free, commercial use allowed; Vercel Hobby is not): `wrangler.jsonc` serves `dist/` as static assets and `worker/index.ts` answers `/api/waitlist`. Database config lives in Worker secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` (`wrangler secret put`).
 

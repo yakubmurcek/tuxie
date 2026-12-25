@@ -1,23 +1,49 @@
 import { useEffect, useRef, useState } from 'react'
 import { interludeAfter, type Interlude } from './coach'
+import { ExamCard, ExamSet } from './Exam'
+import type { PatternId } from './items/types'
 import { BANK } from './items/bank'
+import { isNewLink, parseLink } from './links'
 import { CoachMoment, LookSummary } from './LookScreens'
-import { finishRound, isComeback, loadProgress, pickThemedRound, recordAnswer, saveProgress, type Progress } from './progress'
+import { Plan } from './Plan'
+import {
+  daysToExam,
+  finishRound,
+  isComeback,
+  loadProgress,
+  pickThemedRound,
+  pickTopicRound,
+  recordAnswer,
+  saveProgress,
+  type Progress,
+  type Round,
+} from './progress'
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
 import { track } from './track'
 import { loadScreen, saveScreen, type Screen } from './session'
+import { MARKS_EACH, pickSet } from './transform'
 import { Tuxie } from './Tuxie'
+
+const LINK = parseLink(location.search, BANK)
+/** Set only when this tab opens the link for the first time; a reload continues where the player was. */
+const FRESH_LINK = LINK && isNewLink(location.search) ? LINK : null
+
+const roundScreen = (r: Round): Screen => ({ name: 'round', ...r, index: 0, results: [] })
+const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.exam?.seen ?? []), index: 0, marks: [] })
+
+function firstScreen(progress: Progress): Screen {
+  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: FRESH_LINK.items })
+  if (FRESH_LINK?.kind === 'topic') return roundScreen(pickTopicRound(BANK, progress, FRESH_LINK.pattern))
+  if (FRESH_LINK?.kind === 'exam') return examScreen(progress)
+  const saved = loadScreen(BANK)
+  // New visitors skip the start screen and land straight on their first sentence.
+  return saved.name === 'home' && progress.rounds === 0 ? roundScreen(pickThemedRound(BANK, progress)) : saved
+}
 
 export default function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress())
-  // New visitors skip the start screen and land straight on their first sentence.
-  const [screen, setScreen] = useState<Screen>(() => {
-    const saved = loadScreen(BANK)
-    return saved.name === 'home' && progress.rounds === 0
-      ? { name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] }
-      : saved
-  })
+  const [screen, setScreen] = useState<Screen>(() => firstScreen(progress))
   useEffect(() => saveScreen(screen), [screen])
 
   const update = (p: Progress) => {
@@ -30,15 +56,50 @@ export default function App() {
   // The last moment shown this round, kept after it closes so two tips never come back to back.
   const lastMoment = useRef<Interlude['kind'] | null>(null)
 
-  const start = () => {
+  const go = (next: Screen) => {
     lastMoment.current = null
-    setScreen({ name: 'round', ...pickThemedRound(BANK, progress), index: 0, results: [] })
+    scrollTo(0, 0)
+    setScreen(next)
+  }
+  const start = () => go(roundScreen(pickThemedRound(BANK, progress)))
+  const startTopic = (pattern: PatternId) => go(roundScreen(pickTopicRound(BANK, progress, pattern)))
+  const startExam = () => go(examScreen(progress))
+  const setExamDate = (examDate: string | undefined) => update({ ...progress, examDate })
+
+  /** One finished practice (a round or an exam set) counts for the day. */
+  const finish = (p: Progress) => {
+    const after = finishRound(p)
+    update(after)
+    if (isComeback(p, after)) track('comeback')
+  }
+
+  if (screen.name === 'exam') {
+    const onMarked = (marks: number) => {
+      const item = screen.items[screen.index]
+      const exam = progress.exam ?? { seen: [], marks: 0, outOf: 0 }
+      const p: Progress = {
+        ...progress,
+        exam: { seen: [...exam.seen.filter((id) => id !== item.id), item.id], marks: exam.marks + marks, outOf: exam.outOf + MARKS_EACH },
+      }
+      if (screen.index + 1 === screen.items.length) {
+        finish(p)
+        track('exam_done')
+      } else update(p)
+      scrollTo(0, 0)
+      setScreen({ ...screen, index: screen.index + 1, marks: [...screen.marks, marks] })
+    }
+    return (
+      <main>
+        <Header />
+        <ExamSet items={screen.items} index={screen.index} marks={screen.marks} onMarked={onMarked} onAgain={startExam} onRound={start} />
+      </main>
+    )
   }
 
   if (screen.name === 'round') {
     const item = screen.items[screen.index]
     const onDone = (ok: boolean) => {
-      let p = recordAnswer(progress, item, ok)
+      const p = recordAnswer(progress, item, ok)
       const results = [...screen.results, ok]
       if (screen.index === 0) track('round_start')
       if (screen.index + 1 < screen.items.length) {
@@ -48,11 +109,8 @@ export default function App() {
         lastMoment.current = moment?.kind ?? null
         setInterlude(moment)
       } else {
-        const before = p
-        p = finishRound(p)
-        update(p)
+        finish(p)
         track('round_done')
-        if (isComeback(before, p)) track('comeback')
         setScreen({ name: 'summary', items: screen.items, results })
       }
     }
@@ -63,6 +121,7 @@ export default function App() {
           key={item.id}
           item={item}
           firstEver={firstEver}
+          again={!!progress.missed?.[item.id]}
           index={screen.index}
           total={screen.items.length}
           streak={streakOf(screen.results)}
@@ -77,10 +136,20 @@ export default function App() {
   if (screen.name === 'summary')
     return (
       <main>
-        <LookSummary items={screen.items} results={screen.results} progress={progress} onAgain={start} />
+        <LookSummary
+          items={screen.items}
+          results={screen.results}
+          progress={progress}
+          friendScore={LINK?.kind === 'set' && LINK.items.every((i) => screen.items.includes(i)) ? LINK.by : null}
+          onAgain={start}
+          onTopic={startTopic}
+          onExam={startExam}
+          onExamDate={setExamDate}
+        />
       </main>
     )
 
+  const days = daysToExam(progress)
   return (
     <main>
       <Header />
@@ -88,9 +157,9 @@ export default function App() {
         <div className="hero-art">
           <Tuxie mood="happy" size={120} />
         </div>
-        <h1>Fewer slips on exam day.</h1>
+        <h1 className="ph-mask">{days !== null && days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : 'Fewer slips on exam day.'}</h1>
         <p>5 real-world sentences. Spot the grammar slip examiners mark down, fix it, learn the rule. About 90 seconds.</p>
-        <Demo />
+        {progress.rounds === 0 && <Demo />}
         <ol className="steps" aria-label="How it works">
           <li>
             <b>1</b> Spot
@@ -107,7 +176,12 @@ export default function App() {
         </button>
         <small>For Cambridge B2 First candidates · free · no account</small>
       </section>
-      {progress.rounds > 0 && <BlindSpots progress={progress} />}
+      <ExamCard progress={progress} onStart={startExam} />
+      {progress.rounds > 0 && <BlindSpots progress={progress} onTopic={startTopic} />}
+      <Plan progress={progress} onExamDate={setExamDate} />
+      <small className="foot">
+        Independent practice, not connected with Cambridge. <a href="/privacy.html">Privacy</a>
+      </small>
     </main>
   )
 }

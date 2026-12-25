@@ -1,7 +1,7 @@
 import { phCapture } from './posthog'
 
 /** Anonymous funnel counting: no IDs, no cookies, nothing personal. Sent to /api/event. */
-type EventName = 'visit' | 'comeback' | 'round_start' | 'round_done'
+type EventName = 'visit' | 'comeback' | 'round_start' | 'round_done' | 'exam_done' | 'share' | 'reminder'
 
 /** How one sentence went; see worker/events.ts AnswerStats. */
 export interface AnswerStats {
@@ -18,6 +18,15 @@ export interface AnswerStats {
 export const trackAnswer = (a: AnswerStats) => {
   send({ e: 'answer', src: visitSource(), a })
   phCapture('answer', { ...a, src: visitSource() })
+}
+
+/** Why a player says a sentence is off. */
+export type ReportReason = 'also-right' | 'unnatural' | 'rule-unclear'
+
+/** A player says a sentence or its rule is wrong (anonymous: only which one and why). */
+export const trackReport = (item: string, reason: ReportReason) => {
+  send({ e: 'report', src: visitSource(), r: { item, reason } })
+  phCapture('report', { item, reason, src: visitSource() })
 }
 
 /** Set on Jakub's and the agents' own browsers by opening the app once with ?team=1 (?team=0 clears it). */

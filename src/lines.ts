@@ -5,6 +5,7 @@
  */
 export type Moment =
   | 'first'
+  | 'again'
   | 'spot'
   | 'spotStreak'
   | 'found'
@@ -19,7 +20,8 @@ export type Moment =
   | 'sumLow'
 
 export const LINES: Record<Moment, string[]> = {
-  first: ['Spot the slip an examiner would mark.', 'B2 First practice. Find the slip.'],
+  first: ['Tap the wrong word, or “Looks good”.'],
+  again: ['This one caught you before. Got it now?', 'We meet again. Look closely.'],
   spot: [
     'Read it like an examiner.',
     'One word here could cost a mark.',

@@ -9,6 +9,8 @@ Live now:
 - `visit`, `return` (finished a round on an earlier day), `round_start` (answered sentence 1), `round_done`, `signup`; each with source (`?src=`) and country.
 - `answer` per sentence: item id, outcome (found / missed / looks-good-wrong / clean-ok / clean-wrong), tapped word, picked option, right or wrong, ms to first tap, ms to answer.
 
+- `exam_done` (a Part 4 set finished), `share`, `reminder` (calendar reminder asked for), `report` per sentence: item id + one of three fixed reasons, never free text.
+
 Planned (add to `answer` or new events when the redesign lands):
 - every tap in order, not only the first; hint shown (idle 8 s) and whether it helped; time spent reading the rule before "Next".
 - drop-off: last screen and step seen when the tab closes (`pagehide`).

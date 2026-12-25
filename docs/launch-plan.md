@@ -1,5 +1,7 @@
 # Tuxie launch plan
 
+> **The steps to follow are in [go-public.md](go-public.md) (2026-12-23).** It replaces the channel order, dates and target below: the big FCE groups turned out to be inactive, so teachers come first. This page stays for the money plan and the background.
+
 Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `knowledge/reference/launching.md` (Jakub's past launches), marketing playbook. Task: Beacon "Tuxie: launch plan with channels and only Jakub's steps".
 
 ## What we know

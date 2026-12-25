@@ -2,6 +2,7 @@
 // answers POST /api/waitlist and counts anonymous funnel events at POST /api/event.
 // Config: wrangler.jsonc. Deploy: npm run deploy.
 import { joinWaitlist, type WaitlistConfig } from '../api/waitlist.ts'
+import { reminderResponse } from '../src/reminder.ts'
 import { eventPoint, parseEvent, sourceFor } from './events.ts'
 
 export interface Env extends WaitlistConfig {
@@ -23,6 +24,8 @@ async function signupChannel(request: Request): Promise<string> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname, hostname } = new URL(request.url)
+
+    if (pathname === '/api/reminder') return reminderResponse(new URL(request.url))
 
     if (pathname === '/api/event') {
       if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } })
