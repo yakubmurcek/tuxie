@@ -7,6 +7,7 @@ export const POINTS = {
   'sva-there': 'There is, there are',
   'sva-one': 'Everyone, each, nobody: singular verb',
   'sva-number': 'The number of, a number of',
+  'sva-and': 'And: one person or two',
   'sva-plural': 'People, police: plural verb',
   'singular-mass': 'News, luggage: singular verb',
   'same-form': 'One fish, five fish',

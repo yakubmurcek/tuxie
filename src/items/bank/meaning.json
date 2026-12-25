@@ -1138,5 +1138,24 @@
       "means": "It will happen later."
     },
     "rule": "Call off: cancel. Put off: move to later."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-sva-4",
+    "pattern": "sva",
+    "point": "sva-and",
+    "context": "Text to a friend",
+    "setup": "Your friend is cooking. You're bringing one guest: Leo, who shares your flat and knows all your secrets.",
+    "right": {
+      "text": "My flatmate and best friend is coming.",
+      "reply": "Great, I'll add one more chair.",
+      "means": "One person is coming."
+    },
+    "other": {
+      "text": "My flatmate and best friend are coming.",
+      "reply": "Great, I'll add two more chairs.",
+      "means": "Two people are coming."
+    },
+    "rule": "Is: both words describe one person. Are: they are two people."
   }
 ]

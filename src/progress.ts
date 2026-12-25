@@ -130,42 +130,45 @@ export function daysThisWeek(p: Progress, today = new Date()): number {
  * Pick the next round: `size` items, two of them a choice of meaning (the heart of Tuxie) and one a clean
  * sentence, the rest mistakes.
  * Weak and long-unpractised patterns come first; unseen sentences before seen ones.
+ * `must` items (missed rules coming back) get their places first, as far as the mix of kinds has room.
  * `rand` is injectable so tests are repeatable.
  */
-export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.random, maxPerPattern = 2): Item[] {
+export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.random, maxPerPattern = 2, must: Item[] = []): Item[] {
   const seen = new Set(p.seen)
-  const need = (pattern: PatternId) => {
+  // Topics whose mistakes the player has met: sending a message on a topic must not make its mistakes look practised.
+  const fixedIn = new Set(p.seen.map((id) => byId.get(id)).filter((i) => i?.kind === 'error').map((i) => i!.pattern))
+  const need = ({ pattern, kind }: Item) => {
     const s = p.patterns[pattern]
-    if (!s) return 10 // never tried: high priority
+    if (!s || (kind === 'error' && !fixedIn.has(pattern))) return 10 // never tried: high priority
     return MAX_LEVEL - s.level + Math.min(5, p.rounds + 1 - s.lastRound) * 0.5
   }
-  const score = (i: Item) => need(i.pattern) * 2 + (seen.has(i.id) ? 0 : 6) + rand() * 3
+  const score = (i: Item) => need(i) * 2 + (seen.has(i.id) ? 0 : 6) + rand() * 3
 
   const byScore = (items: Item[]) =>
     items.map((i) => ({ i, s: score(i) })).sort((a, b) => b.s - a.s).map((x) => x.i)
 
-  const errors = byScore(bank.filter((i) => i.kind === 'error'))
-  const cleans = byScore(bank.filter((i) => i.kind === 'clean'))
-  const meanings = byScore(bank.filter((i) => i.kind === 'meaning'))
-  // The second choice of meaning is about another topic, or in a one-topic round at least another rule.
-  const [first] = meanings
-  const second =
-    meanings.find((i) => i.pattern !== first.pattern && i.point !== first.point) ?? meanings.find((i) => i.point !== first.point) ?? meanings[1]
-  const extras = [cleans[0], first, second].filter((i) => !!i)
-
-  // At most two items from one pattern per round, so a round mixes rules (a topic round lifts this).
-  const picked: Item[] = []
-  const perPattern = new Map<PatternId, number>()
-  const mixed = maxPerPattern <= 2
-  for (const item of errors) {
-    if (picked.length >= size - extras.length) break
-    if (mixed && extras.some((i) => i.point === item.point)) continue // no rule twice in one mixed round
-    const n = perPattern.get(item.pattern) ?? 0
-    if (n >= maxPerPattern) continue
-    perPattern.set(item.pattern, n + 1)
-    picked.push(item)
+  const of = (kind: Item['kind']) => {
+    const first = must.filter((i) => i.kind === kind)
+    return [...first, ...byScore(bank.filter((i) => i.kind === kind && !first.includes(i)))]
   }
-  picked.push(...extras)
+  const mixed = maxPerPattern <= 2
+  const picked: Item[] = []
+  /** Take up to `n` items in order, the first choice being those that pass the strictest test. */
+  const take = (items: Item[], n: number, ...tests: ((i: Item) => boolean)[]) => {
+    for (let k = 0; k < n; k++) {
+      const left = items.filter((i) => !picked.includes(i))
+      const next = left.find((i) => must.includes(i)) ?? [...tests, () => true].map((t) => left.find(t)).find((i) => !!i)
+      if (next) picked.push(next)
+    }
+  }
+  const newPoint = (i: Item) => !picked.some((x) => x.point === i.point)
+  const count = (i: Item) => picked.filter((x) => x.kind === i.kind && x.pattern === i.pattern).length
+
+  // Two messages about different topics (in a one-topic round at least different rules), one clean, the rest
+  // mistakes with at most two from one topic; no rule twice where the bank allows it.
+  take(of('meaning'), 2, (i) => newPoint(i) && !count(i), newPoint)
+  take(of('clean'), 1, newPoint)
+  take(of('error'), size - picked.length, (i) => (newPoint(i) || !mixed) && count(i) < maxPerPattern, (i) => count(i) < maxPerPattern)
 
   // Shuffle so the clean sentence is not always last.
   for (let k = picked.length - 1; k > 0; k--) {
@@ -204,30 +207,16 @@ export function dueRepeats(bank: Item[], p: Progress, today = new Date()): Item[
     .filter((i) => i.id in missed && (newDay || p.rounds + 1 - missed[i.id] >= 2))
     .sort((a, b) => missed[a.id] - missed[b.id])
     .filter((i, n, all) => all.findIndex((j) => j.point === i.point) === n)
-    .slice(0, MAX_REPEATS)
     .map((i) => sibling(bank, p, i) ?? i)
+    // Two choices of meaning on one topic would fill the round's both places with it: the later one waits.
+    .filter((i, n, all) => i.kind !== 'meaning' || all.findIndex((j) => j.kind === 'meaning' && j.pattern === i.pattern) === n)
+    .slice(0, MAX_REPEATS)
 }
 
 /** Another sentence on the same rule: unseen first, then the one seen longest ago, one with a mistake to find before a correct one. */
 function sibling(bank: Item[], p: Progress, item: Item): Item | undefined {
   const cost = (i: Item) => (p.seen.includes(i.id) ? 2 + p.seen.indexOf(i.id) / p.seen.length : 0) + (i.kind === 'clean' ? 1 : 0)
   return bank.filter((i) => i.point === item.point && i.id !== item.id).sort((a, b) => cost(a) - cost(b))[0]
-}
-
-/**
- * Swap sentences into a round, each for one of the same kind, so the mix of kinds holds. One on the same rule
- * or topic goes first, so a swap never makes a round test one rule twice.
- */
-function withRepeats(round: Item[], due: Item[]): Item[] {
-  const out = [...round]
-  for (const item of due) {
-    if (out.includes(item)) continue
-    const free = (i: Item) => i.kind === item.kind && !due.includes(i)
-    const by = [(i: Item) => i.point === item.point, (i: Item) => i.pattern === item.pattern, () => true]
-    const at = by.map((same) => out.findIndex((i) => free(i) && same(i))).find((n) => n >= 0) ?? -1
-    if (at >= 0) out[at] = item
-  }
-  return out
 }
 
 /** The first thing a new player does: one tap, funny, and it shows what Tuxie is about ("I'm so boring"). */
@@ -240,6 +229,12 @@ export function newcomerOrder(round: Item[]): Item[] {
   return [...lead, ...round.filter((i) => !lead.includes(i))]
 }
 
+/** Nobody's first round yet, also when they came in through a Part 4 link. */
+export const isNewcomer = (p: Progress) => p.seen.length === 0
+
+/** True until the player has met a sentence to tap in; then they know how. */
+export const neverTapped = (p: Progress) => !p.seen.some((id) => byId.get(id)?.kind !== 'meaning')
+
 export interface Round {
   theme: Theme | null
   items: Item[]
@@ -250,16 +245,15 @@ export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random, t
   const themes = playableThemes(bank)
   const theme = themes.length ? themes[p.rounds % themes.length] : null
   const pool = theme ? bank.filter((i) => themeOf(i.context) === theme.id) : bank
-  if (p.rounds > 0) return { theme, items: withRepeats(pickRound(pool, p, 5, rand), dueRepeats(bank, p, today)) }
+  if (!isNewcomer(p)) return { theme, items: pickRound(pool, p, 5, rand, 2, dueRepeats(bank, p, today)) }
   const opener = pool.filter((i) => i.id === OPENER)
-  const rest = pool.filter((i) => !opener.some((o) => o.point === i.point))
-  return { theme, items: newcomerOrder(withRepeats(pickRound(rest, p, 5, rand), opener)) }
+  return { theme, items: newcomerOrder(pickRound(pool, p, 5, rand, 2, opener)) }
 }
 
 /** Five sentences on one grammar topic, picked from the blind-spot map or a teacher's link. */
 export function pickTopicRound(bank: Item[], p: Progress, pattern: PatternId, rand = Math.random): Round {
   const items = pickRound(bank.filter((i) => i.pattern === pattern), p, 5, rand, 4)
-  return { theme: null, items: p.rounds === 0 ? newcomerOrder(items) : items }
+  return { theme: null, items: isNewcomer(p) ? newcomerOrder(items) : items }
 }
 
 /** Whole days from today to the exam; null without a date, negative once it has passed. */

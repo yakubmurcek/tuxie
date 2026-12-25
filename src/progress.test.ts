@@ -125,6 +125,7 @@ describe('rounds', () => {
       expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
       const [a, b] = items.filter((i) => i.kind === 'meaning')
       expect(a.point).not.toBe(b.point)
+      expect(a.pattern).not.toBe(b.pattern)
       p = finishRound(items.reduce((q, i) => recordAnswer(q, i, n % 2 === 0), p))
     }
   })
@@ -147,6 +148,16 @@ describe('rounds', () => {
       p = finishRound(items.reduce((q, i) => recordAnswer(q, i, true), p))
     }
     expect(new Set(met).size).toBeGreaterThanOrEqual(Math.min(total, 30))
+  })
+  it('meets mistakes from every topic within 20 rounds, although messages come from the same topics', () => {
+    let p = emptyProgress()
+    const met = new Set<string>()
+    for (let n = 0; n < 20; n++) {
+      const { items } = pickThemedRound(BANK, p)
+      for (const i of items) if (i.kind === 'error') met.add(i.pattern)
+      p = finishRound(items.reduce((q, i, k) => recordAnswer(q, i, (n + k) % 5 > 1), p))
+    }
+    expect(met.size).toBe(new Set(BANK.map((i) => i.pattern)).size)
   })
   it('every topic fills a round of its own', () => {
     for (const pattern of new Set(BANK.map((i) => i.pattern))) {

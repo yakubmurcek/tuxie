@@ -12,7 +12,9 @@ import {
   finishRound,
   isComeback,
   loadProgress,
+  isNewcomer,
   missedBefore,
+  neverTapped,
   newcomerOrder,
   pickThemedRound,
   pickTopicRound,
@@ -37,7 +39,7 @@ const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.ex
 
 function firstScreen(progress: Progress): Screen {
   if (FRESH_LINK) clearSteps()
-  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: progress.rounds ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items) })
+  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: !isNewcomer(progress) ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items) })
   if (FRESH_LINK?.kind === 'topic') return roundScreen(pickTopicRound(BANK, progress, FRESH_LINK.pattern))
   if (FRESH_LINK?.kind === 'exam') return examScreen(progress)
   const saved = loadScreen(BANK)
@@ -119,9 +121,9 @@ export default function App() {
       }
     }
     const again = missedBefore(progress, item)
-    const firstEver = progress.rounds === 0 && screen.index === 0
+    const firstEver = isNewcomer(progress)
     // How to answer is said once, on the first sentence that is tapped rather than sent.
-    const firstTap = progress.rounds === 0 && screen.items.findIndex((i) => i.kind !== 'meaning') === screen.index
+    const firstTap = item.kind !== 'meaning' && neverTapped(progress)
     return (
       <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
         {item.kind === 'meaning' ? (
@@ -179,11 +181,11 @@ export default function App() {
           <Tuxie mood="happy" size={120} />
         </div>
         <h1 className="ph-mask">{days !== null && days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : 'Fewer slips on exam day.'}</h1>
-        <p>5 real-world sentences. Spot the grammar slip examiners mark down, fix it, learn the rule. About 90 seconds.</p>
+        <p>5 real-world sentences. See what your English really says, and fix the slips examiners mark down. About 90 seconds.</p>
         {progress.rounds === 0 && <Demo />}
         <ol className="steps" aria-label="How it works">
           <li>
-            <b>1</b> Spot
+            <b>1</b> Send
           </li>
           <li>
             <b>2</b> Fix

@@ -418,5 +418,29 @@
     "context": "Message to a group chat",
     "sentence": "Everyone in the group has paid for the trip except me.",
     "rule": "'Everyone' is singular, so 'has' is correct."
+  },
+  {
+    "kind": "error",
+    "id": "sva-21",
+    "pattern": "sva",
+    "point": "sva-and",
+    "context": "Text to a friend",
+    "wrong": "My brother and his wife lives in Rome now.",
+    "correct": "My brother and his wife live in Rome now.",
+    "error": "lives",
+    "fix": "live",
+    "distractors": [
+      "living",
+      "is living"
+    ],
+    "why": [
+      "An -ing form needs 'are' before it: are living.",
+      "'Is' is for one person. There are two of them."
+    ],
+    "rule": "Two people joined by and take a plural verb: they live.",
+    "example": {
+      "wrong": "Tom and Ana works here.",
+      "right": "Tom and Ana work here."
+    }
   }
 ]
