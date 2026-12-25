@@ -127,7 +127,8 @@ export function daysThisWeek(p: Progress, today = new Date()): number {
 }
 
 /**
- * Pick the next round: `size` items, one of them a clean sentence and one a choice of meaning, the rest mistakes.
+ * Pick the next round: `size` items, two of them a choice of meaning (the heart of Tuxie) and one a clean
+ * sentence, the rest mistakes.
  * Weak and long-unpractised patterns come first; unseen sentences before seen ones.
  * `rand` is injectable so tests are repeatable.
  */
@@ -145,7 +146,12 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
 
   const errors = byScore(bank.filter((i) => i.kind === 'error'))
   const cleans = byScore(bank.filter((i) => i.kind === 'clean'))
-  const extras = [cleans[0], byScore(bank.filter((i) => i.kind === 'meaning'))[0]].filter((i) => !!i)
+  const meanings = byScore(bank.filter((i) => i.kind === 'meaning'))
+  // The second choice of meaning is about another topic, or in a one-topic round at least another rule.
+  const [first] = meanings
+  const second =
+    meanings.find((i) => i.pattern !== first.pattern) ?? meanings.find((i) => i.point !== first.point) ?? meanings[1]
+  const extras = [cleans[0], first, second].filter((i) => !!i)
 
   // At most two items from one pattern per round, so a round mixes rules (a topic round lifts this).
   const picked: Item[] = []
@@ -217,9 +223,13 @@ function withRepeats(round: Item[], due: Item[]): Item[] {
   return out
 }
 
-/** A newcomer finds a mistake first (Tuxie has just asked for one), then sees what their English says to someone. */
+/** The first thing a new player does: one tap, funny, and it shows what Tuxie is about ("I'm so boring"). */
+export const OPENER = 'mean-passive-3'
+
+/** A newcomer first sees what their English says to someone (the opener, when it is in the round), then finds a mistake. */
 export function newcomerOrder(round: Item[]): Item[] {
-  const lead: Item[] = [round.find((i) => i.kind === 'error'), round.find((i) => i.kind === 'meaning')].filter((i) => !!i)
+  const meaning = round.find((i) => i.id === OPENER) ?? round.find((i) => i.kind === 'meaning')
+  const lead: Item[] = [meaning, round.find((i) => i.kind === 'error')].filter((i) => !!i)
   return [...lead, ...round.filter((i) => !lead.includes(i))]
 }
 
@@ -234,7 +244,9 @@ export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random, t
   const theme = themes.length ? themes[p.rounds % themes.length] : null
   const pool = theme ? bank.filter((i) => themeOf(i.context) === theme.id) : bank
   const items = pickRound(pool, p, 5, rand)
-  return { theme, items: p.rounds === 0 ? newcomerOrder(items) : withRepeats(items, dueRepeats(bank, p, today)) }
+  if (p.rounds > 0) return { theme, items: withRepeats(items, dueRepeats(bank, p, today)) }
+  const opener = pool.filter((i) => i.id === OPENER)
+  return { theme, items: newcomerOrder(withRepeats(items, opener)) }
 }
 
 /** Five sentences on one grammar topic, picked from the blind-spot map or a teacher's link. */

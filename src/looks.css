@@ -71,38 +71,33 @@ main { gap: 16px; padding-top: 12px; }
 /* ───────── Tuxie the guide: six poses, each with its own entrance and exit ───────── */
 .guide { position: relative; flex: none; width: fit-content; }
 .guide-body { position: relative; transform-origin: 50% 100%; }
-.tuxie.slim .tx-wing { transform-box: view-box; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.tuxie.slim .tx-wing-l { transform-origin: 30px 60px; }
-.tuxie.slim .tx-wing-r { transform-origin: 90px 60px; }
-.tuxie.slim .tx-body { animation: none; }
-.tuxie.slim .tx-scarf-tail { transform-box: fill-box; }
 
 /* watch: calm, breathing, eyes glancing at the sentence */
-.tuxie.slim.watch .tx-wing-l { transform: rotate(8deg); }
-.tuxie.slim.watch .tx-wing-r { transform: rotate(-8deg); }
-.tuxie.slim.watch .tx-body { transform-origin: 50% 100%; animation: breathe-y 3.2s ease-in-out infinite; }
-.tuxie.slim.watch .tx-eyes { animation: glance 5s ease-in-out infinite, blink 4.5s infinite; }
+.tuxie.watch .tx-wing-l { transform: rotate(8deg); }
+.tuxie.watch .tx-wing-r { transform: rotate(-8deg); }
+.tuxie.watch .tx-body { animation: breathe-y 3.2s ease-in-out infinite; }
+.tuxie.watch .tx-eyes { animation: glance 5s ease-in-out infinite, blink 4.5s infinite; }
 /* point: a flipper up towards the sentence (left or right, by which corner he is in) */
-.tuxie.slim.point .tx-wing-l { transform: rotate(8deg); }
-.tuxie.slim.point .tx-wing-r { transform: rotate(-8deg); }
-.side-right .tuxie.slim.point .tx-wing-l { transform: rotate(135deg); }
-.side-left .tuxie.slim.point .tx-wing-r { transform: rotate(-135deg); }
+.tuxie.point .tx-wing-l { transform: rotate(8deg); }
+.tuxie.point .tx-wing-r { transform: rotate(-8deg); }
+.side-right .tuxie.point .tx-wing-l { transform: rotate(104deg); }
+.side-left .tuxie.point .tx-wing-r { transform: rotate(-104deg); }
 /* jump: flippers up, a happy bounce */
-.tuxie.slim.jump .tx-wing-l { transform: rotate(155deg); }
-.tuxie.slim.jump .tx-wing-r { transform: rotate(-155deg); }
-.tuxie.slim.jump .tx-body { transform-origin: 50% 100%; animation: hop-loop 1.2s 0.8s ease-in-out infinite; }
+.tuxie.jump .tx-wing-l { transform: rotate(118deg); }
+.tuxie.jump .tx-wing-r { transform: rotate(-118deg); }
+.tuxie.jump .tx-body { animation: hop-loop 1.2s 0.8s ease-in-out infinite; }
 /* cheer: flapping, bouncing */
-.tuxie.slim.cheer .tx-wing-l { transform: rotate(135deg); animation: flap-up-l 0.4s ease-in-out infinite alternate; }
-.tuxie.slim.cheer .tx-wing-r { transform: rotate(-135deg); animation: flap-up-r 0.4s ease-in-out infinite alternate; }
-.tuxie.slim.cheer .tx-body { transform-origin: 50% 100%; animation: cheer 0.8s ease-in-out infinite; }
+.tuxie.cheer .tx-wing-l { transform: rotate(135deg); animation: flap-up-l 0.4s ease-in-out infinite alternate; }
+.tuxie.cheer .tx-wing-r { transform: rotate(-135deg); animation: flap-up-r 0.4s ease-in-out infinite alternate; }
+.tuxie.cheer .tx-body { animation: cheer 0.8s ease-in-out infinite; }
 /* wince: a flipper over the eyes */
-.tuxie.slim.wince .tx-wing-r { transform: rotate(126deg); }
-.tuxie.slim.wince .tx-wing-l { transform: rotate(10deg); }
-.tuxie.slim.wince .tx-body { transform-origin: 50% 100%; transform: rotate(-4deg); }
+.tuxie.wince .tx-wing-r { transform: rotate(166deg); }
+.tuxie.wince .tx-wing-l { transform: rotate(10deg); }
+.tuxie.wince .tx-body { transform: rotate(-4deg); }
 /* think: flipper on the chin, head tilted */
-.tuxie.slim.think .tx-wing-r { transform: rotate(78deg); }
-.tuxie.slim.think .tx-wing-l { transform: rotate(6deg); }
-.tuxie.slim.think .tx-body { transform-origin: 50% 100%; transform: rotate(5deg); }
+.tuxie.think .tx-wing-r { transform: rotate(126deg); }
+.tuxie.think .tx-wing-l { transform: rotate(6deg); }
+.tuxie.think .tx-body { transform: rotate(5deg); }
 
 .guide-body.in.pose-watch { animation: g-peek 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 .guide-body.out.pose-watch { animation: g-sink 0.2s ease-in both; }
@@ -132,8 +127,8 @@ main { gap: 16px; padding-top: 12px; }
 @keyframes breathe-y { 50% { transform: scale(1.02, 0.98); } }
 @keyframes glance { 0%, 35%, 100% { transform: translateX(0); } 45%, 80% { transform: translateX(3px); } }
 @keyframes hop-loop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-6px); } }
-@keyframes flap-up-l { from { transform: rotate(110deg); } to { transform: rotate(165deg); } }
-@keyframes flap-up-r { from { transform: rotate(-110deg); } to { transform: rotate(-165deg); } }
+@keyframes flap-up-l { from { transform: rotate(98deg); } to { transform: rotate(142deg); } }
+@keyframes flap-up-r { from { transform: rotate(-98deg); } to { transform: rotate(-142deg); } }
 
 /* ───────── Words and options ───────── */
 .rs .sentence { margin: 0; display: flex; flex-wrap: wrap; gap: 0; font-size: 23px; line-height: 1.3; }

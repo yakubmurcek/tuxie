@@ -120,12 +120,15 @@ export default function App() {
     }
     const again = missedBefore(progress, item)
     const firstEver = progress.rounds === 0 && screen.index === 0
+    // How to answer is said once, on the first sentence that is tapped rather than sent.
+    const firstTap = progress.rounds === 0 && screen.items.findIndex((i) => i.kind !== 'meaning') === screen.index
     return (
       <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
         {item.kind === 'meaning' ? (
           <MeaningRound
             key={item.id}
             item={item}
+            firstEver={firstEver}
             again={!!again}
             index={screen.index}
             total={screen.items.length}
@@ -137,6 +140,7 @@ export default function App() {
             key={item.id}
             item={item}
             firstEver={firstEver}
+            firstTap={firstTap}
             again={again}
             index={screen.index}
             total={screen.items.length}

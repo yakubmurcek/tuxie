@@ -549,5 +549,594 @@
       "means": "You wanted to hit him."
     },
     "rule": "Throw to: so they can catch it. Throw at: to hit them."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-past-vs-perfect-4",
+    "pattern": "past-vs-perfect",
+    "point": "since",
+    "context": "Airport chat",
+    "setup": "The woman next to you at the gate looks tired of waiting. Ask about her wait so far.",
+    "right": {
+      "text": "How long have you been here?",
+      "reply": "Since six this morning!",
+      "means": "You're asking about the time until now."
+    },
+    "other": {
+      "text": "How long are you here for?",
+      "reply": "Just until my flight at ten.",
+      "means": "You're asking about her whole stay."
+    },
+    "rule": "Have you been: from the past until now. Are you here for: the whole stay, with the end still to come."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-preposition-4",
+    "pattern": "preposition",
+    "point": "by-until",
+    "context": "Email to a shop",
+    "setup": "You leave for a wedding on Friday evening, and you need your new shoes before that.",
+    "right": {
+      "text": "I need the shoes by Friday.",
+      "reply": "No problem. They'll arrive on Thursday.",
+      "means": "Friday is the latest day."
+    },
+    "other": {
+      "text": "I need the shoes until Friday.",
+      "reply": "Sorry, we sell shoes. We don't lend them!",
+      "means": "You'll use them, then give them back on Friday."
+    },
+    "rule": "By: on that day or before. Until: it continues up to that day."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-article-3",
+    "pattern": "article",
+    "point": "a-the",
+    "context": "Hotel booking email",
+    "setup": "The hotel has twelve rooms that look out on the sea. You'd love one, and you don't mind which.",
+    "right": {
+      "text": "We'd like a room with a sea view.",
+      "reply": "Of course. We have three free.",
+      "means": "Any room with a view will do."
+    },
+    "other": {
+      "text": "We'd like the room with a sea view.",
+      "reply": "Which one? We have twelve of them.",
+      "means": "You both know which room you mean."
+    },
+    "rule": "A: any one of them. The: one that you both know."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-countable-3",
+    "pattern": "countable",
+    "point": "few-little",
+    "context": "Message about a trip",
+    "setup": "It's the last night of your trip. You check your cash: there's enough for dinner.",
+    "right": {
+      "text": "We have a little money left.",
+      "reply": "Great, let's eat out!",
+      "means": "There isn't much, but it's enough."
+    },
+    "other": {
+      "text": "We have little money left.",
+      "reply": "OK, sandwiches in the room again.",
+      "means": "There's almost nothing left."
+    },
+    "rule": "A little: some, and that's good. Little: almost none, and that's a problem."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-comparative-3",
+    "pattern": "comparative",
+    "point": "superlative",
+    "context": "Email to a gym",
+    "setup": "You want to train three times a week, and more when you have time.",
+    "right": {
+      "text": "I'd like to come at least three times a week.",
+      "reply": "Then our unlimited plan is best for you.",
+      "means": "Three times or more."
+    },
+    "other": {
+      "text": "I'd like to come at most three times a week.",
+      "reply": "Then our small plan is enough for you.",
+      "means": "Three times or fewer."
+    },
+    "rule": "At least: that number or more. At most: that number or less."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-passive-4",
+    "pattern": "passive",
+    "point": "ed-ing",
+    "context": "Message about a trip",
+    "setup": "Your tour guide talked about one wall for two hours. You almost fell asleep.",
+    "right": {
+      "text": "Our guide was boring.",
+      "reply": "Oh no. Did you leave early?",
+      "means": "He made you feel bored."
+    },
+    "other": {
+      "text": "Our guide was bored.",
+      "reply": "Poor man! Maybe he does that tour every day.",
+      "means": "He didn't enjoy it himself."
+    },
+    "rule": "-ing: what makes people feel that way. -ed: how someone feels."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-conditional-3",
+    "pattern": "conditional",
+    "point": "if-first",
+    "context": "Message about a trip",
+    "setup": "Tomorrow's weather is a mystery. You want a plan for a wet day.",
+    "right": {
+      "text": "If it rains, we'll go to the museum.",
+      "reply": "Good plan. Fingers crossed for sun!",
+      "means": "Maybe it will rain, maybe not."
+    },
+    "other": {
+      "text": "When it rains, we'll go to the museum.",
+      "reply": "Oh no, is it definitely going to rain?",
+      "means": "You're sure that rain is coming."
+    },
+    "rule": "If: maybe it will happen. When: you're sure it will."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-relative-4",
+    "pattern": "relative",
+    "point": "commas",
+    "context": "Hotel booking email",
+    "setup": "You have two children. Both are under five, and both need a small bed.",
+    "right": {
+      "text": "My children, who are under five, need small beds.",
+      "reply": "Of course. Two small beds will be ready.",
+      "means": "All your children are under five."
+    },
+    "other": {
+      "text": "My children who are under five need small beds.",
+      "reply": "And what about your older children?",
+      "means": "Only the ones under five need them."
+    },
+    "rule": "With commas: extra information about all of them. Without: only that group."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-4",
+    "pattern": "phrasal-verb",
+    "point": "pv-pick",
+    "context": "Message about a trip",
+    "setup": "Mia's flight has just landed. You're driving there to bring her home.",
+    "right": {
+      "text": "I'm picking Mia up at the airport.",
+      "reply": "Lovely! Say hi from me.",
+      "means": "You're collecting her."
+    },
+    "other": {
+      "text": "I'm dropping Mia off at the airport.",
+      "reply": "Already? Where is she flying to?",
+      "means": "You're taking her there and leaving her."
+    },
+    "rule": "Pick up: collect someone. Drop off: take someone to a place and leave them there."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-sva-3",
+    "pattern": "sva",
+    "point": "same-form",
+    "context": "Airport chat",
+    "setup": "Two planes were late. Now both are on the ground.",
+    "right": {
+      "text": "The aircraft have landed.",
+      "reply": "Both of them? Great, let's go!",
+      "means": "You mean both planes."
+    },
+    "other": {
+      "text": "The aircraft has landed.",
+      "reply": "Only one? Which one?",
+      "means": "You mean one plane."
+    },
+    "rule": "Aircraft looks the same for one or many. The verb shows how many."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-verb-pattern-3",
+    "pattern": "verb-pattern",
+    "point": "used-to",
+    "context": "Message about a trip",
+    "setup": "You drive on the left every day, and it feels normal to you now.",
+    "right": {
+      "text": "I'm used to driving on the left.",
+      "reply": "Perfect, then you can drive!",
+      "means": "It feels normal to you."
+    },
+    "other": {
+      "text": "I used to drive on the left.",
+      "reply": "Oh? When did you stop?",
+      "means": "You did it in the past, but not now."
+    },
+    "rule": "Be used to + -ing: it feels normal. Used to + verb: only in the past."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-past-vs-perfect-5",
+    "pattern": "past-vs-perfect",
+    "point": "since",
+    "context": "Message to a colleague",
+    "setup": "It's your tenth wedding anniversary, and you two are happier than ever.",
+    "right": {
+      "text": "We've been married for ten years.",
+      "reply": "Congratulations! What's your secret?",
+      "means": "You're still married."
+    },
+    "other": {
+      "text": "We were married for ten years.",
+      "reply": "Oh, I'm sorry. What happened?",
+      "means": "The marriage is over."
+    },
+    "rule": "With 'for ten years': 'have been' means you still are, 'were' means it's over."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-verb-pattern-4",
+    "pattern": "verb-pattern",
+    "point": "stop",
+    "context": "Slack message",
+    "setup": "Ana walked past your meeting. You all took a short break to chat with her.",
+    "right": {
+      "text": "We stopped to talk to Ana.",
+      "reply": "Nice! How is she?",
+      "means": "You took a break because you wanted to talk."
+    },
+    "other": {
+      "text": "We stopped talking to Ana.",
+      "reply": "Why? Did you have a fight?",
+      "means": "You don't talk to her any more."
+    },
+    "rule": "Stop + to: the reason you paused. Stop + -ing: the action ends."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-passive-5",
+    "pattern": "passive",
+    "point": "have-done",
+    "context": "Message to a colleague",
+    "setup": "You were at the dentist's this morning. Your bad tooth is gone.",
+    "right": {
+      "text": "I had my tooth pulled out.",
+      "reply": "Ouch! Does it still hurt?",
+      "means": "The dentist did it for you."
+    },
+    "other": {
+      "text": "I pulled my tooth out.",
+      "reply": "By yourself?! Please see a dentist!",
+      "means": "You did it with your own hands."
+    },
+    "rule": "Have + thing + past participle: someone else does the job for you."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-conditional-4",
+    "pattern": "conditional",
+    "point": "wish",
+    "context": "Message to a colleague",
+    "setup": "The meeting is at six. An hour before that would suit you better, but nobody can change it.",
+    "right": {
+      "text": "I wish the meeting was at five.",
+      "reply": "Me too, but six is the only time.",
+      "means": "You know it isn't at five."
+    },
+    "other": {
+      "text": "I hope the meeting is at five.",
+      "reply": "Didn't you see the invite? It's at six.",
+      "means": "You think it could be at five."
+    },
+    "rule": "Wish + past: you know it isn't true. Hope: it's still possible."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-question-order-3",
+    "pattern": "question-order",
+    "point": "who-subject",
+    "context": "Slack message",
+    "setup": "A stranger is at the office party, eating all the pizza. You want to know whose guest he is.",
+    "right": {
+      "text": "Who invited him?",
+      "reply": "Nobody! I thought he was your friend.",
+      "means": "Someone asked him to come. You want to know who."
+    },
+    "other": {
+      "text": "Who did he invite?",
+      "reply": "His whole football team. They're outside!",
+      "means": "He asked someone to come. You want to know who."
+    },
+    "rule": "No 'did' when 'who' does the action. With 'did', 'who' gets the action."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-comparative-4",
+    "pattern": "comparative",
+    "point": "than-as",
+    "context": "Email to a client",
+    "setup": "Your new plan costs half as much as the old one. Tell your client the good news.",
+    "right": {
+      "text": "It isn't nearly as expensive as the old plan.",
+      "reply": "Wonderful, we'll take it!",
+      "means": "It costs much less."
+    },
+    "other": {
+      "text": "It's nearly as expensive as the old plan.",
+      "reply": "Then why should we change?",
+      "means": "It costs almost the same."
+    },
+    "rule": "Not nearly as expensive: much cheaper. Nearly as expensive: almost the same price."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-article-4",
+    "pattern": "article",
+    "point": "a-the",
+    "context": "Message to a colleague",
+    "setup": "Your office has only one printer, and it won't print.",
+    "right": {
+      "text": "The printer is broken.",
+      "reply": "Again? I'll call someone.",
+      "means": "You both know which printer."
+    },
+    "other": {
+      "text": "A printer is broken.",
+      "reply": "Which one? I thought we only had one.",
+      "means": "It sounds as if there are several."
+    },
+    "rule": "The: there's only one, so we both know it. A: one of several."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-5",
+    "pattern": "phrasal-verb",
+    "point": "pv-take",
+    "context": "Slack message",
+    "setup": "Ana is leaving the company. From Monday, you do her job.",
+    "right": {
+      "text": "I'm taking over from Ana.",
+      "reply": "Congratulations! When does she leave?",
+      "means": "Her job will be yours."
+    },
+    "other": {
+      "text": "I'm taking on Ana.",
+      "reply": "Taking her on? But she already works here!",
+      "means": "You're giving her a job."
+    },
+    "rule": "Take over from: do the job someone else did. Take on: give someone a job."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-verb-pattern-5",
+    "pattern": "verb-pattern",
+    "point": "remember",
+    "context": "Text to a flatmate",
+    "setup": "The fridge is empty. Leo is at the shop, and he often forgets the milk.",
+    "right": {
+      "text": "Remember to buy milk!",
+      "reply": "Got it. It's in my basket.",
+      "means": "He has to do it now."
+    },
+    "other": {
+      "text": "Do you remember buying milk?",
+      "reply": "Yes, last week. Why?",
+      "means": "You're asking about a memory."
+    },
+    "rule": "Remember to: don't forget to do it. Remember + -ing: think of something you did before."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-6",
+    "pattern": "phrasal-verb",
+    "point": "pv-pick",
+    "context": "Message to a neighbour",
+    "setup": "You're walking your neighbour's son to school at eight. He comes home alone.",
+    "right": {
+      "text": "I'll drop Ben off at school.",
+      "reply": "Thanks! He'll be ready at eight.",
+      "means": "You're taking him there."
+    },
+    "other": {
+      "text": "I'll pick Ben up from school.",
+      "reply": "Lovely, but who takes him there?",
+      "means": "You're collecting him after school."
+    },
+    "rule": "Drop off: take someone to a place and leave them there. Pick up: collect someone."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-countable-4",
+    "pattern": "countable",
+    "point": "few-little",
+    "context": "Text to a flatmate",
+    "setup": "Your train leaves in ten minutes, and your flatmate is still in the shower.",
+    "right": {
+      "text": "We have little time left.",
+      "reply": "OK, OK, I'm coming!",
+      "means": "There's almost no time."
+    },
+    "other": {
+      "text": "We have a little time left.",
+      "reply": "Great, I'll wash my hair too!",
+      "means": "There's some time, and that's enough."
+    },
+    "rule": "Little: almost none, and that's a problem. A little: some, and that's good."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-relative-5",
+    "pattern": "relative",
+    "point": "who-subject",
+    "context": "Message to a neighbour",
+    "setup": "A dog hurt your leg yesterday. Now you can see it in the park.",
+    "right": {
+      "text": "I can see the dog that bit me!",
+      "reply": "Oh no! Does your leg still hurt?",
+      "means": "The dog did it to you."
+    },
+    "other": {
+      "text": "I can see the dog that I bit!",
+      "reply": "You bit a dog?! Why?",
+      "means": "You did it to the dog."
+    },
+    "rule": "That + bit me: the dog did it. That + I bit: I did it."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-article-5",
+    "pattern": "article",
+    "point": "no-article",
+    "context": "Text to a flatmate",
+    "setup": "Tom is a builder. Today he's mending the roof of the village school.",
+    "right": {
+      "text": "Tom is at the school.",
+      "reply": "How long will the roof take?",
+      "means": "He's in that building."
+    },
+    "other": {
+      "text": "Tom is at school.",
+      "reply": "Isn't he a bit old for that?",
+      "means": "He's there for lessons."
+    },
+    "rule": "At school with no 'the': there for lessons. At the school: in that building, for any reason."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-preposition-5",
+    "pattern": "preposition",
+    "point": "by-until",
+    "context": "Text to a flatmate",
+    "setup": "Your parents are sleeping in the living room. They go home on Sunday.",
+    "right": {
+      "text": "My parents will be here until Sunday.",
+      "reply": "Nice! Let's cook for them on Saturday.",
+      "means": "Sunday is the end of their visit."
+    },
+    "other": {
+      "text": "My parents will be here by Sunday.",
+      "reply": "But they're on our sofa right now!",
+      "means": "They aren't here yet."
+    },
+    "rule": "Until: it continues up to that day. By: it happens on that day or before."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-passive-6",
+    "pattern": "passive",
+    "point": "have-done",
+    "context": "Email to a landlord",
+    "setup": "A professional fixed your broken window. You only made the coffee.",
+    "right": {
+      "text": "I had the window repaired.",
+      "reply": "Thank you. Please send me the bill.",
+      "means": "Someone else did the job for you."
+    },
+    "other": {
+      "text": "I repaired the window.",
+      "reply": "All by yourself? I'm impressed!",
+      "means": "You did the job yourself."
+    },
+    "rule": "Have + thing + past participle: someone else does the job for you."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-verb-pattern-6",
+    "pattern": "verb-pattern",
+    "point": "remember",
+    "context": "Text to a friend",
+    "setup": "You had lunch plans with Ana today. At three, you saw them in your calendar. Oh no!",
+    "right": {
+      "text": "I forgot to meet Ana.",
+      "reply": "Oops! Call her and say sorry.",
+      "means": "You didn't meet her."
+    },
+    "other": {
+      "text": "I'll never forget meeting Ana.",
+      "reply": "Aw! How did you two meet?",
+      "means": "You did meet her, and it was special."
+    },
+    "rule": "Forget to: you didn't do it. Forget + -ing: about a memory, often with 'never'."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-conditional-5",
+    "pattern": "conditional",
+    "point": "wish",
+    "context": "Chat with a friend",
+    "setup": "Your best friend Sam has moved to Canada, and you miss him.",
+    "right": {
+      "text": "I wish Sam lived near us.",
+      "reply": "Me too. Canada is so far away.",
+      "means": "You know he doesn't live near you."
+    },
+    "other": {
+      "text": "I hope Sam lives near us.",
+      "reply": "Didn't he tell you? He moved to Canada!",
+      "means": "You don't know where he lives."
+    },
+    "rule": "Wish + past: you know it isn't true. Hope: it's possible, you don't know yet."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-question-order-4",
+    "pattern": "question-order",
+    "point": "like",
+    "context": "Text to a friend",
+    "setup": "It's Tom's birthday soon, and you have no idea what to buy him.",
+    "right": {
+      "text": "What does Tom like?",
+      "reply": "Books and dark chocolate.",
+      "means": "You're asking what he enjoys."
+    },
+    "other": {
+      "text": "What is Tom like?",
+      "reply": "He's funny and a bit shy. Why?",
+      "means": "You're asking about his character."
+    },
+    "rule": "What does he like: the things he enjoys. What is he like: his character."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-comparative-5",
+    "pattern": "comparative",
+    "point": "than-as",
+    "context": "Chat with a friend",
+    "setup": "You like Ben and Mia the same. But Ben finds Mia a bit loud, and you don't.",
+    "right": {
+      "text": "I like Mia more than Ben does.",
+      "reply": "I know. He says she's too loud!",
+      "means": "You compare your feelings with Ben's."
+    },
+    "other": {
+      "text": "I like Mia more than I like Ben.",
+      "reply": "Poor Ben! Don't tell him.",
+      "means": "You compare your feelings for two people."
+    },
+    "rule": "The words after 'than' show what you compare: Ben's feelings, or yours for Ben."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-7",
+    "pattern": "phrasal-verb",
+    "point": "pv-off",
+    "context": "Message to a group chat",
+    "setup": "The concert won't happen at all. The band has split up.",
+    "right": {
+      "text": "The concert has been called off.",
+      "reply": "No! I'd already bought the T-shirt.",
+      "means": "It will never happen."
+    },
+    "other": {
+      "text": "The concert has been put off.",
+      "reply": "That's OK. When is it now?",
+      "means": "It will happen later."
+    },
+    "rule": "Call off: cancel. Put off: move to later."
   }
 ]

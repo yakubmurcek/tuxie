@@ -6,7 +6,7 @@ import type { MeaningItem } from './items/types'
 import { lineFor } from './lines'
 import { reducedMotion } from './look'
 import { Report } from './Report'
-import { focusStill, Hud, LEAVE_MS } from './RoundLook'
+import { focusStill, Hud, Intro, LEAVE_MS } from './RoundLook'
 import { RichScene } from './Scene'
 import { clearStep, loadStep, saveStep } from './session'
 import { trackAnswer } from './track'
@@ -19,6 +19,8 @@ type Side = 'right' | 'other'
 
 interface Props {
   item: MeaningItem
+  /** A new player's very first sentence. */
+  firstEver?: boolean
   /** The player missed this rule before. */
   again?: boolean
   index: number
@@ -31,7 +33,7 @@ interface Props {
  * Two correct sentences, one of them says what the player means. They send one and the other person answers
  * what it really said; afterwards they can look at the reply the other sentence would have got.
  */
-export function MeaningRound({ item, again, index, total, streak, onDone }: Props) {
+export function MeaningRound({ item, firstEver, again, index, total, streak, onDone }: Props) {
   const [picked, setPicked] = useState<Side | null>(() => loadStep<Side | null>(item.id, null))
   const [answered, setAnswered] = useState(picked !== null)
   const [shown, setShown] = useState<Side>(picked ?? 'right')
@@ -76,12 +78,13 @@ export function MeaningRound({ item, again, index, total, streak, onDone }: Prop
     setTimeout(go, LEAVE_MS)
   }
 
-  const line = answered ? lineFor(ok ? 'meantRight' : 'meantWrong', item.id) : lineFor(again ? 'againRule' : 'meaning', item.id)
+  const line = answered ? lineFor(ok ? 'meantRight' : 'meantWrong', item.id) : lineFor(firstEver ? 'meaningFirst' : again ? 'againRule' : 'meaning', item.id)
   const result = answered ? (ok ? 'is-right' : 'is-wrong') : ''
 
   return (
     <div className={`lk-round step-${answered ? 'reveal' : 'spot'} mn ${result} side-${answered && !ok ? 'left' : 'right'} ${leaving ? 'leaving' : ''}`}>
       <Hud index={index} total={total} streak={streak} ok={answered ? ok : null} />
+      {firstEver && !picked && <Intro />}
       <div className="lk-gap" aria-hidden />
       <div className="lk-coach talk">
         {(!picked || answered) && (

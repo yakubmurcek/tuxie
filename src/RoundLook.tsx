@@ -19,6 +19,8 @@ export const LEAVE_MS = 360
 interface Props {
   item: ErrorItem | CleanItem
   firstEver?: boolean
+  /** The player's first sentence to tap in: say how. */
+  firstTap?: boolean
   /** The player missed this very sentence before, or its rule in another sentence. */
   again?: 'same' | 'rule' | null
   index: number
@@ -39,7 +41,7 @@ const flip = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 
  * edge with his flippers on it, switching corners as the moment changes (watching, hinting,
  * pointing, wincing) and jumping out in front of it when the answer is right.
  */
-export function RoundLook({ item, firstEver, again, index, total, streak, paused, onDone }: Props) {
+export function RoundLook({ item, firstEver, firstTap, again, index, total, streak, paused, onDone }: Props) {
   const { phase, tapped, words, inSpan, options, tapWord, looksGood, pick, clear } = useRound(item)
   const [hint, setHint] = useState(false)
   const [leaving, setLeaving] = useState(false)
@@ -122,7 +124,7 @@ export function RoundLook({ item, firstEver, again, index, total, streak, paused
   let line: string
   if (phase.step === 'spot') {
     say = hinting ? 'hint' : 'spot'
-    line = hinting ? hintFor(item) : lineFor(firstEver ? 'first' : again ? (again === 'same' ? 'again' : 'againRule') : streak >= 2 ? 'spotStreak' : 'spot', item.id)
+    line = hinting ? hintFor(item) : lineFor(firstTap ? 'first' : again ? (again === 'same' ? 'again' : 'againRule') : streak >= 2 ? 'spotStreak' : 'spot', item.id)
   } else if (phase.step === 'fix') {
     say = phase.foundIt ? 'found' : 'missed'
     line = lineFor(phase.foundIt ? 'found' : 'missed', item.id)
@@ -140,11 +142,7 @@ export function RoundLook({ item, firstEver, again, index, total, streak, paused
     >
       <Hud index={index} total={total} streak={streak} ok={phase.step === 'reveal' ? phase.ok : null} />
 
-      {firstEver && phase.step === 'spot' && (
-        <p className="lk-intro">
-          <b>Cambridge B2 First practice</b>5 sentences · 90 seconds · free
-        </p>
-      )}
+      {firstEver && phase.step === 'spot' && <Intro />}
       <div className="lk-gap" aria-hidden />
       <div className="lk-coach talk">
         <Bubble say={`${item.id}.${say}`} className="lk-bubble">
@@ -299,3 +297,10 @@ function Combo({ n, broke }: { n: number; broke: boolean }) {
     </span>
   )
 }
+
+/** One line above a new player's first sentence: what this is and how long it takes. */
+export const Intro = () => (
+  <p className="lk-intro">
+    <b>Cambridge B2 First practice</b>5 sentences · 90 seconds · free
+  </p>
+)

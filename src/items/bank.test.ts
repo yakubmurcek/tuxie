@@ -27,16 +27,17 @@ describe('validator', () => {
 describe('shipped bank', () => {
   it('has no problems', () => expect(bankProblems(BANK)).toEqual([]))
   it('has enough items for a demo', () => expect(BANK.length).toBeGreaterThanOrEqual(40))
-  it('has a choice of meaning for every topic and every scene, so each round can hold one', () => {
+  it('has a choice of meaning for every topic and every scene, enough for two in each round', () => {
     const meaning = BANK.filter((i) => i.kind === 'meaning')
-    for (const p of new Set(BANK.map((i) => i.pattern))) expect(meaning.some((i) => i.pattern === p), p).toBe(true)
-    for (const t of THEMES) expect(meaning.filter((i) => themeOf(i.context) === t.id).length, t.id).toBeGreaterThanOrEqual(4)
+    for (const p of new Set(BANK.map((i) => i.pattern))) expect(meaning.filter((i) => i.pattern === p).length, p).toBeGreaterThanOrEqual(2)
+    for (const t of THEMES) expect(meaning.filter((i) => themeOf(i.context) === t.id).length, t.id).toBeGreaterThanOrEqual(15)
   })
   it('has at least two sentences for every named rule, so a missed one can return in new words', () => {
     for (const point of Object.keys(POINTS)) expect(BANK.filter((i) => i.point === point).length, point).toBeGreaterThanOrEqual(2)
   })
-  it('is about one fifth clean sentences', () => {
-    const clean = BANK.filter((i) => i.kind === 'clean').length / BANK.length
+  it('about one fifth of the sentences to tap in are clean, so "Looks good" stays a real choice', () => {
+    const tapped = BANK.filter((i) => i.kind !== 'meaning')
+    const clean = tapped.filter((i) => i.kind === 'clean').length / tapped.length
     expect(clean).toBeGreaterThan(0.15)
     expect(clean).toBeLessThan(0.3)
   })

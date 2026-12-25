@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BANK } from './items/bank'
-import {
+import { OPENER,
   daysToExam,
   dueRepeats,
   emptyProgress,
@@ -118,16 +118,34 @@ describe('missed rules come back', () => {
 })
 
 describe('rounds', () => {
-  it('every round holds three mistakes, one correct sentence and one choice of meaning', () => {
+  it('every round holds two choices of meaning on different topics, two mistakes and one correct sentence', () => {
     let p = finishRound(emptyProgress())
     for (let n = 0; n < 40; n++) {
       const { items } = pickThemedRound(BANK, p)
-      expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'error', 'meaning'])
+      expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
+      const [a, b] = items.filter((i) => i.kind === 'meaning')
+      expect(a.point).not.toBe(b.point)
       p = finishRound(items.reduce((q, i) => recordAnswer(q, i, n % 2 === 0), p))
     }
   })
-  it("a newcomer finds a mistake first, then sees what their English says", () => {
-    for (let n = 0; n < 50; n++) expect(pickThemedRound(BANK, emptyProgress()).items.slice(0, 2).map((i) => i.kind)).toEqual(['error', 'meaning'])
+  it("a newcomer first sees what their English says, then finds a mistake", () => {
+    for (let n = 0; n < 50; n++) {
+      const { items } = pickThemedRound(BANK, emptyProgress())
+      expect(items[0].id).toBe(OPENER)
+      expect(items[1].kind).toBe('error')
+      expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
+    }
+  })
+  it('meets every choice of meaning before one returns to a player who gets them right', () => {
+    let p = finishRound(emptyProgress())
+    const total = BANK.filter((i) => i.kind === 'meaning').length
+    const met: string[] = []
+    for (let n = 0; n < 20; n++) {
+      const { items } = pickThemedRound(BANK, p)
+      met.push(...items.filter((i) => i.kind === 'meaning').map((i) => i.id))
+      p = finishRound(items.reduce((q, i) => recordAnswer(q, i, true), p))
+    }
+    expect(new Set(met).size).toBeGreaterThanOrEqual(Math.min(total, 30))
   })
   it('every topic fills a round of its own', () => {
     for (const pattern of new Set(BANK.map((i) => i.pattern))) {
