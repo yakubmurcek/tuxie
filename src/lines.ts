@@ -6,6 +6,11 @@
 export type Moment =
   | 'first'
   | 'again'
+  | 'againRule'
+  | 'meaning'
+  | 'meaningFirst'
+  | 'meantRight'
+  | 'meantWrong'
   | 'spot'
   | 'spotStreak'
   | 'found'
@@ -22,6 +27,11 @@ export type Moment =
 export const LINES: Record<Moment, string[]> = {
   first: ['Tap the wrong word, or “Looks good”.'],
   again: ['This one caught you before. Got it now?', 'We meet again. Look closely.'],
+  againRule: ['Same rule as before, new sentence.', 'You missed this rule once. Try it here.'],
+  meaningFirst: ['Both are correct. Which one do you send?'],
+  meaning: ['Both are correct. Which one do you mean?', 'Same words, almost. Which one says it?', 'Careful: they mean different things.'],
+  meantRight: ['Message received.', 'You said exactly that.', 'Clear as ice.'],
+  meantWrong: ['Good English. Wrong message.', "Oops. That's not what you meant.", 'Look what they understood.'],
   spot: [
     'Read it like an examiner.',
     'One word here could cost a mark.',

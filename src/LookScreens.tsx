@@ -4,6 +4,7 @@ import { examLine, type Interlude } from './coach'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import { ExamCard } from './Exam'
+import { POINTS } from './items/points'
 import type { Item, PatternId } from './items/types'
 import { lineFor, summaryMoment } from './lines'
 import { PATTERN_NAMES, type Progress } from './progress'
@@ -131,6 +132,7 @@ export function LookSummary({
         <button className="primary wide" onClick={onAgain}>
           Another 5
         </button>
+        <RuleNews items={items} results={results} progress={progress} />
         <ShareRound items={items} score={score} />
         <ConsentAsk />
       </section>
@@ -142,6 +144,34 @@ export function LookSummary({
   )
 }
 
+/** What this round changed: rules put right after an earlier miss, and missed ones that will return. */
+function RuleNews({ items, results, progress }: { items: Item[]; results: boolean[]; progress: Progress }) {
+  const points = [...new Set(items.map((i) => i.point))]
+  const fixed = points.filter((p) => progress.fixed?.[p] === progress.rounds)
+  const back = [...new Set(items.filter((i, n) => !results[n] && progress.missed?.[i.id] !== undefined).map((i) => i.point))]
+  if (!fixed.length && !back.length) return null
+  return (
+    <div className="lk-news">
+      {fixed.length > 0 && (
+        <p className="good">
+          <b>You missed this before. Not today:</b>
+          {fixed.map((p) => (
+            <span key={p}>{POINTS[p]}</span>
+          ))}
+        </p>
+      )}
+      {back.length > 0 && (
+        <p>
+          <b>Coming back soon, to check it stuck:</b>
+          {back.map((p) => (
+            <span key={p}>{POINTS[p]}</span>
+          ))}
+        </p>
+      )}
+    </div>
+  )
+}
+
 /** One sentence again at the end of the round: as it should be, with the slip crossed out, and the rule. */
 function Reviewed({ item }: { item: Item }) {
   if (item.kind === 'clean')
@@ -149,6 +179,18 @@ function Reviewed({ item }: { item: Item }) {
       <div className="lk-review">
         <p>{item.sentence}</p>
         <small>No mistake here. {item.rule}</small>
+      </div>
+    )
+  if (item.kind === 'meaning')
+    return (
+      <div className="lk-review">
+        <p>
+          <b>{item.right.text}</b> {item.right.means}
+        </p>
+        <p>
+          {item.other.text} {item.other.means}
+        </p>
+        <small>{item.rule}</small>
       </div>
     )
   const [before, after] = item.wrong.split(item.error)

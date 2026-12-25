@@ -1,12 +1,284 @@
 [
-  {"kind": "error", "id": "relative-01", "pattern": "relative", "context": "Text to a friend", "wrong": "The film that we saw it last night was brilliant.", "correct": "The film that we saw last night was brilliant.", "error": "saw it", "fix": "saw", "distractors": ["saw that", "saw them"], "rule": "'That' already stands for the film, so don't repeat it with 'it'.", "example": {"wrong": "The bag that I bought it is red.", "right": "The bag that I bought is red."}},
-  {"kind": "error", "id": "relative-02", "pattern": "relative", "context": "Message to a colleague", "wrong": "The man which called this morning wants a refund.", "correct": "The man who called this morning wants a refund.", "error": "which", "fix": "who", "distractors": ["whose", "whom"], "rule": "People take who; 'which' is for things.", "example": {"wrong": "The girl which won is my cousin.", "right": "The girl who won is my cousin."}},
-  {"kind": "error", "id": "relative-03", "pattern": "relative", "context": "Email to a landlord", "wrong": "The radiator who is in the bathroom doesn't work.", "correct": "The radiator which is in the bathroom doesn't work.", "error": "who", "fix": "which", "distractors": ["whose", "where"], "rule": "Things take which (or that); 'who' is for people.", "example": {"wrong": "The key who opens it is lost.", "right": "The key which opens it is lost."}},
-  {"kind": "error", "id": "relative-04", "pattern": "relative", "context": "Message to a neighbour", "wrong": "I met a woman who her son goes to your school.", "correct": "I met a woman whose son goes to your school.", "error": "who her", "fix": "whose", "distractors": ["which", "that her"], "rule": "'Whose' shows belonging: a woman whose son…", "example": {"wrong": "I know a man who his car is electric.", "right": "I know a man whose car is electric."}},
-  {"kind": "error", "id": "relative-05", "pattern": "relative", "context": "Job interview", "wrong": "That is the reason because I applied for this job.", "correct": "That is the reason why I applied for this job.", "error": "because", "fix": "why", "distractors": ["which", "for"], "rule": "After 'the reason', use why (or that), not because.", "example": {"wrong": "The reason because I left is money.", "right": "The reason why I left is money."}},
-  {"kind": "error", "id": "relative-06", "pattern": "relative", "context": "Email to a client", "wrong": "Everything what you need is in the attached file.", "correct": "Everything that you need is in the attached file.", "error": "what", "fix": "that", "distractors": ["who", "where"], "rule": "After everything, something and all, use that, never what.", "example": {"wrong": "All what I want is sleep.", "right": "All that I want is sleep."}},
-  {"kind": "error", "id": "relative-07", "pattern": "relative", "context": "Airport chat", "wrong": "My flight was cancelled, that means I'll miss the wedding.", "correct": "My flight was cancelled, which means I'll miss the wedding.", "error": "that", "fix": "which", "distractors": ["what", "who"], "rule": "After a comma, use which to comment on the whole idea.", "example": {"wrong": "He was late, that annoyed us.", "right": "He was late, which annoyed us."}},
-  {"kind": "error", "id": "relative-08", "pattern": "relative", "context": "Text to a flatmate", "wrong": "I had a long chat with the guy lives upstairs.", "correct": "I had a long chat with the guy who lives upstairs.", "error": "lives", "fix": "who lives", "distractors": ["which lives", "he lives"], "rule": "The sentence already has a main verb ('had'), so 'lives' needs a link word: the guy who lives upstairs.", "example": {"wrong": "I know a woman works here.", "right": "I know a woman who works here."}},
-  {"kind": "clean", "id": "relative-09", "pattern": "relative", "context": "Chat with a friend", "sentence": "The book I told you about is finally in the shops.", "rule": "You can leave out 'that' when it is the object: the book (that) I told you about."},
-  {"kind": "clean", "id": "relative-10", "pattern": "relative", "context": "Email to a shop", "sentence": "I'd like to return the shoes that I bought last week.", "rule": "'That' stands for the shoes, and no extra 'them' is needed."}
+  {
+    "kind": "error",
+    "id": "relative-01",
+    "pattern": "relative",
+    "point": "no-extra",
+    "context": "Text to a friend",
+    "wrong": "The film that we saw it last night was brilliant.",
+    "correct": "The film that we saw last night was brilliant.",
+    "error": "saw it",
+    "fix": "saw",
+    "distractors": [
+      "saw that",
+      "saw them"
+    ],
+    "why": [
+      "'That' already comes before 'we'. Don't say it twice.",
+      "'Them' repeats 'the film' again, and it's plural."
+    ],
+    "rule": "'That' already stands for the film, so don't repeat it with 'it'.",
+    "example": {
+      "wrong": "The bag that I bought it is red.",
+      "right": "The bag that I bought is red."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-02",
+    "pattern": "relative",
+    "point": "who-which",
+    "context": "Message to a colleague",
+    "wrong": "The man which called this morning wants a refund.",
+    "correct": "The man who called this morning wants a refund.",
+    "error": "which",
+    "fix": "who",
+    "distractors": [
+      "whose",
+      "whom"
+    ],
+    "why": [
+      "'Whose' shows that something belongs to him. Here he does the calling.",
+      "'Whom' is for the person who gets the action. He did the calling."
+    ],
+    "rule": "People take who; 'which' is for things.",
+    "example": {
+      "wrong": "The girl which won is my cousin.",
+      "right": "The girl who won is my cousin."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-03",
+    "pattern": "relative",
+    "point": "who-which",
+    "context": "Email to a landlord",
+    "wrong": "The radiator who is in the bathroom doesn't work.",
+    "correct": "The radiator which is in the bathroom doesn't work.",
+    "error": "who",
+    "fix": "which",
+    "distractors": [
+      "whose",
+      "where"
+    ],
+    "why": [
+      "'Whose' shows that something belongs to it. Here you say where it is.",
+      "'Where' needs a full sentence after it: where + subject + verb."
+    ],
+    "rule": "Things take which (or that); 'who' is for people.",
+    "example": {
+      "wrong": "The key who opens it is lost.",
+      "right": "The key which opens it is lost."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-04",
+    "pattern": "relative",
+    "point": "whose",
+    "context": "Message to a neighbour",
+    "wrong": "I met a woman who her son goes to your school.",
+    "correct": "I met a woman whose son goes to your school.",
+    "error": "who her",
+    "fix": "whose",
+    "distractors": [
+      "which",
+      "that her"
+    ],
+    "why": [
+      "'Which' is for things, and it doesn't show whose son it is.",
+      "'That her son' doesn't join up. One word does both jobs: whose."
+    ],
+    "rule": "'Whose' shows belonging: a woman whose son…",
+    "example": {
+      "wrong": "I know a man who his car is electric.",
+      "right": "I know a man whose car is electric."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-05",
+    "pattern": "relative",
+    "point": "what-that",
+    "context": "Job interview",
+    "wrong": "That is the reason because I applied for this job.",
+    "correct": "That is the reason why I applied for this job.",
+    "error": "because",
+    "fix": "why",
+    "distractors": [
+      "which",
+      "for"
+    ],
+    "why": [
+      "You'd need 'for' too: the reason for which I applied.",
+      "'For' needs 'which' here: the reason for which I applied. Simpler: the reason why."
+    ],
+    "rule": "After 'the reason', use why (or that), not because.",
+    "example": {
+      "wrong": "The reason because I left is money.",
+      "right": "The reason why I left is money."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-06",
+    "pattern": "relative",
+    "point": "what-that",
+    "context": "Email to a client",
+    "wrong": "Everything what you need is in the attached file.",
+    "correct": "Everything that you need is in the attached file.",
+    "error": "what",
+    "fix": "that",
+    "distractors": [
+      "who",
+      "where"
+    ],
+    "why": [
+      "'Who' is for people. You need a thing.",
+      "'Where' is for places. You need a thing."
+    ],
+    "rule": "After everything, something and all, use that, never what.",
+    "example": {
+      "wrong": "All what I want is sleep.",
+      "right": "All that I want is sleep."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-07",
+    "pattern": "relative",
+    "point": "which-comment",
+    "context": "Airport chat",
+    "wrong": "My flight was cancelled, that means I'll miss the wedding.",
+    "correct": "My flight was cancelled, which means I'll miss the wedding.",
+    "error": "that",
+    "fix": "which",
+    "distractors": [
+      "what",
+      "who"
+    ],
+    "why": [
+      "'What' can't comment on the sentence before. 'Which' can.",
+      "'Who' is for people. The whole situation means you'll miss it."
+    ],
+    "rule": "After a comma, use which to comment on the whole idea.",
+    "example": {
+      "wrong": "He was late, that annoyed us.",
+      "right": "He was late, which annoyed us."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-08",
+    "pattern": "relative",
+    "point": "drop-who",
+    "context": "Text to a flatmate",
+    "wrong": "I had a long chat with the guy lives upstairs.",
+    "correct": "I had a long chat with the guy who lives upstairs.",
+    "error": "lives",
+    "fix": "who lives",
+    "distractors": [
+      "which lives",
+      "he lives"
+    ],
+    "why": [
+      "'Which' is for things. A guy is a person.",
+      "'He lives' starts a new sentence. You need a word that joins them."
+    ],
+    "rule": "The sentence already has a main verb ('had'), so 'lives' needs a link word: the guy who lives upstairs.",
+    "example": {
+      "wrong": "I know a woman works here.",
+      "right": "I know a woman who works here."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "relative-09",
+    "pattern": "relative",
+    "point": "drop-who",
+    "context": "Chat with a friend",
+    "sentence": "The book I told you about is finally in the shops.",
+    "rule": "You can leave out 'that' when it is the object: the book (that) I told you about."
+  },
+  {
+    "kind": "clean",
+    "id": "relative-10",
+    "pattern": "relative",
+    "point": "drop-who",
+    "context": "Email to a shop",
+    "sentence": "I'd like to return the shoes that I bought last week.",
+    "rule": "'That' stands for the shoes, and no extra 'them' is needed."
+  },
+  {
+    "kind": "error",
+    "id": "relative-11",
+    "pattern": "relative",
+    "point": "no-extra",
+    "context": "Text to a flatmate",
+    "wrong": "This is the jacket that I bought it in Berlin.",
+    "correct": "This is the jacket that I bought in Berlin.",
+    "error": "bought it",
+    "fix": "bought",
+    "distractors": [
+      "bought them",
+      "bought that"
+    ],
+    "why": [
+      "'Them' repeats the jacket too, and it's plural.",
+      "'That' already comes before 'I'. Don't say it twice."
+    ],
+    "rule": "'That' already stands for the jacket, so don't add 'it'.",
+    "example": {
+      "wrong": "The song that I love it is old.",
+      "right": "The song that I love is old."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-12",
+    "pattern": "relative",
+    "point": "whose",
+    "context": "Chat with a friend",
+    "wrong": "I have a friend which mother is a judge.",
+    "correct": "I have a friend whose mother is a judge.",
+    "error": "which",
+    "fix": "whose",
+    "distractors": [
+      "who",
+      "that"
+    ],
+    "why": [
+      "'Who' doesn't show whose mother it is.",
+      "'That' doesn't show whose mother it is."
+    ],
+    "rule": "'Whose' shows who someone or something belongs to: a friend whose mother is a judge.",
+    "example": {
+      "wrong": "I met a man which car was stolen.",
+      "right": "I met a man whose car was stolen."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-13",
+    "pattern": "relative",
+    "point": "which-comment",
+    "context": "Slack message",
+    "wrong": "Leo fixed the printer in five minutes, what surprised everyone.",
+    "correct": "Leo fixed the printer in five minutes, which surprised everyone.",
+    "error": "what",
+    "fix": "which",
+    "distractors": [
+      "that",
+      "who"
+    ],
+    "why": [
+      "After a comma, 'that' can't comment on the sentence before. 'Which' can.",
+      "'Who' is for people. The surprise is how fast he did it."
+    ],
+    "rule": "Comma + which comments on everything you said before it.",
+    "example": {
+      "wrong": "She passed, what made us happy.",
+      "right": "She passed, which made us happy."
+    }
+  }
 ]

@@ -87,3 +87,12 @@ export function clearStep(itemId: string) {
     // ignore
   }
 }
+
+/** Forget every half-answered sentence: a newly opened link starts clean. */
+export function clearSteps() {
+  try {
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith('tuxie.step.')) sessionStorage.removeItem(key)
+  } catch {
+    // ignore
+  }
+}

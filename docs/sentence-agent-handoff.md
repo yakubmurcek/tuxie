@@ -36,12 +36,14 @@ interface ErrorItem {
   kind: 'error'
   id: string            // "<pattern>-01"
   pattern: string       // the pattern id
+  point: string         // the one rule it tests, an id from src/items/points.ts (a missed rule returns in another sentence with the same point)
   context: string       // where you'd see it, from the context list below
   wrong: string         // the sentence with exactly ONE mistake
   correct: string       // the same sentence fixed
   error: string         // the exact wrong words inside `wrong` (whole words, 1–3 words, occurs once)
   fix: string           // what replaces `error`
   distractors: [string, string] // two plausible WRONG replacements for `error`
+  why: [string, string]  // why each distractor is wrong in THIS sentence, same order, max 110 chars, true about English in general
   rule: string          // one plain sentence, max 160 chars, naming the trigger in THIS sentence
   example: { wrong: string; right: string } // a different short pair, same rule
 }
@@ -50,9 +52,22 @@ interface CleanItem {
   kind: 'clean'
   id: string
   pattern: string
+  point: string
   context: string
   sentence: string      // fully correct, contains the pattern a learner might wrongly "fix"
   rule: string          // why it is already right, one sentence
+}
+```
+
+A third kind, `meaning` (`bank/meaning.json`), offers two correct sentences that mean different things. The player reads the situation, sends one, and the other person replies to what it really said:
+
+```ts
+interface MeaningItem {
+  kind: 'meaning'; id: string; pattern: string; point: string; context: string
+  setup: string         // what is going on, max 120 chars; must rule out `other` and never quote either sentence
+  right: { text: string; reply: string; means: string }  // text max 60 chars
+  other: { text: string; reply: string; means: string }  // correct English too; its reply shows the misunderstanding
+  rule: string
 }
 ```
 
@@ -64,12 +79,13 @@ Two real items:
     "kind": "error", "id": "sva-01", "pattern": "sva", "context": "Text to a flatmate",
     "wrong": "Sam never remember to lock the door when he leaves.",
     "correct": "Sam never remembers to lock the door when he leaves.",
-    "error": "remember", "fix": "remembers", "distractors": ["remembering", "to remember"],
+    "error": "remember", "fix": "remembers", "distractors": ["remembering", "to remember"], "point": "sva-s",
+    "why": ["An -ing form can't be the main verb on its own.", "After 'Sam' you need a verb with -s, not 'to' + verb."],
     "rule": "'Sam' is one person (he), so the present simple verb takes -s: remembers.",
     "example": { "wrong": "My brother always forget his keys.", "right": "My brother always forgets his keys." }
   },
   {
-    "kind": "clean", "id": "sva-17", "pattern": "sva", "context": "Message to a neighbour",
+    "kind": "clean", "id": "sva-17", "pattern": "sva", "point": "sva-plural", "context": "Message to a neighbour",
     "sentence": "The police are investigating the break-in at our building.",
     "rule": "'Police' is a plural noun, so 'are' is correct."
   }

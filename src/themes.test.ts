@@ -11,5 +11,5 @@ describe('themes', () => {
     expect(themeOf('Email to a gym')).toBe('out')
   })
   it('every theme can fill a round with the current sentences', () =>
-    expect(playableThemes(BANK).map((t) => t.id)).toEqual(['work', 'friends', 'home', 'out']))
+    expect(playableThemes(BANK).map((t) => t.id)).toEqual(['friends', 'work', 'home', 'out']))
 })

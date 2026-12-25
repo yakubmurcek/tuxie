@@ -3,6 +3,7 @@
     "kind": "error",
     "id": "past-vs-perfect-01",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Text to a friend",
     "wrong": "I have seen my cousin in Lisbon last week.",
     "correct": "I saw my cousin in Lisbon last week.",
@@ -11,6 +12,10 @@
     "distractors": [
       "had seen",
       "see"
+    ],
+    "why": [
+      "'Had seen' needs a later past event to look back from. There isn't one here.",
+      "'See' is present, but last week is over."
     ],
     "rule": "'Last week' is a finished time, so use the past simple: saw, not have seen.",
     "example": {
@@ -22,6 +27,7 @@
     "kind": "error",
     "id": "past-vs-perfect-02",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Email to a landlord",
     "wrong": "We have moved to this flat in 2019, and the rent hasn't changed.",
     "correct": "We moved to this flat in 2019, and the rent hasn't changed.",
@@ -30,6 +36,10 @@
     "distractors": [
       "had moved",
       "are moving"
+    ],
+    "why": [
+      "'Had moved' needs a later past event to look back from. There isn't one here.",
+      "'Are moving' is now or future, but 2019 is over."
     ],
     "rule": "'In 2019' is a finished time, so use the past simple: moved, not have moved.",
     "example": {
@@ -41,6 +51,7 @@
     "kind": "error",
     "id": "past-vs-perfect-03",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Slack message",
     "wrong": "Ines has called me yesterday about the invoice.",
     "correct": "Ines called me yesterday about the invoice.",
@@ -49,6 +60,10 @@
     "distractors": [
       "had called",
       "calls"
+    ],
+    "why": [
+      "'Had called' needs a later past event to look back from. There isn't one here.",
+      "'Calls' is present, but yesterday is over."
     ],
     "rule": "'Yesterday' is a finished time, so use the past simple: called, not has called.",
     "example": {
@@ -60,6 +75,7 @@
     "kind": "error",
     "id": "past-vs-perfect-04",
     "pattern": "past-vs-perfect",
+    "point": "since",
     "context": "Chat with a new colleague",
     "wrong": "Alex, how long do you work in this department?",
     "correct": "Alex, how long have you worked in this department?",
@@ -67,7 +83,11 @@
     "fix": "have you worked",
     "distractors": [
       "have you work",
-      "are you working"
+      "you have worked"
+    ],
+    "why": [
+      "After 'have' you need the past participle: worked.",
+      "A question needs 'have' before 'you'."
     ],
     "rule": "'How long' about a situation that continues now needs the present perfect: have you worked.",
     "example": {
@@ -79,6 +99,7 @@
     "kind": "error",
     "id": "past-vs-perfect-05",
     "pattern": "past-vs-perfect",
+    "point": "since",
     "context": "Job interview",
     "wrong": "I live in Madrid since 2021, so I know the city well.",
     "correct": "I have lived in Madrid since 2021, so I know the city well.",
@@ -87,6 +108,10 @@
     "distractors": [
       "lived",
       "am living"
+    ],
+    "why": [
+      "'Lived' alone means it's over, but you still live there.",
+      "'Am living' is about now only. 'Since' links the past to now."
     ],
     "rule": "'Since 2021' links the past to now, so use the present perfect: have lived.",
     "example": {
@@ -98,6 +123,7 @@
     "kind": "error",
     "id": "past-vs-perfect-06",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Text to a friend",
     "wrong": "Our flight has landed two hours ago, but we're still waiting for our bags.",
     "correct": "Our flight landed two hours ago, but we're still waiting for our bags.",
@@ -106,6 +132,10 @@
     "distractors": [
       "had landed",
       "lands"
+    ],
+    "why": [
+      "'Had landed' needs a later past event to look back from. There isn't one here.",
+      "'Lands' is present, but two hours ago is over."
     ],
     "rule": "'Two hours ago' is a finished time, so use the past simple: landed, not has landed.",
     "example": {
@@ -117,6 +147,7 @@
     "kind": "error",
     "id": "past-vs-perfect-07",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Slack message",
     "wrong": "Have you finished the budget report yesterday?",
     "correct": "Did you finish the budget report yesterday?",
@@ -125,6 +156,10 @@
     "distractors": [
       "Had you finished",
       "Are you finishing"
+    ],
+    "why": [
+      "'Had you finished' needs a later past event to look back from.",
+      "'Are you finishing' is now or future, but yesterday is over."
     ],
     "rule": "'Yesterday' is a finished time, so ask in the past simple: Did you finish?",
     "example": {
@@ -136,6 +171,7 @@
     "kind": "error",
     "id": "past-vs-perfect-08",
     "pattern": "past-vs-perfect",
+    "point": "since",
     "context": "Job interview",
     "wrong": "I taught English at a language school since 2018.",
     "correct": "I have taught English at a language school since 2018.",
@@ -144,6 +180,10 @@
     "distractors": [
       "teach",
       "was teaching"
+    ],
+    "why": [
+      "'Teach' is about now only. 'Since' links the past to now.",
+      "'Was teaching' stays in the past. 'Since 2018' runs up to now."
     ],
     "rule": "'Since 2018' means up to now, so use the present perfect: have taught.",
     "example": {
@@ -155,6 +195,7 @@
     "kind": "error",
     "id": "past-vs-perfect-09",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Message to a coworker",
     "wrong": "Last summer we have visited Croatia, and the beaches were amazing.",
     "correct": "Last summer we visited Croatia, and the beaches were amazing.",
@@ -163,6 +204,10 @@
     "distractors": [
       "had visited",
       "visit"
+    ],
+    "why": [
+      "'Had visited' looks back from a later past moment. The beaches were amazing during the visit.",
+      "'Visit' is present, but last summer is over."
     ],
     "rule": "'Last summer' is a finished time, so use the past simple: visited.",
     "example": {
@@ -174,6 +219,7 @@
     "kind": "error",
     "id": "past-vs-perfect-10",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Complaint to a shop",
     "wrong": "I have bought these trainers three weeks ago, and they're already falling apart.",
     "correct": "I bought these trainers three weeks ago, and they're already falling apart.",
@@ -182,6 +228,10 @@
     "distractors": [
       "had bought",
       "buy"
+    ],
+    "why": [
+      "'Had bought' needs a later past event to look back from. There isn't one here.",
+      "'Buy' is present, but three weeks ago is over."
     ],
     "rule": "'Three weeks ago' is a finished time, so use the past simple: bought.",
     "example": {
@@ -193,6 +243,7 @@
     "kind": "error",
     "id": "past-vs-perfect-11",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Text to a friend",
     "wrong": "When have you started your new job?",
     "correct": "When did you start your new job?",
@@ -201,6 +252,10 @@
     "distractors": [
       "did you started",
       "you have started"
+    ],
+    "why": [
+      "'Did' already shows the past, so the verb stays in its base form: start.",
+      "'When' needs the past simple here, and a question puts 'did' before 'you'."
     ],
     "rule": "'When' asks about a finished moment, so use the past simple: did you start?",
     "example": {
@@ -212,6 +267,7 @@
     "kind": "error",
     "id": "past-vs-perfect-12",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Job interview",
     "wrong": "I have worked as a chef in Dublin between 2018 and 2022.",
     "correct": "I worked as a chef in Dublin between 2018 and 2022.",
@@ -220,6 +276,10 @@
     "distractors": [
       "work",
       "am working"
+    ],
+    "why": [
+      "'Work' is present, but 2022 is over.",
+      "'Am working' is about now, but 2022 is over."
     ],
     "rule": "'Between 2018 and 2022' is a finished period, so use the past simple: worked.",
     "example": {
@@ -231,6 +291,7 @@
     "kind": "error",
     "id": "past-vs-perfect-13",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Slack message",
     "wrong": "Dev has left the company in March, so please ask Ana instead.",
     "correct": "Dev left the company in March, so please ask Ana instead.",
@@ -238,7 +299,11 @@
     "fix": "left",
     "distractors": [
       "had left",
-      "leaves"
+      "leaving"
+    ],
+    "why": [
+      "'Had left' needs a later past event to look back from. There isn't one here.",
+      "An -ing form can't be the main verb on its own."
     ],
     "rule": "'In March' (a finished month) needs the past simple: left, not has left.",
     "example": {
@@ -250,6 +315,7 @@
     "kind": "error",
     "id": "past-vs-perfect-14",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Slack message",
     "wrong": "Our team has launched the app last Friday, and the feedback has been great.",
     "correct": "Our team launched the app last Friday, and the feedback has been great.",
@@ -258,6 +324,10 @@
     "distractors": [
       "had launched",
       "launches"
+    ],
+    "why": [
+      "'Had launched' needs a later past event to look back from. There isn't one here.",
+      "'Launches' is present, but last Friday is over."
     ],
     "rule": "'Last Friday' is a finished time, so use the past simple: launched.",
     "example": {
@@ -269,6 +339,7 @@
     "kind": "error",
     "id": "past-vs-perfect-15",
     "pattern": "past-vs-perfect",
+    "point": "since",
     "context": "Text to a friend",
     "wrong": "I didn't see Marco since the wedding, so I'm excited for Saturday.",
     "correct": "I haven't seen Marco since the wedding, so I'm excited for Saturday.",
@@ -277,6 +348,10 @@
     "distractors": [
       "don't see",
       "hadn't seen"
+    ],
+    "why": [
+      "'Don't see' is a habit now. 'Since the wedding' runs from then until now.",
+      "'Hadn't seen' looks back from a past moment. You're speaking about now."
     ],
     "rule": "'Since the wedding' means up to now, so use the present perfect: haven't seen.",
     "example": {
@@ -288,6 +363,7 @@
     "kind": "error",
     "id": "past-vs-perfect-16",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Chat with a colleague",
     "wrong": "My grandmother has told me this story when I was ten.",
     "correct": "My grandmother told me this story when I was ten.",
@@ -296,6 +372,10 @@
     "distractors": [
       "tells",
       "tell"
+    ],
+    "why": [
+      "'Tells' is present, but you were ten: that's over.",
+      "'Tell' is present, and it's missing the -s too."
     ],
     "rule": "'When I was ten' is a finished time, so use the past simple: told.",
     "example": {
@@ -307,6 +387,7 @@
     "kind": "clean",
     "id": "past-vs-perfect-17",
     "pattern": "past-vs-perfect",
+    "point": "since",
     "context": "Job interview",
     "sentence": "I have lived in Leeds since 2021, and I love it here.",
     "rule": "'Since 2021' links the past to now, so the present perfect is correct."
@@ -315,6 +396,7 @@
     "kind": "clean",
     "id": "past-vs-perfect-18",
     "pattern": "past-vs-perfect",
+    "point": "finished-time",
     "context": "Message to a colleague",
     "sentence": "We went to the Louvre last Saturday, and the queue was huge.",
     "rule": "'Last Saturday' is finished, so the past simple 'went' is correct."
@@ -323,6 +405,7 @@
     "kind": "clean",
     "id": "past-vs-perfect-19",
     "pattern": "past-vs-perfect",
+    "point": "ever",
     "context": "Chat with a colleague",
     "sentence": "Have you ever tried the soup at the corner café?",
     "rule": "'Ever' asks about your whole life up to now, so the present perfect is correct."
@@ -331,8 +414,33 @@
     "kind": "clean",
     "id": "past-vs-perfect-20",
     "pattern": "past-vs-perfect",
+    "point": "since",
     "context": "Message to a landlord",
     "sentence": "How long have you known your landlord?",
     "rule": "'How long' about a situation that continues now takes the present perfect, so it is correct."
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-21",
+    "pattern": "past-vs-perfect",
+    "point": "ever",
+    "context": "Chat with a friend",
+    "wrong": "Have you ever eat sushi for breakfast?",
+    "correct": "Have you ever eaten sushi for breakfast?",
+    "error": "eat",
+    "fix": "eaten",
+    "distractors": [
+      "ate",
+      "eating"
+    ],
+    "why": [
+      "'Ate' is the past simple. After 'have you ever' you need the past participle.",
+      "After 'have you ever' you need the past participle, not -ing."
+    ],
+    "rule": "Have you ever + past participle: eaten.",
+    "example": {
+      "wrong": "Have you ever see snow?",
+      "right": "Have you ever seen snow?"
+    }
   }
 ]

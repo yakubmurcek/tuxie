@@ -6,7 +6,7 @@ type EventName = 'visit' | 'comeback' | 'round_start' | 'round_done' | 'exam_don
 /** How one sentence went; see worker/events.ts AnswerStats. */
 export interface AnswerStats {
   item: string
-  spot: 'found' | 'missed' | 'looks-good-wrong' | 'clean-ok' | 'clean-wrong'
+  spot: 'found' | 'missed' | 'looks-good-wrong' | 'clean-ok' | 'clean-wrong' | 'meant' | 'not-meant'
   tapped: string
   picked: string
   ok: boolean

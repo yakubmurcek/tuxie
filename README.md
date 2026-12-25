@@ -1,6 +1,6 @@
 # Tuxie
 
-Fix the grammar slips that cost marks in Cambridge B2 First: 90-second rounds. Each round has 5 real-world sentences; four hold one mistake, one is already correct. Tap the mistake, pick the fix, read a two-line rule.
+Fix the grammar slips that cost marks in Cambridge B2 First: 90-second rounds. Each round has 5 real-world sentences: two are a choice between two correct sentences that mean different things (you send one, and the other person replies to what it really says), two hold one mistake to tap and fix, and one is already correct. Every wrong pick gets its own reason, and a missed rule comes back later in a different sentence.
 
 - Sentences are written and checked ahead of time (`src/items/bank/*.json`); the app never calls an AI model while someone plays.
 - Progress stays on the device (`src/progress.ts`).

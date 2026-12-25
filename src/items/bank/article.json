@@ -1,12 +1,284 @@
 [
-  {"kind": "error", "id": "article-01", "pattern": "article", "context": "Text to a friend", "wrong": "My brother is engineer at a car factory.", "correct": "My brother is an engineer at a car factory.", "error": "is engineer", "fix": "is an engineer", "distractors": ["is a engineer", "is one engineer"], "rule": "Jobs take a or an: he is an engineer.", "example": {"wrong": "She is nurse.", "right": "She is a nurse."}},
-  {"kind": "error", "id": "article-02", "pattern": "article", "context": "Job interview", "wrong": "I have an university degree in economics.", "correct": "I have a university degree in economics.", "error": "an university", "fix": "a university", "distractors": ["any university", "many university"], "rule": "'University' starts with a 'y' sound, so it takes a.", "example": {"wrong": "It's an useful app.", "right": "It's a useful app."}},
-  {"kind": "error", "id": "article-03", "pattern": "article", "context": "Message about a trip", "wrong": "It takes about a hour to drive to the lake.", "correct": "It takes about an hour to drive to the lake.", "error": "a hour", "fix": "an hour", "distractors": ["the hour", "any hour"], "rule": "The h in 'hour' is silent, so it takes an.", "example": {"wrong": "He is a honest man.", "right": "He is an honest man."}},
-  {"kind": "error", "id": "article-04", "pattern": "article", "context": "Slack message", "wrong": "One of the printer is broken again.", "correct": "One of the printers is broken again.", "error": "the printer", "fix": "the printers", "distractors": ["printers", "printer"], "rule": "'One of the' picks one from a group, so the noun is plural.", "example": {"wrong": "One of my friend lives here.", "right": "One of my friends lives here."}},
-  {"kind": "error", "id": "article-05", "pattern": "article", "context": "Email to a landlord", "wrong": "This keys don't open the front door.", "correct": "These keys don't open the front door.", "error": "This keys", "fix": "These keys", "distractors": ["That keys", "These key"], "rule": "Plural nouns take these: these keys.", "example": {"wrong": "This shoes are new.", "right": "These shoes are new."}},
-  {"kind": "error", "id": "article-06", "pattern": "article", "context": "Message to a neighbour", "wrong": "We're going to the bed early tonight, so please keep the music down.", "correct": "We're going to bed early tonight, so please keep the music down.", "error": "the bed", "fix": "bed", "distractors": ["a bed", "beds"], "rule": "'Go to bed' (to sleep) has no article, like go to school or go to work.", "example": {"wrong": "I went to the bed at ten.", "right": "I went to bed at ten."}},
-  {"kind": "error", "id": "article-07", "pattern": "article", "context": "Email to a shop", "wrong": "I had problem with my order last week.", "correct": "I had a problem with my order last week.", "error": "had problem", "fix": "had a problem", "distractors": ["had an problem", "had much problem"], "rule": "'Problem' is countable, so one of them needs a.", "example": {"wrong": "I have question.", "right": "I have a question."}},
-  {"kind": "error", "id": "article-08", "pattern": "article", "context": "Chat with a friend", "wrong": "The life is too short to worry about exams.", "correct": "Life is too short to worry about exams.", "error": "The life", "fix": "Life", "distractors": ["Some life", "Lifes"], "rule": "Talking about life in general, use no article.", "example": {"wrong": "The love is blind.", "right": "Love is blind."}},
-  {"kind": "clean", "id": "article-09", "pattern": "article", "context": "Text to a flatmate", "sentence": "I go to bed at ten because I start work at six.", "rule": "'Go to bed' and 'start work' are fixed phrases with no article."},
-  {"kind": "clean", "id": "article-10", "pattern": "article", "context": "Hotel booking email", "sentence": "We'd like a room with a view of the sea.", "rule": "'A room' and 'a view' are new information; there is only one sea, so 'the sea'."}
+  {
+    "kind": "error",
+    "id": "article-01",
+    "pattern": "article",
+    "point": "a-needed",
+    "context": "Text to a friend",
+    "wrong": "My brother is engineer at a car factory.",
+    "correct": "My brother is an engineer at a car factory.",
+    "error": "is engineer",
+    "fix": "is an engineer",
+    "distractors": [
+      "is a engineer",
+      "is one engineer"
+    ],
+    "why": [
+      "Before a vowel sound, 'a' becomes 'an': an engineer.",
+      "'One' is for counting. For a job, use a or an."
+    ],
+    "rule": "Jobs take a or an: he is an engineer.",
+    "example": {
+      "wrong": "She is nurse.",
+      "right": "She is a nurse."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-02",
+    "pattern": "article",
+    "point": "a-an",
+    "context": "Job interview",
+    "wrong": "I have an university degree in economics.",
+    "correct": "I have a university degree in economics.",
+    "error": "an university",
+    "fix": "a university",
+    "distractors": [
+      "any university",
+      "many university"
+    ],
+    "why": [
+      "'Any' means it doesn't matter which. You have one real degree.",
+      "'Many' needs a plural noun, and you have one degree."
+    ],
+    "rule": "'University' starts with a 'y' sound, so it takes a.",
+    "example": {
+      "wrong": "It's an useful app.",
+      "right": "It's a useful app."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-03",
+    "pattern": "article",
+    "point": "a-an",
+    "context": "Message about a trip",
+    "wrong": "It takes about a hour to drive to the lake.",
+    "correct": "It takes about an hour to drive to the lake.",
+    "error": "a hour",
+    "fix": "an hour",
+    "distractors": [
+      "the hour",
+      "any hour"
+    ],
+    "why": [
+      "'The hour' would mean one particular hour. You're saying how long.",
+      "'Any hour' would mean it doesn't matter which. You're saying how long."
+    ],
+    "rule": "The h in 'hour' is silent, so it takes an.",
+    "example": {
+      "wrong": "He is a honest man.",
+      "right": "He is an honest man."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-04",
+    "pattern": "article",
+    "point": "one-of",
+    "context": "Slack message",
+    "wrong": "One of the printer is broken again.",
+    "correct": "One of the printers is broken again.",
+    "error": "the printer",
+    "fix": "the printers",
+    "distractors": [
+      "printers",
+      "printer"
+    ],
+    "why": [
+      "'One of' needs 'the', 'my' or 'these' before the noun.",
+      "'One of' picks from a group, so you need 'the' and a plural."
+    ],
+    "rule": "'One of the' picks one from a group, so the noun is plural.",
+    "example": {
+      "wrong": "One of my friend lives here.",
+      "right": "One of my friends lives here."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-05",
+    "pattern": "article",
+    "point": "these",
+    "context": "Email to a landlord",
+    "wrong": "This keys don't open the front door.",
+    "correct": "These keys don't open the front door.",
+    "error": "This keys",
+    "fix": "These keys",
+    "distractors": [
+      "That keys",
+      "These key"
+    ],
+    "why": [
+      "'That' is singular, but 'keys' is plural.",
+      "'These' is right, but 'key' must be plural too."
+    ],
+    "rule": "Plural nouns take these: these keys.",
+    "example": {
+      "wrong": "This shoes are new.",
+      "right": "These shoes are new."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-06",
+    "pattern": "article",
+    "point": "no-article",
+    "context": "Message to a neighbour",
+    "wrong": "We're going to the bed early tonight, so please keep the music down.",
+    "correct": "We're going to bed early tonight, so please keep the music down.",
+    "error": "the bed",
+    "fix": "bed",
+    "distractors": [
+      "a bed",
+      "beds"
+    ],
+    "why": [
+      "'A bed' is a piece of furniture. Going to sleep is 'going to bed'.",
+      "There's no plural in the phrase. Going to sleep is 'going to bed'."
+    ],
+    "rule": "'Go to bed' (to sleep) has no article, like go to school or go to work.",
+    "example": {
+      "wrong": "I went to the bed at ten.",
+      "right": "I went to bed at ten."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-07",
+    "pattern": "article",
+    "point": "a-needed",
+    "context": "Email to a shop",
+    "wrong": "I had problem with my order last week.",
+    "correct": "I had a problem with my order last week.",
+    "error": "had problem",
+    "fix": "had a problem",
+    "distractors": [
+      "had an problem",
+      "had much problem"
+    ],
+    "why": [
+      "'Problem' starts with a consonant sound, so it takes 'a', not 'an'.",
+      "'Much' goes with things you can't count. A problem can be counted."
+    ],
+    "rule": "'Problem' is countable, so one of them needs a.",
+    "example": {
+      "wrong": "I have question.",
+      "right": "I have a question."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-08",
+    "pattern": "article",
+    "point": "no-article",
+    "context": "Chat with a friend",
+    "wrong": "The life is too short to worry about exams.",
+    "correct": "Life is too short to worry about exams.",
+    "error": "The life",
+    "fix": "Life",
+    "distractors": [
+      "Some life",
+      "Lifes"
+    ],
+    "why": [
+      "'Some life' means a part of it. You mean life in general.",
+      "The plural of 'life' is 'lives', and you mean life in general anyway."
+    ],
+    "rule": "Talking about life in general, use no article.",
+    "example": {
+      "wrong": "The love is blind.",
+      "right": "Love is blind."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "article-09",
+    "pattern": "article",
+    "point": "no-article",
+    "context": "Text to a flatmate",
+    "sentence": "I go to bed at ten because I start work at six.",
+    "rule": "'Go to bed' and 'start work' are fixed phrases with no article."
+  },
+  {
+    "kind": "clean",
+    "id": "article-10",
+    "pattern": "article",
+    "point": "a-needed",
+    "context": "Hotel booking email",
+    "sentence": "We'd like a room with a view of the sea.",
+    "rule": "'A room' and 'a view' are new information; there is only one sea, so 'the sea'."
+  },
+  {
+    "kind": "error",
+    "id": "article-11",
+    "pattern": "article",
+    "point": "a-the",
+    "context": "Text to a friend",
+    "wrong": "I saw a great film last night. A film was about two chess players.",
+    "correct": "I saw a great film last night. The film was about two chess players.",
+    "error": "A film",
+    "fix": "The film",
+    "distractors": [
+      "Film",
+      "One film"
+    ],
+    "why": [
+      "You can count films, so you need an article. We know which one now: the film.",
+      "'One film' sounds as if you saw several. You mean the one you just mentioned."
+    ],
+    "rule": "First time: a film. After that, we both know which one: the film.",
+    "example": {
+      "wrong": "I bought a bag. A bag is blue.",
+      "right": "I bought a bag. The bag is blue."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-12",
+    "pattern": "article",
+    "point": "one-of",
+    "context": "Message about a trip",
+    "wrong": "Lisbon is one of the most beautiful city I've ever seen.",
+    "correct": "Lisbon is one of the most beautiful cities I've ever seen.",
+    "error": "city",
+    "fix": "cities",
+    "distractors": [
+      "town",
+      "citys"
+    ],
+    "why": [
+      "'Town' is singular too. After 'one of the', use a plural.",
+      "The plural is right, but the spelling isn't: one city, two cities."
+    ],
+    "rule": "'One of the' picks from a group, so the noun is plural: cities.",
+    "example": {
+      "wrong": "She's one of my best friend.",
+      "right": "She's one of my best friends."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "article-13",
+    "pattern": "article",
+    "point": "these",
+    "context": "Message to a colleague",
+    "wrong": "Could you send me that documents before lunch?",
+    "correct": "Could you send me those documents before lunch?",
+    "error": "that",
+    "fix": "those",
+    "distractors": [
+      "this",
+      "them"
+    ],
+    "why": [
+      "'This' is singular too, but 'documents' is plural.",
+      "'Them' can't go before a noun. Use 'those'."
+    ],
+    "rule": "That + one thing, those + more than one.",
+    "example": {
+      "wrong": "Who are that people?",
+      "right": "Who are those people?"
+    }
+  }
 ]

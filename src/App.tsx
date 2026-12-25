@@ -5,12 +5,17 @@ import type { PatternId } from './items/types'
 import { BANK } from './items/bank'
 import { isNewLink, parseLink } from './links'
 import { CoachMoment, LookSummary } from './LookScreens'
+import { MeaningRound } from './Meaning'
 import { Plan } from './Plan'
 import {
   daysToExam,
   finishRound,
   isComeback,
   loadProgress,
+  isNewcomer,
+  missedBefore,
+  neverTapped,
+  newcomerOrder,
   pickThemedRound,
   pickTopicRound,
   recordAnswer,
@@ -21,7 +26,7 @@ import {
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
 import { track } from './track'
-import { loadScreen, saveScreen, type Screen } from './session'
+import { clearSteps, loadScreen, saveScreen, type Screen } from './session'
 import { MARKS_EACH, pickSet } from './transform'
 import { Tuxie } from './Tuxie'
 
@@ -33,7 +38,8 @@ const roundScreen = (r: Round): Screen => ({ name: 'round', ...r, index: 0, resu
 const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.exam?.seen ?? []), index: 0, marks: [] })
 
 function firstScreen(progress: Progress): Screen {
-  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: FRESH_LINK.items })
+  if (FRESH_LINK) clearSteps()
+  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: !isNewcomer(progress) ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items) })
   if (FRESH_LINK?.kind === 'topic') return roundScreen(pickTopicRound(BANK, progress, FRESH_LINK.pattern))
   if (FRESH_LINK?.kind === 'exam') return examScreen(progress)
   const saved = loadScreen(BANK)
@@ -114,20 +120,37 @@ export default function App() {
         setScreen({ name: 'summary', items: screen.items, results })
       }
     }
-    const firstEver = progress.rounds === 0 && screen.index === 0
+    const again = missedBefore(progress, item)
+    const firstEver = isNewcomer(progress)
+    // How to answer is said once, on the first sentence that is tapped rather than sent.
+    const firstTap = item.kind !== 'meaning' && neverTapped(progress)
     return (
       <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
-        <RoundLook
-          key={item.id}
-          item={item}
-          firstEver={firstEver}
-          again={!!progress.missed?.[item.id]}
-          index={screen.index}
-          total={screen.items.length}
-          streak={streakOf(screen.results)}
-          paused={!!interlude}
-          onDone={onDone}
-        />
+        {item.kind === 'meaning' ? (
+          <MeaningRound
+            key={item.id}
+            item={item}
+            firstEver={firstEver}
+            again={!!again}
+            index={screen.index}
+            total={screen.items.length}
+            streak={streakOf(screen.results)}
+            onDone={onDone}
+          />
+        ) : (
+          <RoundLook
+            key={item.id}
+            item={item}
+            firstEver={firstEver}
+            firstTap={firstTap}
+            again={again}
+            index={screen.index}
+            total={screen.items.length}
+            streak={streakOf(screen.results)}
+            paused={!!interlude}
+            onDone={onDone}
+          />
+        )}
         {interlude && <CoachMoment moment={interlude} onClose={() => setInterlude(null)} />}
       </main>
     )
@@ -158,11 +181,11 @@ export default function App() {
           <Tuxie mood="happy" size={120} />
         </div>
         <h1 className="ph-mask">{days !== null && days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : 'Fewer slips on exam day.'}</h1>
-        <p>5 real-world sentences. Spot the grammar slip examiners mark down, fix it, learn the rule. About 90 seconds.</p>
+        <p>5 real-world sentences. See what your English really says, and fix the slips examiners mark down. About 90 seconds.</p>
         {progress.rounds === 0 && <Demo />}
         <ol className="steps" aria-label="How it works">
           <li>
-            <b>1</b> Spot
+            <b>1</b> Send
           </li>
           <li>
             <b>2</b> Fix

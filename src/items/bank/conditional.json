@@ -1,12 +1,212 @@
 [
-  {"kind": "error", "id": "conditional-01", "pattern": "conditional", "context": "Text to a friend", "wrong": "If it will rain tomorrow, we'll watch a film at my place.", "correct": "If it rains tomorrow, we'll watch a film at my place.", "error": "will rain", "fix": "rains", "distractors": ["would rain", "rained"], "rule": "In a real future condition, use the present after 'if': if it rains.", "example": {"wrong": "If she will call, I'll tell her.", "right": "If she calls, I'll tell her."}},
-  {"kind": "error", "id": "conditional-02", "pattern": "conditional", "context": "Job interview", "wrong": "If I would have more free time, I would learn a second language.", "correct": "If I had more free time, I would learn a second language.", "error": "would have", "fix": "had", "distractors": ["will have", "have had"], "rule": "Imagining the present: if + past simple, then would. If I had more time.", "example": {"wrong": "If I would be rich, I'd travel.", "right": "If I were rich, I'd travel."}},
-  {"kind": "error", "id": "conditional-03", "pattern": "conditional", "context": "Text to a flatmate", "wrong": "I wish I can cook like you, but I burn everything.", "correct": "I wish I could cook like you, but I burn everything.", "error": "can", "fix": "could", "distractors": ["will", "am able to"], "rule": "After 'I wish' about now, step back to a past form: I wish I could.", "example": {"wrong": "I wish I can fly.", "right": "I wish I could fly."}},
-  {"kind": "error", "id": "conditional-04", "pattern": "conditional", "context": "Message to a colleague", "wrong": "I would help you yesterday if you had asked me.", "correct": "I would have helped you yesterday if you had asked me.", "error": "would help", "fix": "would have helped", "distractors": ["will help", "had helped"], "rule": "'Yesterday' is past, and it didn't happen: would have + past participle.", "example": {"wrong": "I would come last night if I'd known.", "right": "I would have come last night if I'd known."}},
-  {"kind": "error", "id": "conditional-05", "pattern": "conditional", "context": "Message about a trip", "wrong": "If we had left earlier, we wouldn't missed the ferry.", "correct": "If we had left earlier, we wouldn't have missed the ferry.", "error": "wouldn't missed", "fix": "wouldn't have missed", "distractors": ["didn't miss", "won't miss"], "rule": "After 'if we had left', the result is would(n't) have + past participle.", "example": {"wrong": "If I had known, I would told you.", "right": "If I had known, I would have told you."}},
-  {"kind": "error", "id": "conditional-06", "pattern": "conditional", "context": "Message to a neighbour", "wrong": "If I were you, I will call the landlord today.", "correct": "If I were you, I would call the landlord today.", "error": "will call", "fix": "would call", "distractors": ["called", "had called"], "rule": "'If I were you' is imaginary, so the advice takes would.", "example": {"wrong": "If I were you, I will wait.", "right": "If I were you, I would wait."}},
-  {"kind": "error", "id": "conditional-07", "pattern": "conditional", "context": "Email to a shop", "wrong": "If I had known about the delay, I would ordered from another shop.", "correct": "If I had known about the delay, I would have ordered from another shop.", "error": "would ordered", "fix": "would have ordered", "distractors": ["had ordered", "will order"], "rule": "After 'if I had known', use would have + past participle.", "example": {"wrong": "If he had asked, I would helped.", "right": "If he had asked, I would have helped."}},
-  {"kind": "error", "id": "conditional-08", "pattern": "conditional", "context": "Message to a group chat", "wrong": "I wish I didn't eat so much last night.", "correct": "I wish I hadn't eaten so much last night.", "error": "didn't eat", "fix": "hadn't eaten", "distractors": ["haven't eaten", "don't eat"], "rule": "Regret about a finished time ('last night') = wish + had(n't) + past participle.", "example": {"wrong": "I wish I didn't say that yesterday.", "right": "I wish I hadn't said that yesterday."}},
-  {"kind": "clean", "id": "conditional-09", "pattern": "conditional", "context": "Chat with a friend", "sentence": "If I were you, I'd take the earlier bus.", "rule": "'If I were you' is the standard form for advice, so 'were' is right with I."},
-  {"kind": "clean", "id": "conditional-10", "pattern": "conditional", "context": "Slack message", "sentence": "If the client calls, I'll let you know.", "rule": "Present after 'if', will in the other half: a normal first conditional."}
+  {
+    "kind": "error",
+    "id": "conditional-01",
+    "pattern": "conditional",
+    "point": "if-first",
+    "context": "Text to a friend",
+    "wrong": "If it will rain tomorrow, we'll watch a film at my place.",
+    "correct": "If it rains tomorrow, we'll watch a film at my place.",
+    "error": "will rain",
+    "fix": "rains",
+    "distractors": [
+      "would rain",
+      "rained"
+    ],
+    "why": [
+      "'Would' doesn't go in the 'if' part here. For a real chance, use the present: rains.",
+      "'Rained' makes it imagined, but 'we'll' shows a real plan."
+    ],
+    "rule": "In a real future condition, use the present after 'if': if it rains.",
+    "example": {
+      "wrong": "If she will call, I'll tell her.",
+      "right": "If she calls, I'll tell her."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-02",
+    "pattern": "conditional",
+    "point": "if-second",
+    "context": "Job interview",
+    "wrong": "If I would have more free time, I would learn a second language.",
+    "correct": "If I had more free time, I would learn a second language.",
+    "error": "would have",
+    "fix": "had",
+    "distractors": [
+      "will have",
+      "have had"
+    ],
+    "why": [
+      "'Will' doesn't go in the 'if' part here.",
+      "'Have had' is about up to now. You're imagining a different present."
+    ],
+    "rule": "Imagining the present: if + past simple, then would. If I had more time.",
+    "example": {
+      "wrong": "If I would be rich, I'd travel.",
+      "right": "If I were rich, I'd travel."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-03",
+    "pattern": "conditional",
+    "point": "wish",
+    "context": "Text to a flatmate",
+    "wrong": "I wish I can cook like you, but I burn everything.",
+    "correct": "I wish I could cook like you, but I burn everything.",
+    "error": "can",
+    "fix": "could",
+    "distractors": [
+      "will",
+      "am able to"
+    ],
+    "why": [
+      "After 'wish', step back into the past: could, not will.",
+      "After 'wish', step back into the past: could, or were able to."
+    ],
+    "rule": "After 'I wish' about now, step back to a past form: I wish I could.",
+    "example": {
+      "wrong": "I wish I can fly.",
+      "right": "I wish I could fly."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-04",
+    "pattern": "conditional",
+    "point": "if-third",
+    "context": "Message to a colleague",
+    "wrong": "I would help you yesterday if you had asked me.",
+    "correct": "I would have helped you yesterday if you had asked me.",
+    "error": "would help",
+    "fix": "would have helped",
+    "distractors": [
+      "will help",
+      "had helped"
+    ],
+    "why": [
+      "'Will help' is the future, but yesterday is over.",
+      "'Had asked' belongs with 'if'. The other half needs would have."
+    ],
+    "rule": "'Yesterday' is past, and it didn't happen: would have + past participle.",
+    "example": {
+      "wrong": "I would come last night if I'd known.",
+      "right": "I would have come last night if I'd known."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-05",
+    "pattern": "conditional",
+    "point": "if-third",
+    "context": "Message about a trip",
+    "wrong": "If we had left earlier, we wouldn't missed the ferry.",
+    "correct": "If we had left earlier, we wouldn't have missed the ferry.",
+    "error": "wouldn't missed",
+    "fix": "wouldn't have missed",
+    "distractors": [
+      "didn't miss",
+      "won't miss"
+    ],
+    "why": [
+      "'Didn't miss' says it really happened. You need the imagined result: would have.",
+      "'Won't' is the future, but the ferry has gone."
+    ],
+    "rule": "After 'if we had left', the result is would(n't) have + past participle.",
+    "example": {
+      "wrong": "If I had known, I would told you.",
+      "right": "If I had known, I would have told you."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-06",
+    "pattern": "conditional",
+    "point": "if-second",
+    "context": "Message to a neighbour",
+    "wrong": "If I were you, I will call the landlord today.",
+    "correct": "If I were you, I would call the landlord today.",
+    "error": "will call",
+    "fix": "would call",
+    "distractors": [
+      "called",
+      "had called"
+    ],
+    "why": [
+      "In this pattern, 'called' would go in the 'if' part. The result needs 'would'.",
+      "'Had called' looks back. This is advice for today."
+    ],
+    "rule": "'If I were you' is imaginary, so the advice takes would.",
+    "example": {
+      "wrong": "If I were you, I will wait.",
+      "right": "If I were you, I would wait."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-07",
+    "pattern": "conditional",
+    "point": "if-third",
+    "context": "Email to a shop",
+    "wrong": "If I had known about the delay, I would ordered from another shop.",
+    "correct": "If I had known about the delay, I would have ordered from another shop.",
+    "error": "would ordered",
+    "fix": "would have ordered",
+    "distractors": [
+      "had ordered",
+      "will order"
+    ],
+    "why": [
+      "'Had ordered' goes in the 'if' part. The result needs would have.",
+      "'Will order' is the future, but that order is in the past."
+    ],
+    "rule": "After 'if I had known', a past result takes would have + past participle.",
+    "example": {
+      "wrong": "If he had asked, I would helped.",
+      "right": "If he had asked, I would have helped."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-08",
+    "pattern": "conditional",
+    "point": "wish",
+    "context": "Message to a group chat",
+    "wrong": "I wish I didn't eat so much last night.",
+    "correct": "I wish I hadn't eaten so much last night.",
+    "error": "didn't eat",
+    "fix": "hadn't eaten",
+    "distractors": [
+      "haven't eaten",
+      "don't eat"
+    ],
+    "why": [
+      "'Haven't' stays in the present. To wish about last night, use 'hadn't'.",
+      "'Don't' is a habit now. To wish about last night, use 'hadn't'."
+    ],
+    "rule": "Regret about a finished time ('last night') = wish + had(n't) + past participle.",
+    "example": {
+      "wrong": "I wish I didn't say that yesterday.",
+      "right": "I wish I hadn't said that yesterday."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-09",
+    "pattern": "conditional",
+    "point": "if-second",
+    "context": "Chat with a friend",
+    "sentence": "If I were you, I'd take the earlier bus.",
+    "rule": "'If I were you' is the standard form for advice, so 'were' is right with I."
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-10",
+    "pattern": "conditional",
+    "point": "if-first",
+    "context": "Slack message",
+    "sentence": "If the client calls, I'll let you know.",
+    "rule": "Present after 'if', will in the other half: a normal first conditional."
+  }
 ]

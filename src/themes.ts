@@ -6,9 +6,10 @@ export interface Theme {
   icon: string
 }
 
+/** In the order rounds visit them; a new player starts with friends, where the opener lives. */
 export const THEMES: Theme[] = [
-  { id: 'work', title: 'Work messages', icon: '💼' },
   { id: 'friends', title: 'Chats with friends', icon: '💬' },
+  { id: 'work', title: 'Work messages', icon: '💼' },
   { id: 'home', title: 'Home and flat', icon: '🏠' },
   { id: 'out', title: 'Travel and shopping', icon: '✈️' },
 ]

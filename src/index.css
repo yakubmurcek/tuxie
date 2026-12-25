@@ -20,10 +20,14 @@
   --bad-bg: #ffe6eb;
   --warn: #e08f00;
   --warn-bg: #fff2d6;
-  --coat: #111827;
+  --coat: #17203f;
+  --coat-light: #3b4a78;
   --belly: #ffffff;
+  --belly-shade: #e3edf9;
   --beak: #ff8a2f;
+  --beak-low: #e8661a;
   --scarf: #ff4f7b;
+  --scarf-low: #d92f5f;
   --shadow: 0 1px 2px rgba(15, 40, 70, 0.05), 0 10px 30px -14px rgba(11, 110, 180, 0.28);
   --shadow-lg: 0 2px 4px rgba(15, 40, 70, 0.05), 0 22px 50px -20px rgba(11, 110, 180, 0.38);
   --grad-brand: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
@@ -538,28 +542,34 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 
 /* ───────────── Tuxie ───────────── */
 .tuxie { overflow: visible; display: block; }
-.tuxie g, .tuxie .tx-scarf-tail { transform-box: fill-box; }
-.tx-coat, .tx-wing, .tx-tuft { fill: var(--coat); }
+.tx-coat, .tx-wing { fill: var(--coat); }
+.tx-coat-light { fill: var(--coat-light); }
+.tx-rim { fill: none; stroke: var(--coat-light); stroke-width: 2.6; stroke-linecap: round; }
 .tx-belly { fill: var(--belly); }
-.tx-foot, .tx-beak { fill: var(--beak); }
-.tx-eyes circle { fill: #131a3d; }
-.tx-eyes .tx-glint { fill: #fff; }
-.tx-eyes { transform-origin: center; animation: blink 4.5s infinite; }
-.tx-eyes-happy path, .tx-brows path { fill: none; stroke: #131a3d; stroke-width: 4; stroke-linecap: round; }
-.tx-cheeks { fill: #ff8fab; opacity: 0.75; }
+.tx-shade { fill: var(--belly-shade); }
+.tx-beak { fill: var(--beak); }
+.tx-beak-low { fill: var(--beak-low); }
+.tx-mouth { fill: #7a1f35; }
+.tx-tongue { fill: #ff7d94; }
+.tx-eyes ellipse { fill: var(--coat); }
+.tx-glint { fill: #fff; }
+.tx-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+.tx-lines path { fill: none; stroke: var(--coat); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.tx-lines.thin path { stroke-width: 2.6; }
+.tx-cheeks { fill: #ff8fab; opacity: 0.35; }
+.tx-cheeks.warm { opacity: 0.8; }
 .tx-scarf { fill: var(--scarf); }
-.tx-scarf-tail { fill: color-mix(in srgb, var(--scarf) 80%, #000); transform-origin: top; animation: flutter 2.4s ease-in-out infinite; }
-.tx-wing-l { transform-origin: 80% 15%; }
-.tx-wing-r { transform-origin: 20% 15%; }
-.tuxie.idle .tx-body, .tuxie.think .tx-body { transform-origin: bottom; animation: bob 2.6s ease-in-out infinite; }
-.tuxie.think .tx-body { animation: tilt 2.6s ease-in-out infinite; }
-.tuxie.happy .tx-body { transform-origin: bottom; animation: hop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
-.tuxie.happy .tx-wing-l { animation: wave-l 0.7s ease-out both; }
-.tuxie.happy .tx-wing-r { animation: wave-r 0.7s ease-out both; }
-.tuxie.sad .tx-body { transform-origin: bottom; animation: droop 0.7s ease-out both; }
-.tuxie.cheer .tx-body { transform-origin: bottom; animation: cheer 0.9s ease-in-out infinite; }
-.tuxie.cheer .tx-wing-l { animation: flap-l 0.45s ease-in-out infinite alternate; }
-.tuxie.cheer .tx-wing-r { animation: flap-r 0.45s ease-in-out infinite alternate; }
+.tx-scarf-back { fill: var(--scarf-low); }
+.tx-scarf-line { fill: none; stroke: var(--scarf); stroke-width: 2.4; }
+.tx-scarf-tail { transform-box: fill-box; transform-origin: 30% 0; animation: flutter 2.4s ease-in-out infinite; }
+.tx-body { transform-origin: 50% 100%; }
+/* flippers turn from the shoulder */
+.tx-wing { transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.tx-wing-l { transform-origin: 30px 66px; }
+.tx-wing-r { transform-origin: 90px 66px; }
+.tuxie.idle .tx-body { animation: breathe-y 3.2s ease-in-out infinite; }
+.tuxie.happy .tx-body { animation: breathe-y 2.4s ease-in-out infinite; }
+.tuxie.happy .tx-wing-r { transform: rotate(-112deg); animation: hello 2.8s ease-in-out infinite; }
 
 /* ───────────── Motion ───────────── */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
@@ -581,15 +591,8 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 @keyframes twinkle { 50% { transform: scale(0.4) rotate(45deg); opacity: 0.5; } }
 @keyframes talk { from { transform: scaleY(0.5); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
-@keyframes bob { 50% { transform: translateY(-3px); } }
-@keyframes tilt { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
-@keyframes hop { 0% { transform: none; } 35% { transform: translateY(-14px) scaleY(1.04); } 60% { transform: translateY(0) scaleY(0.94); } 80% { transform: translateY(-4px); } 100% { transform: none; } }
-@keyframes droop { 0% { transform: none; } 40% { transform: rotate(-8deg) translateY(2px); } 100% { transform: rotate(-4deg) translateY(2px); } }
 @keyframes cheer { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
-@keyframes wave-l { 50% { transform: rotate(40deg); } }
-@keyframes wave-r { 50% { transform: rotate(-40deg); } }
-@keyframes flap-l { from { transform: rotate(10deg); } to { transform: rotate(70deg); } }
-@keyframes flap-r { from { transform: rotate(-10deg); } to { transform: rotate(-70deg); } }
+@keyframes hello { 0%, 50%, 100% { transform: rotate(-112deg); } 12%, 36% { transform: rotate(-132deg); } 24% { transform: rotate(-104deg); } }
 @keyframes flutter { 50% { transform: rotate(8deg); } }
 
 @media (prefers-reduced-motion: reduce) {

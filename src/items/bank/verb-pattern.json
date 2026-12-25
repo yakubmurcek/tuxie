@@ -3,6 +3,7 @@
     "kind": "error",
     "id": "verb-pattern-01",
     "pattern": "verb-pattern",
+    "point": "verb-ing",
     "context": "Text to a flatmate",
     "wrong": "I really enjoy to cook for friends on Sundays.",
     "correct": "I really enjoy cooking for friends on Sundays.",
@@ -11,6 +12,10 @@
     "distractors": [
       "cook",
       "cooked"
+    ],
+    "why": [
+      "A bare verb can't follow 'enjoy'. It needs -ing.",
+      "'Enjoy' is already the main verb. What follows takes -ing, not a past form."
     ],
     "rule": "After 'enjoy', use the -ing form: enjoy cooking.",
     "example": {
@@ -22,6 +27,7 @@
     "kind": "error",
     "id": "verb-pattern-02",
     "pattern": "verb-pattern",
+    "point": "verb-to",
     "context": "Email to a landlord",
     "wrong": "We decided moving out at the end of March.",
     "correct": "We decided to move out at the end of March.",
@@ -30,6 +36,10 @@
     "distractors": [
       "move out",
       "moved out"
+    ],
+    "why": [
+      "'Decide' needs 'to' before the next verb.",
+      "'Decided' already shows the past. The next verb is to + base form."
     ],
     "rule": "After 'decide', use to + infinitive: decided to move.",
     "example": {
@@ -41,6 +51,7 @@
     "kind": "error",
     "id": "verb-pattern-03",
     "pattern": "verb-pattern",
+    "point": "verb-ing",
     "context": "Slack message",
     "wrong": "Please avoid to send files through the old channel.",
     "correct": "Please avoid sending files through the old channel.",
@@ -49,6 +60,10 @@
     "distractors": [
       "send",
       "sent"
+    ],
+    "why": [
+      "A bare verb can't follow 'avoid'. It needs -ing.",
+      "'Avoid' takes -ing, not a past form."
     ],
     "rule": "After 'avoid', use the -ing form: avoid sending.",
     "example": {
@@ -60,6 +75,7 @@
     "kind": "error",
     "id": "verb-pattern-04",
     "pattern": "verb-pattern",
+    "point": "look-forward",
     "context": "Text to a friend",
     "wrong": "I'm looking forward to see you on Friday!",
     "correct": "I'm looking forward to seeing you on Friday!",
@@ -68,6 +84,10 @@
     "distractors": [
       "seen",
       "saw"
+    ],
+    "why": [
+      "'Seen' is a past participle. Here 'to' is a preposition, so it takes -ing: seeing.",
+      "A preposition takes -ing, never a past form."
     ],
     "rule": "In 'look forward to', the 'to' is a preposition, so use -ing: seeing.",
     "example": {
@@ -79,6 +99,7 @@
     "kind": "error",
     "id": "verb-pattern-05",
     "pattern": "verb-pattern",
+    "point": "verb-bare",
     "context": "Job interview",
     "wrong": "My manager made me to redo the whole report.",
     "correct": "My manager made me redo the whole report.",
@@ -87,6 +108,10 @@
     "distractors": [
       "redoing",
       "redid"
+    ],
+    "why": [
+      "'Make someone' takes the bare verb, not -ing.",
+      "'Made' already shows the past. The next verb stays in its base form."
     ],
     "rule": "After 'made me', use the bare infinitive: made me redo.",
     "example": {
@@ -98,6 +123,7 @@
     "kind": "error",
     "id": "verb-pattern-06",
     "pattern": "verb-pattern",
+    "point": "verb-bare",
     "context": "Message to a gym buddy",
     "wrong": "You should to warm up before lifting heavy weights.",
     "correct": "You should warm up before lifting heavy weights.",
@@ -106,6 +132,10 @@
     "distractors": [
       "warming up",
       "warmed up"
+    ],
+    "why": [
+      "'Should' takes the bare verb, not -ing.",
+      "'Should' takes the bare verb, never a past form."
     ],
     "rule": "After the modal 'should', use the bare infinitive: should warm up.",
     "example": {
@@ -117,6 +147,7 @@
     "kind": "error",
     "id": "verb-pattern-07",
     "pattern": "verb-pattern",
+    "point": "verb-to",
     "context": "Email to a customer",
     "wrong": "The airline refused refunding our tickets after the strike.",
     "correct": "The airline refused to refund our tickets after the strike.",
@@ -125,6 +156,10 @@
     "distractors": [
       "refund",
       "refunded"
+    ],
+    "why": [
+      "'Refuse' needs 'to' before the next verb.",
+      "'Refused' already shows the past. The next verb is to + base form."
     ],
     "rule": "After 'refuse', use to + infinitive: refused to refund.",
     "example": {
@@ -136,6 +171,7 @@
     "kind": "error",
     "id": "verb-pattern-08",
     "pattern": "verb-pattern",
+    "point": "verb-ing",
     "context": "Message to a colleague",
     "wrong": "Would you mind to close the window? It's freezing.",
     "correct": "Would you mind closing the window? It's freezing.",
@@ -144,6 +180,10 @@
     "distractors": [
       "close",
       "closed"
+    ],
+    "why": [
+      "A bare verb can't follow 'would you mind'. It needs -ing.",
+      "'Would you mind' takes -ing, not a past form."
     ],
     "rule": "After 'mind', use the -ing form: Would you mind closing...?",
     "example": {
@@ -155,6 +195,7 @@
     "kind": "error",
     "id": "verb-pattern-09",
     "pattern": "verb-pattern",
+    "point": "verb-bare",
     "context": "Text to a friend",
     "wrong": "My landlord let us to keep a cat in the flat.",
     "correct": "My landlord let us keep a cat in the flat.",
@@ -163,6 +204,10 @@
     "distractors": [
       "keeping",
       "kept"
+    ],
+    "why": [
+      "'Let someone' takes the bare verb, not -ing.",
+      "'Let' takes the bare verb, never a past form."
     ],
     "rule": "After 'let someone', use the bare infinitive: let us keep.",
     "example": {
@@ -174,6 +219,7 @@
     "kind": "error",
     "id": "verb-pattern-10",
     "pattern": "verb-pattern",
+    "point": "verb-ing",
     "context": "Chat with a colleague",
     "wrong": "Ravi suggested to take the earlier train to Leeds.",
     "correct": "Ravi suggested taking the earlier train to Leeds.",
@@ -182,6 +228,10 @@
     "distractors": [
       "take",
       "took"
+    ],
+    "why": [
+      "'Suggested' needs -ing here, or a new subject: Ravi suggested we take the train.",
+      "'Suggested' already shows the past. What follows takes -ing."
     ],
     "rule": "After 'suggest', use the -ing form: suggested taking.",
     "example": {
@@ -193,6 +243,7 @@
     "kind": "error",
     "id": "verb-pattern-11",
     "pattern": "verb-pattern",
+    "point": "verb-to",
     "context": "Email to a client",
     "wrong": "I hope seeing you at the conference in June.",
     "correct": "I hope to see you at the conference in June.",
@@ -201,6 +252,10 @@
     "distractors": [
       "see",
       "saw"
+    ],
+    "why": [
+      "'Hope' needs 'to' before the next verb.",
+      "'Hope' looks ahead, so it takes to + base verb, not a past form."
     ],
     "rule": "After 'hope', use to + infinitive: hope to see.",
     "example": {
@@ -212,6 +267,7 @@
     "kind": "error",
     "id": "verb-pattern-12",
     "pattern": "verb-pattern",
+    "point": "used-to",
     "context": "Text to a friend",
     "wrong": "We used to going to that cafe every Saturday.",
     "correct": "We used to go to that cafe every Saturday.",
@@ -220,6 +276,10 @@
     "distractors": [
       "went",
       "to go"
+    ],
+    "why": [
+      "'Used to' already shows the past. The next verb stays in its base form.",
+      "You already have one 'to' in 'used to'. Don't add another."
     ],
     "rule": "After 'used to', use the bare infinitive: used to go.",
     "example": {
@@ -231,6 +291,7 @@
     "kind": "error",
     "id": "verb-pattern-13",
     "pattern": "verb-pattern",
+    "point": "verb-ing",
     "context": "Slack message",
     "wrong": "Mina finished to write the budget before lunch.",
     "correct": "Mina finished writing the budget before lunch.",
@@ -239,6 +300,10 @@
     "distractors": [
       "write",
       "wrote"
+    ],
+    "why": [
+      "A bare verb can't follow 'finish'. It needs -ing.",
+      "'Finished' already shows the past. What follows takes -ing."
     ],
     "rule": "After 'finish', use the -ing form: finished writing.",
     "example": {
@@ -250,6 +315,7 @@
     "kind": "error",
     "id": "verb-pattern-14",
     "pattern": "verb-pattern",
+    "point": "verb-to",
     "context": "Email to a team",
     "wrong": "They plan opening a second shop next spring.",
     "correct": "They plan to open a second shop next spring.",
@@ -258,6 +324,10 @@
     "distractors": [
       "open",
       "opened"
+    ],
+    "why": [
+      "'Plan' needs 'to' before the next verb.",
+      "'Plan' looks ahead, so it takes to + base verb, not a past form."
     ],
     "rule": "After 'plan', use to + infinitive: plan to open.",
     "example": {
@@ -269,6 +339,7 @@
     "kind": "error",
     "id": "verb-pattern-15",
     "pattern": "verb-pattern",
+    "point": "verb-bare",
     "context": "Slack message",
     "wrong": "Sorry, I can't to join the call at nine tomorrow.",
     "correct": "Sorry, I can't join the call at nine tomorrow.",
@@ -277,6 +348,10 @@
     "distractors": [
       "joining",
       "joined"
+    ],
+    "why": [
+      "'Can't' takes the bare verb, not -ing.",
+      "'Can't' takes the bare verb, never a past form."
     ],
     "rule": "After the modal 'can't', use the bare infinitive: can't join.",
     "example": {
@@ -288,6 +363,7 @@
     "kind": "error",
     "id": "verb-pattern-16",
     "pattern": "verb-pattern",
+    "point": "verb-to",
     "context": "Message to a flatmate",
     "wrong": "Tomas agreed paying half of the deposit.",
     "correct": "Tomas agreed to pay half of the deposit.",
@@ -296,6 +372,10 @@
     "distractors": [
       "pay",
       "paid"
+    ],
+    "why": [
+      "'Agree' needs 'to' before the next verb.",
+      "'Agreed' already shows the past. The next verb is to + base form."
     ],
     "rule": "After 'agree', use to + infinitive: agreed to pay.",
     "example": {
@@ -307,6 +387,7 @@
     "kind": "clean",
     "id": "verb-pattern-17",
     "pattern": "verb-pattern",
+    "point": "look-forward",
     "context": "Text to a friend",
     "sentence": "I'm looking forward to meeting your parents next week.",
     "rule": "In 'look forward to', 'to' is a preposition, so the -ing form is correct."
@@ -315,6 +396,7 @@
     "kind": "clean",
     "id": "verb-pattern-18",
     "pattern": "verb-pattern",
+    "point": "verb-bare",
     "context": "Message to a flatmate",
     "sentence": "My landlord let me paint the bedroom last year.",
     "rule": "After 'let someone', the bare infinitive (paint) is correct; no 'to'."
@@ -323,6 +405,7 @@
     "kind": "clean",
     "id": "verb-pattern-19",
     "pattern": "verb-pattern",
+    "point": "verb-to",
     "context": "Email to a colleague",
     "sentence": "We hope to move into the new office in May.",
     "rule": "After 'hope', to + infinitive is correct."
@@ -331,8 +414,33 @@
     "kind": "clean",
     "id": "verb-pattern-20",
     "pattern": "verb-pattern",
+    "point": "used-to",
     "context": "Chat with a friend",
     "sentence": "I used to hate mornings, but now I run before work.",
     "rule": "After 'used to' for a past habit, the bare infinitive (hate) is correct."
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-21",
+    "pattern": "verb-pattern",
+    "point": "stop",
+    "context": "Text to a friend",
+    "wrong": "It has finally stopped to rain, so let's go for a walk.",
+    "correct": "It has finally stopped raining, so let's go for a walk.",
+    "error": "to rain",
+    "fix": "raining",
+    "distractors": [
+      "rain",
+      "rained"
+    ],
+    "why": [
+      "A bare verb can't follow 'stopped'. It needs -ing.",
+      "'Stopped' already shows it's over. What follows takes -ing."
+    ],
+    "rule": "Stop + -ing means the action ends: it has stopped raining.",
+    "example": {
+      "wrong": "It stopped to snow at noon.",
+      "right": "It stopped snowing at noon."
+    }
   }
 ]

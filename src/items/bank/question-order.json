@@ -1,12 +1,236 @@
 [
-  {"kind": "error", "id": "question-order-01", "pattern": "question-order", "context": "Chat with a friend", "wrong": "Where you bought those shoes?", "correct": "Where did you buy those shoes?", "error": "you bought", "fix": "did you buy", "distractors": ["did you bought", "you did buy"], "rule": "Past questions need did + subject + base verb: did you buy.", "example": {"wrong": "When you arrived?", "right": "When did you arrive?"}},
-  {"kind": "error", "id": "question-order-02", "pattern": "question-order", "context": "Email to a shop", "wrong": "Could you tell me when will my order arrive?", "correct": "Could you tell me when my order will arrive?", "error": "will my order", "fix": "my order will", "distractors": ["does my order", "is my order"], "rule": "After 'could you tell me', the order is a statement: my order will arrive.", "example": {"wrong": "Tell me where is he.", "right": "Tell me where he is."}},
-  {"kind": "error", "id": "question-order-03", "pattern": "question-order", "context": "Airport chat", "wrong": "Do you know where is gate 12?", "correct": "Do you know where gate 12 is?", "error": "is gate 12", "fix": "gate 12 is", "distractors": ["gate 12", "does gate 12"], "rule": "'Do you know' is already the question, so the rest keeps statement order.", "example": {"wrong": "Do you know what time is it?", "right": "Do you know what time it is?"}},
-  {"kind": "error", "id": "question-order-04", "pattern": "question-order", "context": "Slack message", "wrong": "Who did sent this invoice to the client?", "correct": "Who sent this invoice to the client?", "error": "did sent", "fix": "sent", "distractors": ["does sent", "was sent"], "rule": "When 'who' is the subject, there is no did: who sent it?", "example": {"wrong": "Who did broke the cup?", "right": "Who broke the cup?"}},
-  {"kind": "error", "id": "question-order-05", "pattern": "question-order", "context": "Message to a neighbour", "wrong": "Does your son still plays the piano?", "correct": "Does your son still play the piano?", "error": "plays", "fix": "play", "distractors": ["playing", "played"], "rule": "'Does' already carries the -s, so the verb stays bare: play.", "example": {"wrong": "Does she likes tea?", "right": "Does she like tea?"}},
-  {"kind": "error", "id": "question-order-06", "pattern": "question-order", "context": "Text to a flatmate", "wrong": "What time you are coming home tonight?", "correct": "What time are you coming home tonight?", "error": "you are", "fix": "are you", "distractors": ["do you", "will you"], "rule": "In a question the helping verb comes before the subject: are you coming.", "example": {"wrong": "Why you are laughing?", "right": "Why are you laughing?"}},
-  {"kind": "error", "id": "question-order-07", "pattern": "question-order", "context": "Job interview", "wrong": "Can I ask when does training start for new staff?", "correct": "Can I ask when training starts for new staff?", "error": "does training start", "fix": "training starts", "distractors": ["does training starts", "training start"], "rule": "After 'can I ask', use statement order, with no does: when training starts.", "example": {"wrong": "Can I ask where do you live?", "right": "Can I ask where you live?"}},
-  {"kind": "error", "id": "question-order-08", "pattern": "question-order", "context": "Message about a trip", "wrong": "How long does it takes to get to the airport?", "correct": "How long does it take to get to the airport?", "error": "takes", "fix": "take", "distractors": ["taking", "took"], "rule": "After 'does', the verb stays bare: does it take.", "example": {"wrong": "What does it means?", "right": "What does it mean?"}},
-  {"kind": "clean", "id": "question-order-09", "pattern": "question-order", "context": "Text to a friend", "sentence": "Do you know what time the film starts?", "rule": "An indirect question keeps statement order: the film starts, not does the film start."},
-  {"kind": "clean", "id": "question-order-10", "pattern": "question-order", "context": "Email to a client", "sentence": "Could you let me know which date suits you best?", "rule": "'Which date' is the subject, so the order is already right."}
+  {
+    "kind": "error",
+    "id": "question-order-01",
+    "pattern": "question-order",
+    "point": "helper-first",
+    "context": "Chat with a friend",
+    "wrong": "Where you bought those shoes?",
+    "correct": "Where did you buy those shoes?",
+    "error": "you bought",
+    "fix": "did you buy",
+    "distractors": [
+      "did you bought",
+      "you did buy"
+    ],
+    "why": [
+      "'Did' already shows the past, so the verb stays in its base form: buy.",
+      "A question needs 'did' before 'you'."
+    ],
+    "rule": "Past questions need did + subject + base verb: did you buy.",
+    "example": {
+      "wrong": "When you arrived?",
+      "right": "When did you arrive?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-02",
+    "pattern": "question-order",
+    "point": "indirect",
+    "context": "Email to a shop",
+    "wrong": "Could you tell me when will my order arrive?",
+    "correct": "Could you tell me when my order will arrive?",
+    "error": "will my order",
+    "fix": "my order will",
+    "distractors": [
+      "does my order",
+      "is my order"
+    ],
+    "why": [
+      "There's no 'does' in a question inside another question.",
+      "After 'when' here, use normal word order. And 'is arrive' isn't a tense."
+    ],
+    "rule": "After 'could you tell me', the order is a statement: my order will arrive.",
+    "example": {
+      "wrong": "Tell me where is he.",
+      "right": "Tell me where he is."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-03",
+    "pattern": "question-order",
+    "point": "indirect",
+    "context": "Airport chat",
+    "wrong": "Do you know where is gate 12?",
+    "correct": "Do you know where gate 12 is?",
+    "error": "is gate 12",
+    "fix": "gate 12 is",
+    "distractors": [
+      "gate 12",
+      "does gate 12"
+    ],
+    "why": [
+      "The verb is missing. You need 'is' at the end.",
+      "There's no 'does' in a question inside another question."
+    ],
+    "rule": "'Do you know' is already the question, so the rest keeps statement order.",
+    "example": {
+      "wrong": "Do you know what time is it?",
+      "right": "Do you know what time it is?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-04",
+    "pattern": "question-order",
+    "point": "who-subject",
+    "context": "Slack message",
+    "wrong": "Who did sent this invoice to the client?",
+    "correct": "Who sent this invoice to the client?",
+    "error": "did sent",
+    "fix": "sent",
+    "distractors": [
+      "does sent",
+      "was sent"
+    ],
+    "why": [
+      "'Does' adds a helper you don't need: 'who' is already the subject.",
+      "'Who was sent this invoice' asks who received it. You want to know who did the sending."
+    ],
+    "rule": "When 'who' is the subject, there is no did: who sent it?",
+    "example": {
+      "wrong": "Who did broke the cup?",
+      "right": "Who broke the cup?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-05",
+    "pattern": "question-order",
+    "point": "base-after-do",
+    "context": "Message to a neighbour",
+    "wrong": "Does your son still plays the piano?",
+    "correct": "Does your son still play the piano?",
+    "error": "plays",
+    "fix": "play",
+    "distractors": [
+      "playing",
+      "played"
+    ],
+    "why": [
+      "'Does' needs the base form after it, not -ing.",
+      "'Does' needs the base form after it, not the past."
+    ],
+    "rule": "'Does' already carries the -s, so the verb stays bare: play.",
+    "example": {
+      "wrong": "Does she likes tea?",
+      "right": "Does she like tea?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-06",
+    "pattern": "question-order",
+    "point": "helper-first",
+    "context": "Text to a flatmate",
+    "wrong": "What time you are coming home tonight?",
+    "correct": "What time are you coming home tonight?",
+    "error": "you are",
+    "fix": "are you",
+    "distractors": [
+      "do you",
+      "will you"
+    ],
+    "why": [
+      "'Do' doesn't go with 'coming'. Use are + -ing.",
+      "'Will' needs a base verb: will you come, or will you be coming."
+    ],
+    "rule": "In a question the helping verb comes before the subject: are you coming.",
+    "example": {
+      "wrong": "Why you are laughing?",
+      "right": "Why are you laughing?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-07",
+    "pattern": "question-order",
+    "point": "indirect",
+    "context": "Job interview",
+    "wrong": "Can I ask when does training start for new staff?",
+    "correct": "Can I ask when training starts for new staff?",
+    "error": "does training start",
+    "fix": "training starts",
+    "distractors": [
+      "does training starts",
+      "training start"
+    ],
+    "why": [
+      "There's no 'does' in a question inside another question.",
+      "The order is right, but 'training' is singular, so the verb needs -s: training starts."
+    ],
+    "rule": "After 'can I ask', use statement order, with no does: when training starts.",
+    "example": {
+      "wrong": "Can I ask where do you live?",
+      "right": "Can I ask where you live?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-08",
+    "pattern": "question-order",
+    "point": "base-after-do",
+    "context": "Message about a trip",
+    "wrong": "How long does it takes to get to the airport?",
+    "correct": "How long does it take to get to the airport?",
+    "error": "takes",
+    "fix": "take",
+    "distractors": [
+      "taking",
+      "took"
+    ],
+    "why": [
+      "'Does' needs the base form after it, not -ing.",
+      "'Does' needs the base form after it, not the past."
+    ],
+    "rule": "After 'does', the verb stays bare: does it take.",
+    "example": {
+      "wrong": "What does it means?",
+      "right": "What does it mean?"
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "question-order-09",
+    "pattern": "question-order",
+    "point": "indirect",
+    "context": "Text to a friend",
+    "sentence": "Do you know what time the film starts?",
+    "rule": "An indirect question keeps statement order: the film starts, not does the film start."
+  },
+  {
+    "kind": "clean",
+    "id": "question-order-10",
+    "pattern": "question-order",
+    "point": "indirect",
+    "context": "Email to a client",
+    "sentence": "Could you let me know which date suits you best?",
+    "rule": "'Which date' is the subject, so the order is already right."
+  },
+  {
+    "kind": "error",
+    "id": "question-order-11",
+    "pattern": "question-order",
+    "point": "like",
+    "context": "Chat with a friend",
+    "wrong": "How is your new boss like?",
+    "correct": "What is your new boss like?",
+    "error": "How is",
+    "fix": "What is",
+    "distractors": [
+      "Which is",
+      "How was"
+    ],
+    "why": [
+      "'Which' asks you to choose. For a description, use 'what'.",
+      "'How' doesn't go with 'like' here. Use 'what'."
+    ],
+    "rule": "To ask for a description: what is … like?",
+    "example": {
+      "wrong": "How is the food like there?",
+      "right": "What is the food like there?"
+    }
+  }
 ]

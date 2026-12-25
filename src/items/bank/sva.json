@@ -3,6 +3,7 @@
     "kind": "error",
     "id": "sva-01",
     "pattern": "sva",
+    "point": "sva-s",
     "context": "Text to a flatmate",
     "wrong": "Sam never remember to lock the door when he leaves.",
     "correct": "Sam never remembers to lock the door when he leaves.",
@@ -11,6 +12,10 @@
     "distractors": [
       "remembering",
       "to remember"
+    ],
+    "why": [
+      "An -ing form can't be the main verb on its own.",
+      "After 'Sam' you need a verb with -s, not 'to' + verb."
     ],
     "rule": "'Sam' is one person (he), so the present simple verb takes -s: remembers.",
     "example": {
@@ -22,6 +27,7 @@
     "kind": "error",
     "id": "sva-02",
     "pattern": "sva",
+    "point": "sva-s",
     "context": "Email to a landlord",
     "wrong": "The lift in our building often break down in the evening.",
     "correct": "The lift in our building often breaks down in the evening.",
@@ -30,6 +36,10 @@
     "distractors": [
       "breaking",
       "to break"
+    ],
+    "why": [
+      "An -ing form can't be the main verb on its own.",
+      "After 'the lift' you need a verb with -s, not 'to' + verb."
     ],
     "rule": "'The lift' is singular (it), so the present simple verb needs -s: breaks.",
     "example": {
@@ -41,6 +51,7 @@
     "kind": "error",
     "id": "sva-03",
     "pattern": "sva",
+    "point": "sva-there",
     "context": "Slack message",
     "wrong": "There is three meetings on my calendar tomorrow morning.",
     "correct": "There are three meetings on my calendar tomorrow morning.",
@@ -49,6 +60,10 @@
     "distractors": [
       "was",
       "has"
+    ],
+    "why": [
+      "'Was' is singular and past, but there are three meetings and they're tomorrow.",
+      "English says 'there are', not 'there has', for things that exist."
     ],
     "rule": "'Three meetings' is plural, so use 'There are', not 'There is'.",
     "example": {
@@ -60,6 +75,7 @@
     "kind": "error",
     "id": "sva-04",
     "pattern": "sva",
+    "point": "sva-one",
     "context": "Message to a team",
     "wrong": "Everyone in the team have already seen the new schedule.",
     "correct": "Everyone in the team has already seen the new schedule.",
@@ -68,6 +84,10 @@
     "distractors": [
       "are",
       "having"
+    ],
+    "why": [
+      "'Are already seen' would be a passive, and 'everyone' takes a singular verb.",
+      "'Having' can't be the main verb on its own."
     ],
     "rule": "'Everyone' is singular, so it takes 'has', not 'have'.",
     "example": {
@@ -79,6 +99,7 @@
     "kind": "error",
     "id": "sva-05",
     "pattern": "sva",
+    "point": "sva-one",
     "context": "Hotel booking email",
     "wrong": "Each of the rooms have its own bathroom.",
     "correct": "Each of the rooms has its own bathroom.",
@@ -87,6 +108,10 @@
     "distractors": [
       "are",
       "having"
+    ],
+    "why": [
+      "'Are' doesn't fit with 'its own bathroom': the rooms have bathrooms.",
+      "'Having' can't be the main verb on its own."
     ],
     "rule": "'Each' is singular, even before 'of the rooms', so use 'has'.",
     "example": {
@@ -98,6 +123,7 @@
     "kind": "error",
     "id": "sva-06",
     "pattern": "sva",
+    "point": "sva-number",
     "context": "Chat with a gym friend",
     "wrong": "The number of people at the gym are growing every year.",
     "correct": "The number of people at the gym is growing every year.",
@@ -106,6 +132,10 @@
     "distractors": [
       "were",
       "be"
+    ],
+    "why": [
+      "'Were' is plural too. The subject is 'the number', which is one thing.",
+      "'Be' has to change to match its subject: the number is."
     ],
     "rule": "'The number of' is singular (it is about one number), so use 'is'.",
     "example": {
@@ -117,6 +147,7 @@
     "kind": "error",
     "id": "sva-07",
     "pattern": "sva",
+    "point": "sva-number",
     "context": "Email to a shop",
     "wrong": "A number of customers has complained about the delivery.",
     "correct": "A number of customers have complained about the delivery.",
@@ -125,6 +156,10 @@
     "distractors": [
       "is",
       "having"
+    ],
+    "why": [
+      "'Is complained' would be a passive. You need have + complained.",
+      "'Having' can't be the main verb on its own."
     ],
     "rule": "'A number of' means 'several' and is plural, so use 'have'.",
     "example": {
@@ -136,6 +171,7 @@
     "kind": "error",
     "id": "sva-08",
     "pattern": "sva",
+    "point": "sva-plural",
     "context": "Message about a trip",
     "wrong": "Most people at the hostel was really friendly to us.",
     "correct": "Most people at the hostel were really friendly to us.",
@@ -144,6 +180,10 @@
     "distractors": [
       "is",
       "be"
+    ],
+    "why": [
+      "'Is' is singular, but 'people' is plural.",
+      "'Be' has to change to match its subject: people were."
     ],
     "rule": "'People' is always plural, so use 'were', not 'was'.",
     "example": {
@@ -155,6 +195,7 @@
     "kind": "error",
     "id": "sva-09",
     "pattern": "sva",
+    "point": "sva-plural",
     "context": "Message to a neighbour",
     "wrong": "The police has asked everyone to leave the platform.",
     "correct": "The police have asked everyone to leave the platform.",
@@ -163,6 +204,10 @@
     "distractors": [
       "is",
       "having"
+    ],
+    "why": [
+      "'Is asked' means someone asked the police. Here the police did the asking.",
+      "'Having' can't be the main verb on its own."
     ],
     "rule": "'The police' is a plural noun, so it takes 'have', not 'has'.",
     "example": {
@@ -174,6 +219,7 @@
     "kind": "error",
     "id": "sva-10",
     "pattern": "sva",
+    "point": "sva-s",
     "context": "Message to a colleague",
     "wrong": "My manager usually reply to my emails within an hour.",
     "correct": "My manager usually replies to my emails within an hour.",
@@ -182,6 +228,10 @@
     "distractors": [
       "replying",
       "to reply"
+    ],
+    "why": [
+      "An -ing form can't be the main verb on its own.",
+      "After 'my manager' you need a verb with -s, not 'to' + verb."
     ],
     "rule": "'My manager' is one person (she or he), so the verb needs -s: replies.",
     "example": {
@@ -193,6 +243,7 @@
     "kind": "error",
     "id": "sva-11",
     "pattern": "sva",
+    "point": "sva-s",
     "context": "Text to a friend",
     "wrong": "My sister don't eat spicy food, so we ordered something mild.",
     "correct": "My sister doesn't eat spicy food, so we ordered something mild.",
@@ -201,6 +252,10 @@
     "distractors": [
       "isn't",
       "aren't"
+    ],
+    "why": [
+      "'Isn't' doesn't go with 'eat'. Use doesn't + base verb.",
+      "'Aren't' is plural, and it doesn't go with 'eat'."
     ],
     "rule": "'My sister' is she, so the present simple negative is 'doesn't', not 'don't'.",
     "example": {
@@ -212,6 +267,7 @@
     "kind": "error",
     "id": "sva-12",
     "pattern": "sva",
+    "point": "sva-plural",
     "context": "Text to a friend",
     "wrong": "Tom and Priya is meeting us at the station at six.",
     "correct": "Tom and Priya are meeting us at the station at six.",
@@ -220,6 +276,10 @@
     "distractors": [
       "be",
       "has"
+    ],
+    "why": [
+      "'Be' has to change to match its subject: Tom and Priya are.",
+      "'Has meeting' isn't a tense. Plans use are + -ing."
     ],
     "rule": "'Tom and Priya' are two people, so the verb must be plural: are.",
     "example": {
@@ -231,6 +291,7 @@
     "kind": "error",
     "id": "sva-13",
     "pattern": "sva",
+    "point": "singular-mass",
     "context": "Chat with a colleague",
     "wrong": "The news about the flight delay were a shock to everyone.",
     "correct": "The news about the flight delay was a shock to everyone.",
@@ -239,6 +300,10 @@
     "distractors": [
       "are",
       "be"
+    ],
+    "why": [
+      "'Are' is plural too. 'News' looks plural but is singular.",
+      "'Be' has to change to match its subject: the news was."
     ],
     "rule": "'News' looks plural but is singular, so use 'was', not 'were'.",
     "example": {
@@ -250,6 +315,7 @@
     "kind": "error",
     "id": "sva-14",
     "pattern": "sva",
+    "point": "sva-there",
     "context": "Slack message",
     "wrong": "Is there any other questions about the schedule?",
     "correct": "Are there any other questions about the schedule?",
@@ -258,6 +324,10 @@
     "distractors": [
       "Does",
       "Was"
+    ],
+    "why": [
+      "'Does there' doesn't work here. Ask 'Are there …?'",
+      "'Was' is singular, but 'questions' is plural."
     ],
     "rule": "'Questions' is plural, so ask 'Are there', not 'Is there'.",
     "example": {
@@ -269,6 +339,7 @@
     "kind": "error",
     "id": "sva-15",
     "pattern": "sva",
+    "point": "sva-one",
     "context": "Chat with a friend",
     "wrong": "Nobody in my family enjoy horror films.",
     "correct": "Nobody in my family enjoys horror films.",
@@ -277,6 +348,10 @@
     "distractors": [
       "enjoying",
       "do enjoy"
+    ],
+    "why": [
+      "An -ing form can't be the main verb on its own.",
+      "'Do' is plural, but 'nobody' takes a singular verb."
     ],
     "rule": "'Nobody' is singular, so the present simple verb takes -s: enjoys.",
     "example": {
@@ -288,6 +363,7 @@
     "kind": "error",
     "id": "sva-16",
     "pattern": "sva",
+    "point": "sva-s",
     "context": "Message to a flatmate",
     "wrong": "The cheese in these sandwiches taste strange to me.",
     "correct": "The cheese in these sandwiches tastes strange to me.",
@@ -296,6 +372,10 @@
     "distractors": [
       "tasting",
       "to taste"
+    ],
+    "why": [
+      "An -ing form can't be the main verb on its own.",
+      "After 'the cheese' you need a verb with -s, not 'to' + verb."
     ],
     "rule": "The subject is 'the cheese' (singular), not 'sandwiches', so use 'tastes'.",
     "example": {
@@ -307,6 +387,7 @@
     "kind": "clean",
     "id": "sva-17",
     "pattern": "sva",
+    "point": "sva-plural",
     "context": "Message to a neighbour",
     "sentence": "The police are investigating the break-in at our building.",
     "rule": "'Police' is a plural noun, so 'are' is correct."
@@ -315,6 +396,7 @@
     "kind": "clean",
     "id": "sva-18",
     "pattern": "sva",
+    "point": "sva-number",
     "context": "Email to a customer",
     "sentence": "A number of guests are arriving early, so we need more chairs.",
     "rule": "'A number of' means 'several' and takes a plural verb, so 'are' is correct."
@@ -323,6 +405,7 @@
     "kind": "clean",
     "id": "sva-19",
     "pattern": "sva",
+    "point": "sva-number",
     "context": "Slack message",
     "sentence": "The number of applicants is higher than we expected this year.",
     "rule": "'The number of' is singular, so 'is' is correct."
@@ -331,8 +414,33 @@
     "kind": "clean",
     "id": "sva-20",
     "pattern": "sva",
+    "point": "sva-one",
     "context": "Message to a group chat",
     "sentence": "Everyone in the group has paid for the trip except me.",
     "rule": "'Everyone' is singular, so 'has' is correct."
+  },
+  {
+    "kind": "error",
+    "id": "sva-21",
+    "pattern": "sva",
+    "point": "sva-and",
+    "context": "Text to a friend",
+    "wrong": "My brother and his wife lives in Rome now.",
+    "correct": "My brother and his wife live in Rome now.",
+    "error": "lives",
+    "fix": "live",
+    "distractors": [
+      "living",
+      "is living"
+    ],
+    "why": [
+      "An -ing form needs 'are' before it: are living.",
+      "'Is' is for one person. There are two of them."
+    ],
+    "rule": "Two people joined by and take a plural verb: they live.",
+    "example": {
+      "wrong": "Tom and Ana works here.",
+      "right": "Tom and Ana work here."
+    }
   }
 ]

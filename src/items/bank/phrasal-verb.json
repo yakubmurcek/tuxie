@@ -1,12 +1,260 @@
 [
-  {"kind": "error", "id": "phrasal-verb-01", "pattern": "phrasal-verb", "context": "Text to a friend", "wrong": "They called up the match because of the snow.", "correct": "They called off the match because of the snow.", "error": "called up", "fix": "called off", "distractors": ["called out", "called in"], "rule": "'Call off' means cancel.", "example": {"wrong": "The trip was called up.", "right": "The trip was called off."}},
-  {"kind": "error", "id": "phrasal-verb-02", "pattern": "phrasal-verb", "context": "Message to a colleague", "wrong": "We've run off of paper for the printer.", "correct": "We've run out of paper for the printer.", "error": "run off", "fix": "run out", "distractors": ["run up", "run over"], "rule": "'Run out of' means have none left.", "example": {"wrong": "We ran off of milk.", "right": "We ran out of milk."}},
-  {"kind": "error", "id": "phrasal-verb-03", "pattern": "phrasal-verb", "context": "Text to a flatmate", "wrong": "My sister looks up my cat when I'm away.", "correct": "My sister looks after my cat when I'm away.", "error": "looks up", "fix": "looks after", "distractors": ["looks out", "looks into"], "rule": "'Look after' means take care of; 'look up' is for words and facts.", "example": {"wrong": "He looks up his grandad.", "right": "He looks after his grandad."}},
-  {"kind": "error", "id": "phrasal-verb-04", "pattern": "phrasal-verb", "context": "Airport chat", "wrong": "Our plane took away two hours late.", "correct": "Our plane took off two hours late.", "error": "took away", "fix": "took off", "distractors": ["took up", "took out"], "rule": "Planes take off when they leave the ground.", "example": {"wrong": "The plane took away at noon.", "right": "The plane took off at noon."}},
-  {"kind": "error", "id": "phrasal-verb-05", "pattern": "phrasal-verb", "context": "Message to a neighbour", "wrong": "You don't have to switch the music off, just turn it out a bit.", "correct": "You don't have to switch the music off, just turn it down a bit.", "error": "out", "fix": "down", "distractors": ["over", "in"], "rule": "'Turn down' means make quieter, and 'a bit' shows the music stays on.", "example": {"wrong": "Turn the heating out a little.", "right": "Turn the heating down a little."}},
-  {"kind": "error", "id": "phrasal-verb-06", "pattern": "phrasal-verb", "context": "Job interview", "wrong": "I set out my own company in 2022.", "correct": "I set up my own company in 2022.", "error": "set out", "fix": "set up", "distractors": ["set off", "set in"], "rule": "'Set up' means start a business.", "example": {"wrong": "They set out a café.", "right": "They set up a café."}},
-  {"kind": "error", "id": "phrasal-verb-07", "pattern": "phrasal-verb", "context": "Email to a gym", "wrong": "I've decided to take out yoga to relax after work.", "correct": "I've decided to take up yoga to relax after work.", "error": "take out", "fix": "take up", "distractors": ["take over", "take in"], "rule": "'Take up' means start a new hobby or sport.", "example": {"wrong": "She took out running.", "right": "She took up running."}},
-  {"kind": "error", "id": "phrasal-verb-08", "pattern": "phrasal-verb", "context": "Slack message", "wrong": "Ana is ill, so we have to put down the meeting until Friday.", "correct": "Ana is ill, so we have to put off the meeting until Friday.", "error": "put down", "fix": "put off", "distractors": ["put out", "put in"], "rule": "'Put off' means move to a later time.", "example": {"wrong": "Don't put down your homework until Sunday.", "right": "Don't put off your homework until Sunday."}},
-  {"kind": "clean", "id": "phrasal-verb-09", "pattern": "phrasal-verb", "context": "Chat with a friend", "sentence": "I came across some old photos of us last night.", "rule": "'Come across' means find by chance, so nothing is missing."},
-  {"kind": "clean", "id": "phrasal-verb-10", "pattern": "phrasal-verb", "context": "Message about a trip", "sentence": "We set off at six to avoid the traffic.", "rule": "'Set off' means start a journey."}
+  {
+    "kind": "error",
+    "id": "phrasal-verb-01",
+    "pattern": "phrasal-verb",
+    "point": "pv-off",
+    "context": "Text to a friend",
+    "wrong": "They called up the match because of the snow.",
+    "correct": "They called off the match because of the snow.",
+    "error": "called up",
+    "fix": "called off",
+    "distractors": [
+      "called out",
+      "called in"
+    ],
+    "why": [
+      "'Call out' means shout.",
+      "'Call in' means ask someone to come and help."
+    ],
+    "rule": "'Call off' means cancel.",
+    "example": {
+      "wrong": "The trip was called up.",
+      "right": "The trip was called off."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-02",
+    "pattern": "phrasal-verb",
+    "point": "pv-out",
+    "context": "Message to a colleague",
+    "wrong": "We've run off of paper for the printer.",
+    "correct": "We've run out of paper for the printer.",
+    "error": "run off",
+    "fix": "run out",
+    "distractors": [
+      "run up",
+      "run over"
+    ],
+    "why": [
+      "'Run up' is what you do with a bill or a debt.",
+      "'Run over' means hit someone with a car."
+    ],
+    "rule": "'Run out of' means have none left.",
+    "example": {
+      "wrong": "We ran off of milk.",
+      "right": "We ran out of milk."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-03",
+    "pattern": "phrasal-verb",
+    "point": "pv-look",
+    "context": "Text to a flatmate",
+    "wrong": "My sister looks up my cat when I'm away.",
+    "correct": "My sister looks after my cat when I'm away.",
+    "error": "looks up",
+    "fix": "looks after",
+    "distractors": [
+      "looks out",
+      "looks into"
+    ],
+    "why": [
+      "'Look out' means be careful.",
+      "'Look into' means investigate."
+    ],
+    "rule": "'Look after' means take care of; 'look up' is for words and facts.",
+    "example": {
+      "wrong": "He looks up his grandad.",
+      "right": "He looks after his grandad."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-04",
+    "pattern": "phrasal-verb",
+    "point": "pv-take",
+    "context": "Airport chat",
+    "wrong": "Our plane took away two hours late.",
+    "correct": "Our plane took off two hours late.",
+    "error": "took away",
+    "fix": "took off",
+    "distractors": [
+      "took up",
+      "took out"
+    ],
+    "why": [
+      "'Take up' means start a hobby.",
+      "'Take out' means remove something, or invite someone to dinner."
+    ],
+    "rule": "Planes take off when they leave the ground.",
+    "example": {
+      "wrong": "The plane took away at noon.",
+      "right": "The plane took off at noon."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-05",
+    "pattern": "phrasal-verb",
+    "point": "pv-turn",
+    "context": "Message to a neighbour",
+    "wrong": "You don't have to switch the music off, just turn it out a bit.",
+    "correct": "You don't have to switch the music off, just turn it down a bit.",
+    "error": "out",
+    "fix": "down",
+    "distractors": [
+      "over",
+      "in"
+    ],
+    "why": [
+      "'Turn over' means flip to the other side.",
+      "'Turn in' means hand something over, or go to bed."
+    ],
+    "rule": "'Turn down' means make quieter, and 'a bit' shows the music stays on.",
+    "example": {
+      "wrong": "Turn the heating out a little.",
+      "right": "Turn the heating down a little."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-06",
+    "pattern": "phrasal-verb",
+    "point": "pv-set",
+    "context": "Job interview",
+    "wrong": "I set out my own company in 2022.",
+    "correct": "I set up my own company in 2022.",
+    "error": "set out",
+    "fix": "set up",
+    "distractors": [
+      "set off",
+      "set in"
+    ],
+    "why": [
+      "'Set off' means start a journey.",
+      "'Set in' is for bad weather that has come to stay."
+    ],
+    "rule": "'Set up' means start a business.",
+    "example": {
+      "wrong": "They set out a café.",
+      "right": "They set up a café."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-07",
+    "pattern": "phrasal-verb",
+    "point": "pv-take",
+    "context": "Email to a gym",
+    "wrong": "I've decided to take out yoga to relax after work.",
+    "correct": "I've decided to take up yoga to relax after work.",
+    "error": "take out",
+    "fix": "take up",
+    "distractors": [
+      "take over",
+      "take in"
+    ],
+    "why": [
+      "'Take over' means get control of something.",
+      "'Take in' means understand, or give someone a home."
+    ],
+    "rule": "'Take up' means start a new hobby or sport.",
+    "example": {
+      "wrong": "She took out running.",
+      "right": "She took up running."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-08",
+    "pattern": "phrasal-verb",
+    "point": "pv-off",
+    "context": "Slack message",
+    "wrong": "Ana is ill, so we have to put down the meeting until Friday.",
+    "correct": "Ana is ill, so we have to put off the meeting until Friday.",
+    "error": "put down",
+    "fix": "put off",
+    "distractors": [
+      "put out",
+      "put in"
+    ],
+    "why": [
+      "'Put out' is what you do with a fire.",
+      "'Put in' means add or install something."
+    ],
+    "rule": "'Put off' means move to a later time.",
+    "example": {
+      "wrong": "Don't put down your homework until Sunday.",
+      "right": "Don't put off your homework until Sunday."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "phrasal-verb-09",
+    "pattern": "phrasal-verb",
+    "point": "pv-across",
+    "context": "Chat with a friend",
+    "sentence": "I came across some old photos of us last night.",
+    "rule": "'Come across' means find by chance, so nothing is missing."
+  },
+  {
+    "kind": "clean",
+    "id": "phrasal-verb-10",
+    "pattern": "phrasal-verb",
+    "point": "pv-set",
+    "context": "Message about a trip",
+    "sentence": "We set off at six to avoid the traffic.",
+    "rule": "'Set off' means start a journey."
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-11",
+    "pattern": "phrasal-verb",
+    "point": "pv-turn",
+    "context": "Chat with a friend",
+    "wrong": "The film is starting, so please turn out your phone.",
+    "correct": "The film is starting, so please turn off your phone.",
+    "error": "turn out",
+    "fix": "turn off",
+    "distractors": [
+      "turn on",
+      "turn up"
+    ],
+    "why": [
+      "'Turn on' means start it. During a film, you want the phone off.",
+      "'Turn up' makes the sound louder."
+    ],
+    "rule": "Turn off: stop a machine or a phone. 'Turn out' is for lights.",
+    "example": {
+      "wrong": "Please turn out the TV.",
+      "right": "Please turn off the TV."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-12",
+    "pattern": "phrasal-verb",
+    "point": "pv-across",
+    "context": "Text to a flatmate",
+    "wrong": "I came over a great recipe while I was looking for something else.",
+    "correct": "I came across a great recipe while I was looking for something else.",
+    "error": "came over",
+    "fix": "came across",
+    "distractors": [
+      "came up",
+      "came out"
+    ],
+    "why": [
+      "'Come up' is for a question or a problem that appears.",
+      "'Come out' is for a new book or film."
+    ],
+    "rule": "'Come across' means find something by chance.",
+    "example": {
+      "wrong": "I came over an old letter.",
+      "right": "I came across an old letter."
+    }
+  }
 ]

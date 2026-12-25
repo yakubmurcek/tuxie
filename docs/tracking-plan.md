@@ -7,7 +7,7 @@ Store: Workers Analytics Engine dataset `tuxie_events` (`worker/events.ts`), que
 ## Tier 1: anonymous, no consent needed (no ID, no cookie, no IP)
 Live now:
 - `visit`, `return` (finished a round on an earlier day), `round_start` (answered sentence 1), `round_done`, `signup`; each with source (`?src=`) and country.
-- `answer` per sentence: item id, outcome (found / missed / looks-good-wrong / clean-ok / clean-wrong), tapped word, picked option, right or wrong, ms to first tap, ms to answer.
+- `answer` per sentence: item id, outcome (found / missed / looks-good-wrong / clean-ok / clean-wrong, or meant / not-meant for a choice of meaning), tapped word, picked option, right or wrong, ms to first tap, ms to answer.
 
 - `exam_done` (a Part 4 set finished), `share`, `reminder` (calendar reminder asked for), `report` per sentence: item id + one of three fixed reasons, never free text.
 

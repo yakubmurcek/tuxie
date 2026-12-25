@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { BANK } from './items/bank'
-import {
+import { OPENER,
   daysToExam,
   dueRepeats,
   emptyProgress,
   finishRound,
   isComeback,
   localDay,
+  missedBefore,
   pickThemedRound,
   pickTopicRound,
   recordAnswer,
@@ -43,20 +44,65 @@ describe('days and comebacks', () => {
   })
 })
 
-describe('missed sentences come back', () => {
+describe('missed rules come back', () => {
   const miss = BANK.find((i) => i.id === 'sva-01')!
   const day = new Date(2027, 0, 5, 10)
   const afterMiss = finishRound(recordAnswer(emptyProgress(), miss, false), day)
 
   it('waits one round on the same day, but not until the next day', () => {
     expect(dueRepeats(BANK, afterMiss, day)).toEqual([])
-    expect(dueRepeats(BANK, finishRound(afterMiss, day), day)).toEqual([miss])
-    expect(dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))).toEqual([miss])
+    expect(dueRepeats(BANK, finishRound(afterMiss, day), day)).toHaveLength(1)
+    expect(dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))).toHaveLength(1)
+  })
+  it('comes back as another sentence on the same rule, unseen first', () => {
+    const [back] = dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))
+    expect(back.point).toBe(miss.point)
+    expect(back.id).not.toBe(miss.id)
+    const [later] = dueRepeats(BANK, { ...afterMiss, seen: [...afterMiss.seen, back.id] }, new Date(2027, 0, 6, 9))
+    expect([miss.id, back.id]).not.toContain(later.id)
+  })
+  it('falls back to the same sentence when the bank has no other for that rule', () => {
+    expect(dueRepeats([miss], afterMiss, new Date(2027, 0, 6, 9))).toEqual([miss])
+  })
+  it('is put right by another sentence, and reopened by a new miss', () => {
+    const [back] = dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))
+    expect(missedBefore(afterMiss, miss)).toBe('same')
+    expect(missedBefore(afterMiss, back)).toBe('rule')
+    const fixed = recordAnswer(afterMiss, back, true)
+    expect(fixed.missed).toEqual({})
+    expect(fixed.fixed).toEqual({ 'sva-s': 2 })
+    const again = recordAnswer(fixed, back, false)
+    expect(Object.keys(again.missed!)).toEqual([back.id])
+    expect(again.fixed).toEqual({})
+  })
+  it('is not put right by another sentence in the round it was missed in', () => {
+    const [back] = dueRepeats(BANK, afterMiss, new Date(2027, 0, 6, 9))
+    const sameRound = recordAnswer(recordAnswer(emptyProgress(), miss, false), back, true)
+    expect(Object.keys(sameRound.missed!)).toEqual([miss.id])
+    expect(sameRound.fixed).toEqual({})
+  })
+  it('goes through every sentence of a rule before one returns', () => {
+    let p = afterMiss
+    const met = [miss.id]
+    for (let d = 6; d < 14; d++) {
+      const [next] = dueRepeats(BANK, p, new Date(2027, 0, d, 9))
+      met.push(next.id)
+      p = finishRound(recordAnswer(p, next, false), new Date(2027, 0, d, 9))
+    }
+    const all = BANK.filter((i) => i.point === miss.point).length
+    expect(new Set(met.slice(0, all)).size).toBe(all)
+  })
+  it('gives each missed rule one place, also with old progress holding two misses of it', () => {
+    const p = { ...afterMiss, missed: { 'sva-01': 1, 'sva-02': 1, 'article-01': 1 } }
+    expect(dueRepeats(BANK, p, new Date(2027, 0, 6, 9)).map((i) => i.point).sort()).toEqual(['a-needed', 'sva-s'])
+  })
+  it('a first right answer is not a fixed rule', () => {
+    expect(recordAnswer(emptyProgress(), miss, true).fixed).toEqual({})
   })
   it('puts it in the next round and keeps five sentences with one correct one', () => {
     for (let n = 0; n < 50; n++) {
       const { items } = pickThemedRound(BANK, afterMiss, Math.random, new Date(2027, 0, 6, 9))
-      expect(items).toContain(miss)
+      expect(items.some((i) => i.point === miss.point && i.id !== miss.id)).toBe(true)
       expect(new Set(items).size).toBe(5)
       expect(items.filter((i) => i.kind === 'clean')).toHaveLength(1)
     }
@@ -72,8 +118,46 @@ describe('missed sentences come back', () => {
 })
 
 describe('rounds', () => {
-  it("a newcomer's first sentence always holds a mistake", () => {
-    for (let n = 0; n < 50; n++) expect(pickThemedRound(BANK, emptyProgress()).items[0].kind).toBe('error')
+  it('every round holds two choices of meaning on different topics, two mistakes and one correct sentence', () => {
+    let p = finishRound(emptyProgress())
+    for (let n = 0; n < 400; n++) {
+      const { items } = pickThemedRound(BANK, p)
+      expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
+      const [a, b] = items.filter((i) => i.kind === 'meaning')
+      expect(a.point).not.toBe(b.point)
+      expect(a.pattern).not.toBe(b.pattern)
+      p = finishRound(items.reduce((q, i) => recordAnswer(q, i, n % 2 === 0), p))
+    }
+  })
+  it("a newcomer first sees what their English says, then finds a mistake", () => {
+    for (let n = 0; n < 50; n++) {
+      const { items } = pickThemedRound(BANK, emptyProgress())
+      expect(items[0].id).toBe(OPENER)
+      expect(items[1].kind).toBe('error')
+      expect(items.filter((i) => i.point === items[0].point)).toHaveLength(1)
+      expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
+    }
+  })
+  it('meets every choice of meaning before one returns to a player who gets them right', () => {
+    let p = finishRound(emptyProgress())
+    const total = BANK.filter((i) => i.kind === 'meaning').length
+    const met: string[] = []
+    for (let n = 0; n < 20; n++) {
+      const { items } = pickThemedRound(BANK, p)
+      met.push(...items.filter((i) => i.kind === 'meaning').map((i) => i.id))
+      p = finishRound(items.reduce((q, i) => recordAnswer(q, i, true), p))
+    }
+    expect(new Set(met).size).toBeGreaterThanOrEqual(Math.min(total, 30))
+  })
+  it('meets mistakes from every topic within 20 rounds, although messages come from the same topics', () => {
+    let p = emptyProgress()
+    const met = new Set<string>()
+    for (let n = 0; n < 20; n++) {
+      const { items } = pickThemedRound(BANK, p)
+      for (const i of items) if (i.kind === 'error') met.add(i.pattern)
+      p = finishRound(items.reduce((q, i, k) => recordAnswer(q, i, (n + k) % 5 > 1), p))
+    }
+    expect(met.size).toBe(new Set(BANK.map((i) => i.pattern)).size)
   })
   it('every topic fills a round of its own', () => {
     for (const pattern of new Set(BANK.map((i) => i.pattern))) {
