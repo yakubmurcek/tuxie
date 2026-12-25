@@ -41,7 +41,11 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), 'SUPABASE_'))
   return {
     plugins: [react(), devApi()],
-    // Helper worktrees live under .claude/; their tests are not this checkout's.
-    test: { exclude: ['**/node_modules/**', '.claude/**'] },
+    test: {
+      // Helper worktrees live under .claude/; their tests are not this checkout's.
+      exclude: ['**/node_modules/**', '.claude/**'],
+      // Vitest empties stylesheets by default; the mascot test reads Tuxie's colours from the real one.
+      css: true,
+    },
   }
 })

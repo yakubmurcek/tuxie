@@ -150,14 +150,16 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
   // The second choice of meaning is about another topic, or in a one-topic round at least another rule.
   const [first] = meanings
   const second =
-    meanings.find((i) => i.pattern !== first.pattern) ?? meanings.find((i) => i.point !== first.point) ?? meanings[1]
+    meanings.find((i) => i.pattern !== first.pattern && i.point !== first.point) ?? meanings.find((i) => i.point !== first.point) ?? meanings[1]
   const extras = [cleans[0], first, second].filter((i) => !!i)
 
   // At most two items from one pattern per round, so a round mixes rules (a topic round lifts this).
   const picked: Item[] = []
   const perPattern = new Map<PatternId, number>()
+  const mixed = maxPerPattern <= 2
   for (const item of errors) {
     if (picked.length >= size - extras.length) break
+    if (mixed && extras.some((i) => i.point === item.point)) continue // no rule twice in one mixed round
     const n = perPattern.get(item.pattern) ?? 0
     if (n >= maxPerPattern) continue
     perPattern.set(item.pattern, n + 1)
@@ -212,12 +214,17 @@ function sibling(bank: Item[], p: Progress, item: Item): Item | undefined {
   return bank.filter((i) => i.point === item.point && i.id !== item.id).sort((a, b) => cost(a) - cost(b))[0]
 }
 
-/** Swap due repeats into a round, each for a sentence of the same kind, so the one-clean-sentence rule holds. */
+/**
+ * Swap sentences into a round, each for one of the same kind, so the mix of kinds holds. One on the same rule
+ * or topic goes first, so a swap never makes a round test one rule twice.
+ */
 function withRepeats(round: Item[], due: Item[]): Item[] {
   const out = [...round]
   for (const item of due) {
     if (out.includes(item)) continue
-    const at = out.findIndex((i) => i.kind === item.kind && !due.includes(i))
+    const free = (i: Item) => i.kind === item.kind && !due.includes(i)
+    const by = [(i: Item) => i.point === item.point, (i: Item) => i.pattern === item.pattern, () => true]
+    const at = by.map((same) => out.findIndex((i) => free(i) && same(i))).find((n) => n >= 0) ?? -1
     if (at >= 0) out[at] = item
   }
   return out
@@ -243,10 +250,10 @@ export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random, t
   const themes = playableThemes(bank)
   const theme = themes.length ? themes[p.rounds % themes.length] : null
   const pool = theme ? bank.filter((i) => themeOf(i.context) === theme.id) : bank
-  const items = pickRound(pool, p, 5, rand)
-  if (p.rounds > 0) return { theme, items: withRepeats(items, dueRepeats(bank, p, today)) }
+  if (p.rounds > 0) return { theme, items: withRepeats(pickRound(pool, p, 5, rand), dueRepeats(bank, p, today)) }
   const opener = pool.filter((i) => i.id === OPENER)
-  return { theme, items: newcomerOrder(withRepeats(items, opener)) }
+  const rest = pool.filter((i) => !opener.some((o) => o.point === i.point))
+  return { theme, items: newcomerOrder(withRepeats(pickRound(rest, p, 5, rand), opener)) }
 }
 
 /** Five sentences on one grammar topic, picked from the blind-spot map or a teacher's link. */

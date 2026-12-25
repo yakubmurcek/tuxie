@@ -120,7 +120,7 @@ describe('missed rules come back', () => {
 describe('rounds', () => {
   it('every round holds two choices of meaning on different topics, two mistakes and one correct sentence', () => {
     let p = finishRound(emptyProgress())
-    for (let n = 0; n < 40; n++) {
+    for (let n = 0; n < 400; n++) {
       const { items } = pickThemedRound(BANK, p)
       expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
       const [a, b] = items.filter((i) => i.kind === 'meaning')
@@ -133,6 +133,7 @@ describe('rounds', () => {
       const { items } = pickThemedRound(BANK, emptyProgress())
       expect(items[0].id).toBe(OPENER)
       expect(items[1].kind).toBe('error')
+      expect(items.filter((i) => i.point === items[0].point)).toHaveLength(1)
       expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
     }
   })
