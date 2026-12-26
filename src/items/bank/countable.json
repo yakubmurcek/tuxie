@@ -449,8 +449,8 @@
     "pattern": "countable",
     "point": "none-of",
     "context": "Message to a group chat",
-    "wrong": "I asked two teachers, but neither of them didn't know when the results come out.",
-    "correct": "I asked two teachers, but neither of them knew when the results come out.",
+    "wrong": "I asked two teachers, but neither of them didn't know the date of the exam.",
+    "correct": "I asked two teachers, but neither of them knew the date of the exam.",
     "error": "didn't know",
     "fix": "knew",
     "also": [

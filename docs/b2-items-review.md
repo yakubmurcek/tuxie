@@ -1,6 +1,6 @@
 # 40 B2 sentences: what was missing and how each was checked
 
-Date: 2026-12-26. Written and attacked by one AI agent. A second reader has not seen them yet.
+Date: 2026-12-26. Written and attacked by one AI agent. A fresh second reader then judged all 40 on the same day: 34 kept as they were, 6 changed (see the end), none dropped.
 
 ## Sources
 
@@ -64,7 +64,7 @@ Still open: word formation (Part 3) has no items, because no topic in the app fi
 | verb-pattern-22 | My teacher suggested me to apply for this job, and I'm really glad I did. (me to apply -> that I apply) | tell-not-to | "Suggest that": EGP lists the present after such verbs as C1 | Keep. "Advised me to apply" also repairs it: in `also`. |
 | verb-pattern-23 | Mia's mum asked us to don't post any photos from the party. (to don't post -> not to post) | tell-not-to | EGP B2: reported commands, negative | Keep. "To not post" is accepted by many, so it is not an option. |
 | verb-pattern-24 | I moved in a month ago, but I still can't get used to hear trains all night. (hear -> hearing) | used-to | "Get used to" + -ing: not listed in EGP | Keep, level is my judgement. |
-| verb-pattern-25 | There's no point to study all night if you can't keep your eyes open in the exam. (to study -> in studying) | no-point | Sample 2 Q26 (see the point in/of buying) | Keep. "No point studying" is right too and is not an option. |
+| verb-pattern-25 | There's no point to stay up all night if you can't keep your eyes open in the exam. (to stay -> in staying) | no-point | Sample 2 Q26 (see the point in/of buying) | Keep. "No point staying" is right too and is not an option. "No need to stay" also repairs it: in `also`. |
 | verb-pattern-26 | I had trouble falling asleep before the race, so I got up and went for a walk. (clean) | no-point | EGP B2: increasing range of verbs + -ing | Clean. |
 | verb-pattern-27 | We missed the last train and ended up to sleep at the station. (to sleep -> sleeping) | verb-ing | EGP B2: increasing range of verbs + -ing | Keep. |
 | preposition-13 | Despite of the rain, nearly two hundred people came to our charity run. (Despite of -> Despite) | despite | EGP B2: complex linkers with "despite"; Handbook Part 2 (linkers) | Keep. |
@@ -72,7 +72,7 @@ Still open: word formation (Part 3) has no items, because no topic in the app fi
 | preposition-15 | My uncle insisted to pay for everyone, even though there were twelve of us. (to pay -> on paying) | prep-verb | Handbook Part 1 (complementation); not a separate EGP entry | Keep. "Offered to pay" also repairs it: in `also`. |
 | preposition-16 | My neighbour accused me from breaking his window, but I was at school all day. (from -> of) | prep-verb | Handbook Part 1 (complementation); not a separate EGP entry | Keep. |
 | passive-14 | I was said that these trainers could be exchanged without a receipt. (was said -> was told) | was-told | EGP: passive with two-object verbs, B1 (few verbs) to B2 (many) | Rewritten, borderline level. "It was said that these trainers..." also repairs it, so "I" is in `also`. |
-| passive-15 | Guess what! I offered a summer job by the café where my sister works. (offered -> was offered) | was-told | EGP B2: passive with a wide range of two-object verbs | Keep. "At the café" would leave you offering a job to nobody. |
+| passive-15 | Guess what! I offered a summer job by my sister's boss. (offered -> was offered) | was-told | EGP B2: passive with a wide range of two-object verbs | Changed by the second reader: "by the café" could also mean "near the café". |
 | passive-16 | We should have told about the new shifts last week, not on Monday morning. (have told -> have been told) | passive-be | EGP B2: passive, modal perfect | Keep. |
 | relative-14 | The hostel in that we stayed was right next to the beach and cost almost nothing. (that -> which) | prep-which | EGP B2: preposition + wh-word | Keep. A little formal for a trip message. |
 | relative-15 | The girl I sit next in chemistry is moving to Canada this summer. (next in -> next to in) | prep-which | EGP B2: relative clause ending in a preposition | Keep. Both sides of the missing word count as found. |
@@ -87,7 +87,7 @@ Still open: word formation (Part 3) has no items, because no topic in the app fi
 | phrasal-verb-13 | We need to come up to a better name for the app before the demo. (up to -> up with) | pv-three | EGP B2: verb + particle + preposition | Keep. |
 | phrasal-verb-14 | Filip copied the whole essay off the internet and somehow got away from it. (from -> with) | pv-three | EGP B2: verb + particle + preposition | Keep. "Got away from" is real English but does not fit "it" (the copying). |
 | phrasal-verb-15 | The easy walk you promised us turned off to be six hours of climbing! (turned off -> turned out) | pv-turn | EGP B2: wide range of phrasal verbs | Keep. |
-| countable-22 | I asked two teachers, but neither of them didn't know when the results come out. (didn't know -> knew) | none-of | EGP B2: "neither of" + affirmative verb | Keep. "Both of them didn't know" also repairs it: in `also`. |
+| countable-22 | I asked two teachers, but neither of them didn't know the date of the exam. (didn't know -> knew) | none-of | EGP B2: "neither of" + affirmative verb | Keep. "Both of them didn't know" also repairs it: in `also`. |
 | countable-23 | There was hardly any food left by the time we got to the party. (clean) | none-of | EGP B2: adverbs before determiners (almost, very) | Clean. |
 
 ## Thrown out
@@ -119,3 +119,16 @@ Drafts that failed the attack or the level check, with the reason.
 - "isn't capable to run": same fix as preposition-15.
 
 Five clean drafts were also left out, only because eight were needed.
+
+## Changes by the second reader
+
+| Id | Before | After | Why |
+|---|---|---|---|
+| passive-15 | offered a summer job by the café where my sister works | offered a summer job by my sister's boss | "By the café" can mean "near the café", which makes the active sentence possible. |
+| countable-22 | knew when the results come out | knew the date of the exam | After "knew", a learner could fairly report "come" as a second mistake. |
+| verb-pattern-25 | to study -> in studying; option "in study" | to stay up -> in staying up; option "in stay" | "Study" is also a noun, so "no point in study" can be defended. "Need" for "point" also repairs it. |
+| conditional-14 | Example "I won't go unless you don't come too"; reason "you haven't been to the shop yet" | Example "You'll be late unless you don't hurry"; reason "this is about the future" | The old example can be right (I only go if you stay at home). The old reason guessed a fact. |
+| past-vs-perfect-22 | Example "Be careful! You could fell." | Example "That was close! You could fell." | After "Be careful!" the natural fix is "could fall". |
+| relative-14 | Example "The team for that I play is top." | Example "The house in that he lives is old." | "Is top" was stiff and odd. |
+
+The rule name for `pv-turn` now includes "turn out", which phrasal-verb-15 tests.

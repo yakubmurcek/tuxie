@@ -527,19 +527,22 @@
     "pattern": "verb-pattern",
     "point": "no-point",
     "context": "Message to a group chat",
-    "wrong": "There's no point to study all night if you can't keep your eyes open in the exam.",
-    "correct": "There's no point in studying all night if you can't keep your eyes open in the exam.",
-    "error": "to study",
-    "fix": "in studying",
+    "wrong": "There's no point to stay up all night if you can't keep your eyes open in the exam.",
+    "correct": "There's no point in staying up all night if you can't keep your eyes open in the exam.",
+    "error": "to stay",
+    "fix": "in staying",
+    "also": [
+      "point"
+    ],
     "distractors": [
-      "in study",
-      "for studying"
+      "in stay",
+      "for staying"
     ],
     "why": [
       "After 'in' a verb needs -ing.",
       "The phrase is 'no point in', not 'no point for'."
     ],
-    "rule": "After 'there's no point', use (in) + -ing: no point in studying.",
+    "rule": "After 'there's no point', use (in) + -ing: no point in staying up.",
     "example": {
       "wrong": "There's no point to wait for him.",
       "right": "There's no point in waiting for him."

@@ -472,8 +472,8 @@
     ],
     "rule": "It was possible yesterday, but it didn't happen: could have + past participle.",
     "example": {
-      "wrong": "Be careful! You could fell.",
-      "right": "Be careful! You could have fallen."
+      "wrong": "That was close! You could fell.",
+      "right": "That was close! You could have fallen."
     }
   },
   {

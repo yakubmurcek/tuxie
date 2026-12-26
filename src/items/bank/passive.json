@@ -317,8 +317,8 @@
     "pattern": "passive",
     "point": "was-told",
     "context": "Text to a friend",
-    "wrong": "Guess what! I offered a summer job by the café where my sister works.",
-    "correct": "Guess what! I was offered a summer job by the café where my sister works.",
+    "wrong": "Guess what! I offered a summer job by my sister's boss.",
+    "correct": "Guess what! I was offered a summer job by my sister's boss.",
     "error": "offered",
     "fix": "was offered",
     "distractors": [
@@ -326,10 +326,10 @@
       "was offering"
     ],
     "why": [
-      "'Have offered' means you made the offer. The café made it.",
+      "'Have offered' means you made the offer. The boss made it.",
       "'Was offering' is active too, so you'd be the one giving the job."
     ],
-    "rule": "The café made the offer and you received it ('by the café'), so use the passive: was offered.",
+    "rule": "The boss made the offer and you received it ('by my sister's boss'), so use the passive: was offered.",
     "example": {
       "wrong": "I gave a second chance by my coach.",
       "right": "I was given a second chance by my coach."

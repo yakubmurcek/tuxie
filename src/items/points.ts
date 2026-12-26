@@ -71,7 +71,7 @@ export const POINTS = {
   'pv-look': 'Look after, look for',
   'pv-take': 'Take off, take up, take over',
   'pv-pick': 'Pick up, drop off',
-  'pv-turn': 'Turn down, turn off',
+  'pv-turn': 'Turn down, turn off, turn out',
   'pv-set': 'Set up, set off',
   'pv-across': 'Come across',
   'pv-three': 'Come up with, get away with',
