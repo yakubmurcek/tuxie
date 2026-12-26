@@ -451,5 +451,86 @@
       "wrong": "Have you ever see snow?",
       "right": "Have you ever seen snow?"
     }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-22",
+    "pattern": "past-vs-perfect",
+    "point": "modal-perfect",
+    "context": "Text to a friend",
+    "wrong": "That jump yesterday was crazy. You could broke your leg!",
+    "correct": "That jump yesterday was crazy. You could have broken your leg!",
+    "error": "could broke",
+    "fix": "could have broken",
+    "distractors": [
+      "could have broke",
+      "can have broken"
+    ],
+    "why": [
+      "'Broke' is the past simple. After 'have' you need broken.",
+      "For a past risk that didn't happen, use 'could have', not 'can have'."
+    ],
+    "rule": "It was possible yesterday, but it didn't happen: could have + past participle.",
+    "example": {
+      "wrong": "That was close! You could fell.",
+      "right": "That was close! You could have fallen."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-23",
+    "pattern": "past-vs-perfect",
+    "point": "modal-perfect",
+    "context": "Text to a flatmate",
+    "wrong": "The lights are off and nobody's answering, so they must went to bed already.",
+    "correct": "The lights are off and nobody's answering, so they must have gone to bed already.",
+    "error": "must went",
+    "fix": "must have gone",
+    "distractors": [
+      "must go",
+      "must have went"
+    ],
+    "why": [
+      "'Must go' says it's their duty. You're guessing about something that already happened.",
+      "'Went' is the past simple. After 'have' you need gone."
+    ],
+    "rule": "You're almost sure about something in the past: must have + past participle.",
+    "example": {
+      "wrong": "She isn't here. She must left early.",
+      "right": "She isn't here. She must have left early."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-24",
+    "pattern": "past-vs-perfect",
+    "point": "past-perfect",
+    "context": "Chat with a friend",
+    "wrong": "I was starving all afternoon yesterday because my brother has eaten my sandwiches.",
+    "correct": "I was starving all afternoon yesterday because my brother had eaten my sandwiches.",
+    "error": "has eaten",
+    "fix": "had eaten",
+    "distractors": [
+      "had ate",
+      "have eaten"
+    ],
+    "why": [
+      "'Ate' is the past simple. After 'had' you need eaten.",
+      "'Have eaten' links to now, and it doesn't fit 'my brother' (he)."
+    ],
+    "rule": "First he ate them, then you were hungry. For the earlier of two past things, use had + past participle.",
+    "example": {
+      "wrong": "I was late because I have missed the bus.",
+      "right": "I was late because I had missed the bus."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "past-vs-perfect-25",
+    "pattern": "past-vs-perfect",
+    "point": "past-perfect",
+    "context": "Message about a trip",
+    "sentence": "We hadn't been waiting long when the bus turned up, so we were pretty lucky.",
+    "rule": "The waiting came before the bus and lasted until then, so 'hadn't been waiting' is right."
   }
 ]
