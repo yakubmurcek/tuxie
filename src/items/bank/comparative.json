@@ -259,5 +259,62 @@
       "wrong": "He drives safelier now.",
       "right": "He drives more safely now."
     }
+  },
+  {
+    "kind": "error",
+    "id": "comparative-13",
+    "pattern": "comparative",
+    "point": "so-such",
+    "context": "Message about a trip",
+    "wrong": "We had so good weather in Croatia that nobody wanted to go home.",
+    "correct": "We had such good weather in Croatia that nobody wanted to go home.",
+    "error": "so",
+    "fix": "such",
+    "distractors": [
+      "such a",
+      "very"
+    ],
+    "why": [
+      "'Weather' is uncountable, so it can't take 'a'.",
+      "'Very' doesn't link to 'that nobody wanted to go'. You need such ... that."
+    ],
+    "rule": "Before adjective + noun ('good weather'), use such. 'So' goes with an adjective alone.",
+    "example": {
+      "wrong": "They are so nice people.",
+      "right": "They are such nice people."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "comparative-14",
+    "pattern": "comparative",
+    "point": "so-such",
+    "context": "Chat with a friend",
+    "sentence": "Zoe is such a good liar that even her own mum believed her.",
+    "rule": "'Such' + a + adjective + noun, then 'that' for the result: this is right."
+  },
+  {
+    "kind": "error",
+    "id": "comparative-15",
+    "pattern": "comparative",
+    "point": "than-as",
+    "context": "Chat with a friend",
+    "wrong": "We're doing exactly the same play like my sister's class did two years ago.",
+    "correct": "We're doing exactly the same play as my sister's class did two years ago.",
+    "error": "like",
+    "fix": "as",
+    "distractors": [
+      "than",
+      "what"
+    ],
+    "why": [
+      "'Than' follows 'more' or 'better', not 'the same'.",
+      "'What' can't follow a noun like 'play'."
+    ],
+    "rule": "'The same' is followed by as: the same play as her class did.",
+    "example": {
+      "wrong": "I have the same bag like you.",
+      "right": "I have the same bag as you."
+    }
   }
 ]
