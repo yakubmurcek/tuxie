@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { forgetJoined, hasJoined, rememberJoined, sendSignup } from './signup'
 import { visitSource } from './track'
 import { Tuxie } from './Tuxie'
 
@@ -9,33 +10,31 @@ type State = 'idle' | 'sending' | 'done' | 'error'
 
 export function Waitlist() {
   const [email, setEmail] = useState('')
-  const [state, setState] = useState<State>('idle')
+  const [state, setState] = useState<State>(() => (hasJoined() ? 'done' : 'idle'))
   const [message, setMessage] = useState('')
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setState('sending')
-    try {
-      const res = await fetch('/api/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, noticeVersion: NOTICE_VERSION, source: 'round-summary', channel: visitSource() }),
-      })
-      const body = (await res.json().catch(() => ({}))) as { error?: string }
-      if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.')
-      setState('done')
-    } catch (err) {
-      setMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    const error = await sendSignup({ email, noticeVersion: NOTICE_VERSION, source: 'round-summary', channel: visitSource() })
+    if (error) {
+      setMessage(error)
       setState('error')
+      return
     }
+    rememberJoined()
+    setState('done')
   }
 
   if (state === 'done')
     return (
-      <div className="waitlist done">
+      <div className="waitlist done" role="status">
         <Tuxie mood="cheer" size={56} className="wl-tux" />
         <b>You're on the list.</b>
         <p>We'll write when there's something new to practise.</p>
+        <button type="button" className="wl-again" onClick={() => { forgetJoined(); setEmail(''); setState('idle') }}>
+          Use another email
+        </button>
       </div>
     )
 
@@ -57,10 +56,10 @@ export function Waitlist() {
           onChange={(e) => setEmail(e.target.value)}
         />
         <button className="primary" disabled={state === 'sending'}>
-          {state === 'sending' ? '…' : 'Join'}
+          {state === 'sending' ? 'Joining…' : 'Join'}
         </button>
       </div>
-      {state === 'error' && <p className="err">{message}</p>}
+      {state === 'error' && <p className="err" role="alert">{message}</p>}
       <small>
         Only Tuxie news. Unsubscribe any time. <a href="/privacy.html">Privacy</a>
       </small>
