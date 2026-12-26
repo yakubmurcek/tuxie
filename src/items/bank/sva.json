@@ -33,6 +33,9 @@
     "correct": "The lift in our building often breaks down in the evening.",
     "error": "break",
     "fix": "breaks",
+    "also": [
+      "lift"
+    ],
     "distractors": [
       "breaking",
       "to break"
@@ -197,8 +200,8 @@
     "pattern": "sva",
     "point": "sva-plural",
     "context": "Message to a neighbour",
-    "wrong": "The police has asked everyone to leave the platform.",
-    "correct": "The police have asked everyone to leave the platform.",
+    "wrong": "The police has asked everyone to leave the building.",
+    "correct": "The police have asked everyone to leave the building.",
     "error": "has",
     "fix": "have",
     "distractors": [
@@ -225,6 +228,9 @@
     "correct": "My manager usually replies to my emails within an hour.",
     "error": "reply",
     "fix": "replies",
+    "also": [
+      "manager"
+    ],
     "distractors": [
       "replying",
       "to reply"
@@ -249,6 +255,9 @@
     "correct": "My sister doesn't eat spicy food, so we ordered something mild.",
     "error": "don't",
     "fix": "doesn't",
+    "also": [
+      "sister"
+    ],
     "distractors": [
       "isn't",
       "aren't"
@@ -321,6 +330,9 @@
     "correct": "Are there any other questions about the schedule?",
     "error": "Is",
     "fix": "Are",
+    "also": [
+      "questions"
+    ],
     "distractors": [
       "Does",
       "Was"

@@ -129,6 +129,9 @@
     "correct": "Everything that you need is in the attached file.",
     "error": "what",
     "fix": "that",
+    "also": [
+      "Everything"
+    ],
     "distractors": [
       "who",
       "where"
@@ -153,6 +156,9 @@
     "correct": "My flight was cancelled, which means I'll miss the wedding.",
     "error": "that",
     "fix": "which",
+    "also": [
+      "cancelled"
+    ],
     "distractors": [
       "what",
       "who"
@@ -177,6 +183,9 @@
     "correct": "I had a long chat with the guy who lives upstairs.",
     "error": "lives",
     "fix": "who lives",
+    "also": [
+      "guy"
+    ],
     "distractors": [
       "which lives",
       "he lives"

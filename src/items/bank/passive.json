@@ -33,6 +33,9 @@
     "correct": "This bridge was built in 1890, and it's still in use.",
     "error": "built",
     "fix": "was built",
+    "also": [
+      "bridge"
+    ],
     "distractors": [
       "is building",
       "has built"

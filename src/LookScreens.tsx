@@ -1,6 +1,6 @@
 import { ConsentAsk } from './ConsentAsk'
 import { useEffect } from 'react'
-import { examLine, type Interlude } from './coach'
+import { closesMoment, examLine, type Interlude } from './coach'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import { ExamCard } from './Exam'
@@ -23,7 +23,11 @@ const AUTO_CLOSE_MS = 3600
  */
 export function CoachMoment({ moment, onClose }: { moment: Interlude; onClose: () => void }) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (!closesMoment(e.key)) return
+      e.preventDefault() // so the same press can't also land on the sentence behind
+      onClose()
+    }
     addEventListener('keydown', onKey)
     const t = moment.kind === 'slump' ? undefined : setTimeout(onClose, AUTO_CLOSE_MS)
     return () => {
@@ -33,7 +37,7 @@ export function CoachMoment({ moment, onClose }: { moment: Interlude; onClose: (
   }, [moment, onClose])
 
   return (
-    <div className={`lk-moment kind-${moment.kind}`} onClick={onClose} role="dialog" aria-label="Tuxie">
+    <div className={`lk-moment kind-${moment.kind}`} onClick={onClose} role="dialog" aria-modal="true" aria-label="Tuxie">
       <div className="lk-moment-inner">
         {moment.kind === 'halfway' && (
           <span className="lk-moment-kicker" aria-hidden>

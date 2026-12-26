@@ -26,6 +26,8 @@ interface Props {
   index: number
   total: number
   streak: number
+  /** Tuxie is talking over the screen: keep the keyboard out of the choice behind him. */
+  paused?: boolean
   onDone: (ok: boolean) => void
 }
 
@@ -33,7 +35,7 @@ interface Props {
  * Two correct sentences, one of them says what the player means. They send one and the other person answers
  * what it really said; afterwards they can look at the reply the other sentence would have got.
  */
-export function MeaningRound({ item, firstEver, again, index, total, streak, onDone }: Props) {
+export function MeaningRound({ item, firstEver, again, index, total, streak, paused, onDone }: Props) {
   const [picked, setPicked] = useState<Side | null>(() => loadStep<Side | null>(item.id, null))
   const [answered, setAnswered] = useState(picked !== null)
   const [shown, setShown] = useState<Side>(picked ?? 'right')
@@ -82,7 +84,7 @@ export function MeaningRound({ item, firstEver, again, index, total, streak, onD
   const result = answered ? (ok ? 'is-right' : 'is-wrong') : ''
 
   return (
-    <div className={`lk-round step-${answered ? 'reveal' : 'spot'} mn ${result} side-${answered && !ok ? 'left' : 'right'} ${leaving ? 'leaving' : ''}`}>
+    <div className={`lk-round step-${answered ? 'reveal' : 'spot'} mn ${result} side-${answered && !ok ? 'left' : 'right'} ${leaving ? 'leaving' : ''}`} inert={paused}>
       <Hud index={index} total={total} streak={streak} ok={answered ? ok : null} />
       {firstEver && !picked && <Intro />}
       <div className="lk-gap" aria-hidden />

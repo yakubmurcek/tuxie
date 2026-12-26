@@ -219,6 +219,9 @@
     "correct": "What is your new boss like?",
     "error": "How is",
     "fix": "What is",
+    "also": [
+      "like"
+    ],
     "distractors": [
       "Which is",
       "How was"

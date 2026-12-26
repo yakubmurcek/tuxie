@@ -83,6 +83,9 @@ export function interludeAfter(args: {
   return null
 }
 
+/** The keys that close Tuxie's word between two sentences, like a tap does. */
+export const closesMoment = (key: string) => key === 'Enter' || key === ' ' || key === 'Escape'
+
 /** A nudge that points where to look, never at the answer. */
 export function hintFor(item: Item): string {
   return pick(`hint.${item.pattern}`, HINTS[item.pattern], item.id)

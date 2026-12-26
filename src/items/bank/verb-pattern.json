@@ -321,6 +321,9 @@
     "correct": "They plan to open a second shop next spring.",
     "error": "opening",
     "fix": "to open",
+    "also": [
+      "plan"
+    ],
     "distractors": [
       "open",
       "opened"
