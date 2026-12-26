@@ -17,10 +17,32 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Tuxie the penguin next to a chat message with a grammar mistake" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // First in line, so it also catches an app file that fails before the page is drawn.
+      addEventListener('error', function (e) {
+        if (!e.target || e.target.tagName !== 'SCRIPT') return
+        function show() {
+          var text = document.getElementById('boot-text')
+          if (!text) return
+          text.textContent = "Tuxie didn't load. Check your connection."
+          document.getElementById('boot-retry').hidden = false
+        }
+        if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show)
+        else show()
+      }, true)
+    </script>
     <title>Tuxie: B2 First grammar drills</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown until the app has loaded, so a slow or broken connection is not a blank page. React replaces it. -->
+    <div id="root">
+      <div class="boot" role="status">
+        <b>Tuxie</b>
+        <p id="boot-text">Loading your sentences…</p>
+        <button type="button" class="ghost" id="boot-retry" onclick="location.reload()" hidden>Try again</button>
+        <noscript>Tuxie needs JavaScript. Turn it on in your browser settings, then reload.</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

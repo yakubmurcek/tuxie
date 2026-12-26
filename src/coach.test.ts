@@ -44,7 +44,10 @@ describe('hintFor', () => {
 describe('examLine', () => {
   it('counts only caught slips, not clean sentences', () =>
     expect(examLine([error, error, clean], [true, false, true])).toBe('Caught 1 of 2 slips an examiner would mark.'))
-  it('celebrates a clean sweep', () => expect(examLine([error, error, clean], [true, true, false])).toMatch(/^Caught all 2 slips/))
+  it('celebrates a clean sweep in correct English', () => {
+    expect(examLine([error, error, clean], [true, true, false])).toMatch(/^Caught both slips/)
+    expect(examLine([error, error, error], [true, true, true])).toMatch(/^Caught all 3 slips/)
+  })
 })
 
 describe('line length', () => {

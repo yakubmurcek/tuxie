@@ -332,6 +332,13 @@ main { gap: 16px; padding-top: 12px; }
 /* the reveal needs the room: the scene drops its status rows, gaps tighten */
 .step-reveal .rs-receipt, .step-reveal .rs-status { display: none; }
 .step-reveal .rs-phone-head { padding-top: 12px; }
+/* so do three options on a phone with the browser bars showing */
+@media (max-height: 740px) {
+  .step-fix .rs-receipt, .step-fix .rs-status { display: none; }
+  .step-fix .rs-phone-head { padding-top: 12px; }
+  .step-fix .lk-coach, .step-fix .lk-actions { padding-top: 8px; }
+}
+.step-fix .pills { scroll-margin-bottom: 12px; }
 .step-reveal .lk-coach { padding-top: 8px; }
 .step-reveal .lk-actions { padding-top: 8px; }
 .lk-reveal .pair { padding: 10px 14px; gap: 4px; }
@@ -464,7 +471,9 @@ label.plan-row { align-items: center; }
   .rs-typing i, .rs-reply p, .mn .rs .sentence { animation: none; }
 }
 
-/* Next stays in reach while a long explanation scrolls behind it. */
-.lk-reveal .primary { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 4; }
+/* Next stays in reach while a long explanation scrolls behind it.
+   Its bar is filled down to the screen edge, so no half line of text shows around or under the button. */
+.lk-next { --under: calc(12px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 4; display: grid; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: var(--scene-a, var(--bg)); }
+.lk-reveal .report-open, .lk-reveal .report { position: relative; z-index: 5; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

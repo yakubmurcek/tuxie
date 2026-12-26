@@ -203,7 +203,7 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
           </button>
         )}
         {phase.step === 'fix' && item.kind === 'error' && (
-          <div className="pills">
+          <div className="pills" ref={showAll}>
             {options.map((o, n) => (
               <button key={o} className="pill" onClick={() => onPick(o)} style={{ '--n': n } as React.CSSProperties}>
                 {o}
@@ -232,9 +232,11 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
                 </p>
               </div>
             )}
-            <button className="primary" onClick={next} ref={focusStill}>
-              {index === total - 1 ? 'See my round' : 'Next'}
-            </button>
+            <div className="lk-next">
+              <button className="primary" onClick={next} ref={focusStill}>
+                {index === total - 1 ? 'See my round' : 'Next'}
+              </button>
+            </div>
             <Report item={item.id} />
           </div>
         )}
@@ -272,6 +274,9 @@ function YourPick({ item, picked, foundIt }: { item: ErrorItem; picked: string; 
 
 /** Focus the button without scrolling to it, so the explanation above it isn't skipped. */
 export const focusStill = (el: HTMLElement | null) => el?.focus({ preventScroll: true })
+
+/** On a small screen the last options can sit under the fold: bring them all into view. */
+const showAll = (el: HTMLElement | null) => el?.scrollIntoView({ block: 'nearest' })
 
 /** Progress through the round, and the run of right answers. `ok` is null until this sentence is answered. */
 export function Hud({ index, total, streak, ok }: { index: number; total: number; streak: number; ok: boolean | null }) {
