@@ -141,9 +141,11 @@ export function MeaningRound({ item, firstEver, again, index, total, streak, pau
               ))}
             </div>
             <p className="lk-rule">{item.rule}</p>
-            <button className="primary" onClick={next} ref={focusStill}>
-              {index === total - 1 ? 'See my round' : 'Next'}
-            </button>
+            <div className="lk-next">
+              <button className="primary" onClick={next} ref={focusStill}>
+                {index === total - 1 ? 'See my round' : 'Next'}
+              </button>
+            </div>
             <Report item={item.id} />
           </div>
         )}

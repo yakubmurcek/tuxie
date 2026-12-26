@@ -100,9 +100,11 @@ export function LookSummary({
             <CountUp to={score} />
             <span>/{results.length}</span>
           </p>
-          <p className="combo hot lk-best">
-            <Icon name="crystal" size={18} /> Best run <b>×{best}</b>
-          </p>
+          {best > 0 && (
+            <p className="combo hot lk-best">
+              <Icon name="crystal" size={18} /> Best run <b>×{best}</b>
+            </p>
+          )}
           {friendScore !== null && (
             <p className="lk-friend">
               Your friend got <b>{friendScore}/{results.length}</b> on these.

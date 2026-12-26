@@ -68,6 +68,13 @@ main {
 header { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
 .logo { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; font-size: 24px; letter-spacing: -0.02em; }
 
+/* index.html, until the app has loaded; it fades in late so a fast load never flashes it */
+.boot { min-height: 80dvh; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 16px; text-align: center; color: var(--muted); animation: fade-in 0.3s 0.5s ease-out both; }
+.boot b { font-family: var(--display); font-weight: 900; font-size: 28px; color: var(--ink); }
+.boot p { margin: 0; }
+.boot .ghost { margin-top: 8px; padding: 14px 24px; }
+.boot [hidden] { display: none; }
+
 /* ───────────── Buttons ───────────── */
 .primary {
   position: relative;
@@ -537,6 +544,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .waitlist small { color: rgba(255, 255, 255, 0.8); font-size: 12px; line-height: 1.4; }
 .waitlist small a { color: #fff; font-weight: 700; }
 .waitlist .err { color: #fff !important; background: rgba(229, 48, 79, 0.55); border-radius: 10px; padding: 6px 10px; }
+.waitlist .wl-again { border: 0; background: none; padding: 12px 0; min-height: 44px; color: #fff; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .waitlist.done { align-items: flex-start; }
 .waitlist.done .wl-tux { position: static; }
 
