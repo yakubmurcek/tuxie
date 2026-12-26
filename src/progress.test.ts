@@ -10,6 +10,7 @@ import { OPENER,
   missedBefore,
   pickThemedRound,
   pickTopicRound,
+  readyForB2,
   recordAnswer,
   spotOf,
 } from './progress'
@@ -178,5 +179,48 @@ describe('days to the exam', () => {
   it('is null without a usable date', () => {
     expect(on()).toBeNull()
     expect(on('soon')).toBeNull()
+  })
+})
+
+describe('B2 sentences go to players who are ready for them', () => {
+  /** B2 mistakes and correct sentences per round over `rounds` rounds, for a player who answers by `ok`. */
+  const b2PerRound = (ok: (n: number) => boolean, rounds = 8) => {
+    let total = 0
+    for (let run = 0; run < 40; run++) {
+      let p = emptyProgress()
+      let n = 0
+      for (let r = 0; r < rounds; r++) {
+        const day = new Date(2027, 0, 5 + r)
+        const { items } = pickThemedRound(BANK, p, Math.random, day)
+        if (r > 0) total += items.filter((i) => i.b2).length
+        p = finishRound(items.reduce((q, i) => recordAnswer(q, i, ok(n++)), p), day)
+      }
+    }
+    return total / 40 / (rounds - 1)
+  }
+  const stat = (tries: number, right: number, level: number) => ({ tries, right, level, lastRound: 1 })
+
+  it('knows nothing before one full round', () =>
+    expect(readyForB2({ ...emptyProgress(), patterns: { sva: stat(4, 4, 4) } }, 'sva')).toBeNull())
+  it('is ready on every topic when most answers are right, but not on the one just missed', () => {
+    const p = { ...emptyProgress(), patterns: { sva: stat(8, 8, 4), passive: stat(1, 0, 0) } }
+    expect(readyForB2(p, 'conditional')).toBe(true)
+    expect(readyForB2(p, 'passive')).toBe(false)
+  })
+  it('lets a player with a weak start climb on a topic they now get right', () => {
+    const p = { ...emptyProgress(), patterns: { sva: stat(20, 4, 0), passive: stat(6, 2, 2) } }
+    expect(readyForB2(p, 'passive')).toBe(true)
+    expect(readyForB2(p, 'sva')).toBe(false)
+  })
+  it('gives a strong player well over one a round, and a struggling one fewer than one', () => {
+    expect(b2PerRound(() => true)).toBeGreaterThan(1.5)
+    expect(b2PerRound((n) => n % 5 < 2)).toBeLessThan(1)
+  })
+  it('brings a missed rule back in an easier sentence when there is one', () => {
+    const miss = BANK.find((i) => i.id === 'preposition-01')!
+    const p = finishRound(recordAnswer(emptyProgress(), miss, false), new Date(2027, 0, 5))
+    const [back] = dueRepeats(BANK, p, new Date(2027, 0, 6))
+    expect(back.point).toBe(miss.point)
+    expect(back.b2).toBeUndefined()
   })
 })

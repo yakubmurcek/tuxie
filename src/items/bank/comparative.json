@@ -265,6 +265,7 @@
     "id": "comparative-13",
     "pattern": "comparative",
     "point": "so-such",
+    "b2": true,
     "context": "Message about a trip",
     "wrong": "We had so good weather in Croatia that nobody wanted to go home.",
     "correct": "We had such good weather in Croatia that nobody wanted to go home.",
@@ -289,6 +290,7 @@
     "id": "comparative-14",
     "pattern": "comparative",
     "point": "so-such",
+    "b2": true,
     "context": "Chat with a friend",
     "sentence": "Zoe is such a good liar that even her own mum believed her.",
     "rule": "'Such' + a + adjective + noun, then 'that' for the result: this is right."
@@ -298,6 +300,7 @@
     "id": "comparative-15",
     "pattern": "comparative",
     "point": "than-as",
+    "b2": true,
     "context": "Chat with a friend",
     "wrong": "We're doing exactly the same play like my sister's class did two years ago.",
     "correct": "We're doing exactly the same play as my sister's class did two years ago.",

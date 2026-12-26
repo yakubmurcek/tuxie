@@ -90,6 +90,10 @@ Still open: word formation (Part 3) has no items, because no topic in the app fi
 | countable-22 | I asked two teachers, but neither of them didn't know the date of the exam. (didn't know -> knew) | none-of | EGP B2: "neither of" + affirmative verb | Keep. "Both of them didn't know" also repairs it: in `also`. |
 | countable-23 | There was hardly any food left by the time we got to the party. (clean) | none-of | EGP B2: adverbs before determiners (almost, very) | Clean. |
 
+## The `b2` mark
+
+These 40 carry `b2: true`, so the app gives them first to players who are ready. So do four older sentences on forms the coverage table counts as B2: conditional-08 (wish + past perfect), passive-08 and passive-11 (is said to be), passive-12 (have something done).
+
 ## Thrown out
 
 Drafts that failed the attack or the level check, with the reason.

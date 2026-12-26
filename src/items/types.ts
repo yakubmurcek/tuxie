@@ -24,6 +24,8 @@ export interface ErrorItem {
   pattern: PatternId
   /** The one rule inside the pattern this sentence tests; a missed rule comes back in another sentence with the same point. */
   point: PointId
+  /** Tests a form learners master at B2, not before (evidence per item: docs/b2-items-review.md). Players who are ready get these first. */
+  b2?: true
   /** Where you'd see this sentence: "Slack message", "email to a landlord", "text to a friend". */
   context: string
   /** The sentence with exactly one mistake. */
@@ -54,6 +56,7 @@ export interface CleanItem {
   id: string
   pattern: PatternId
   point: PointId
+  b2?: true
   context: string
   /** A fully correct sentence that tests the same pattern (the learner should tap "Looks good"). */
   sentence: string
@@ -77,6 +80,7 @@ export interface MeaningItem {
   id: string
   pattern: PatternId
   point: PointId
+  b2?: true
   context: string
   /** What is going on and what the player wants to say; never quotes either sentence. */
   setup: string

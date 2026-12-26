@@ -126,10 +126,31 @@ export function daysThisWeek(p: Progress, today = new Date()): number {
   return p.days.filter((d) => d >= start).length
 }
 
+const answered = (p: Progress) =>
+  Object.values(p.patterns).reduce((sum, s) => ({ tries: sum.tries + s.tries, right: sum.right + s.right }), { tries: 0, right: 0 })
+
+/** One full round: fewer answers say little about a player. */
+const KNOWN_AFTER = 5
+const READY_SHARE = 0.7
+
+/**
+ * Should this player get B2 sentences on this topic now? Yes after two right in a row there, or when most of
+ * their answers are right and they didn't just miss this topic. Null while we don't know the player yet.
+ */
+export function readyForB2(p: Progress, pattern: PatternId): boolean | null {
+  const { tries, right } = answered(p)
+  if (tries < KNOWN_AFTER) return null
+  const topic = p.patterns[pattern]
+  if (topic && topic.level >= 2) return true
+  return topic?.level !== 0 && right / tries >= READY_SHARE
+}
+
 /**
  * Pick the next round: `size` items, two of them a choice of meaning (the heart of Tuxie) and one a clean
  * sentence, the rest mistakes.
  * Weak and long-unpractised patterns come first; unseen sentences before seen ones.
+ * A player who is ready for B2 on a topic gets its B2 sentences first, and at least one B2
+ * mistake a round once every topic in the scene is met; one who isn't gets the easier ones first.
  * `must` items (missed rules coming back) get their places first, as far as the mix of kinds has room.
  * `rand` is injectable so tests are repeatable.
  */
@@ -142,7 +163,13 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
     if (!s || (kind === 'error' && !fixedIn.has(pattern))) return 10 // never tried: high priority
     return MAX_LEVEL - s.level + Math.min(5, p.rounds + 1 - s.lastRound) * 0.5
   }
-  const score = (i: Item) => need(i) * 2 + (seen.has(i.id) ? 0 : 6) + rand() * 3
+  const ready = new Map([...new Set(bank.map((i) => i.pattern))].map((x) => [x, readyForB2(p, x)]))
+  // Less than what an unseen sentence is worth, so a B2 sentence doesn't return while easier ones are still new.
+  const level = (i: Item) => {
+    const r = ready.get(i.pattern)
+    return i.b2 && r !== null ? (r ? 3 : -5) : 0
+  }
+  const score = (i: Item) => need(i) * 2 + (seen.has(i.id) ? 0 : 6) + level(i) + rand() * 3
 
   const byScore = (items: Item[]) =>
     items.map((i) => ({ i, s: score(i) })).sort((a, b) => b.s - a.s).map((x) => x.i)
@@ -168,6 +195,10 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
   // mistakes with at most two from one topic; no rule twice where the bank allows it.
   take(of('meaning'), 2, (i) => newPoint(i) && !count(i), newPoint)
   take(of('clean'), 1, newPoint)
+  // A topic the player hasn't met beats a harder sentence, or topics without B2 sentences would wait for ever.
+  const stretch = of('error').filter((i) => i.b2 && ready.get(i.pattern) && !seen.has(i.id) && newPoint(i) && count(i) < maxPerPattern)
+  const unmet = bank.some((i) => i.kind === 'error' && !i.b2 && !fixedIn.has(i.pattern) && !stretch.some((x) => x.pattern === i.pattern))
+  if (!unmet && must.filter((i) => i.kind === 'error').length < size - picked.length) take(stretch, 1)
   take(of('error'), size - picked.length, (i) => (newPoint(i) || !mixed) && count(i) < maxPerPattern, (i) => count(i) < maxPerPattern)
 
   // Shuffle so the clean sentence is not always last.
@@ -213,9 +244,9 @@ export function dueRepeats(bank: Item[], p: Progress, today = new Date()): Item[
     .slice(0, MAX_REPEATS)
 }
 
-/** Another sentence on the same rule: unseen first, then the one seen longest ago, one with a mistake to find before a correct one. */
+/** Another sentence on the same rule: unseen first, then the one seen longest ago, one with a mistake to find before a correct one, not a harder one than was missed. */
 function sibling(bank: Item[], p: Progress, item: Item): Item | undefined {
-  const cost = (i: Item) => (p.seen.includes(i.id) ? 2 + p.seen.indexOf(i.id) / p.seen.length : 0) + (i.kind === 'clean' ? 1 : 0)
+  const cost = (i: Item) => (p.seen.includes(i.id) ? 2 + p.seen.indexOf(i.id) / p.seen.length : 0) + (i.kind === 'clean' ? 1 : 0) + (i.b2 && !item.b2 ? 0.5 : 0)
   return bank.filter((i) => i.point === item.point && i.id !== item.id).sort((a, b) => cost(a) - cost(b))[0]
 }
 

@@ -241,6 +241,7 @@
     "id": "question-order-12",
     "pattern": "question-order",
     "point": "indirect",
+    "b2": true,
     "context": "Text to a friend",
     "wrong": "When I finally got home, Mum asked me where had I been all night.",
     "correct": "When I finally got home, Mum asked me where I had been all night.",
@@ -265,6 +266,7 @@
     "id": "question-order-13",
     "pattern": "question-order",
     "point": "never-have-i",
+    "b2": true,
     "context": "Message to a group chat",
     "wrong": "What a night! Never I have laughed so much at a school play.",
     "correct": "What a night! Never have I laughed so much at a school play.",
@@ -292,6 +294,7 @@
     "id": "question-order-14",
     "pattern": "question-order",
     "point": "never-have-i",
+    "b2": true,
     "context": "Airport chat",
     "sentence": "Not only did they lose my suitcase, but they also charged me for it.",
     "rule": "'Not only' at the start is followed by question order, so 'did they lose' is right."

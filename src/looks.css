@@ -304,6 +304,7 @@ main { gap: 16px; padding-top: 12px; }
 .lk-results li.ok .lk-res-mark { background: var(--good); }
 .lk-results li.no .lk-res-mark { background: var(--bad); }
 .lk-results b { font-size: 15px; }
+.lk-b2 { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--bg-2); color: var(--ink); font-size: 12px; white-space: nowrap; }
 .lk-results small { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 600; }
 .week { background: #fff; box-shadow: 0 0 0 1.5px var(--line); }
 

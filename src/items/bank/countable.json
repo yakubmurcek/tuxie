@@ -448,6 +448,7 @@
     "id": "countable-22",
     "pattern": "countable",
     "point": "none-of",
+    "b2": true,
     "context": "Message to a group chat",
     "wrong": "I asked two teachers, but neither of them didn't know the date of the exam.",
     "correct": "I asked two teachers, but neither of them knew the date of the exam.",
@@ -475,6 +476,7 @@
     "id": "countable-23",
     "pattern": "countable",
     "point": "none-of",
+    "b2": true,
     "context": "Message to a group chat",
     "sentence": "There was hardly any food left by the time we got to the party.",
     "rule": "'Hardly any' means 'almost no', so the verb stays positive: 'there was' is right."
