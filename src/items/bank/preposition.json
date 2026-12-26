@@ -256,5 +256,104 @@
       "wrong": "I'll wait by six, then I'll go home.",
       "right": "I'll wait until six, then I'll go home."
     }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-13",
+    "pattern": "preposition",
+    "point": "despite",
+    "context": "Email to a team",
+    "wrong": "Despite of the rain, nearly two hundred people came to our charity run.",
+    "correct": "Despite the rain, nearly two hundred people came to our charity run.",
+    "error": "Despite of",
+    "fix": "Despite",
+    "distractors": [
+      "In spite",
+      "Although"
+    ],
+    "why": [
+      "'In spite' always needs 'of': in spite of the rain.",
+      "'Although' needs a verb after it: although it rained."
+    ],
+    "rule": "'Despite' goes straight before the noun, with no 'of'. Only 'in spite' takes 'of'.",
+    "example": {
+      "wrong": "Despite of the cold, we swam.",
+      "right": "Despite the cold, we swam."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-14",
+    "pattern": "preposition",
+    "point": "despite",
+    "context": "Text to a friend",
+    "wrong": "Despite I had revised for weeks, my mind went completely blank in the exam.",
+    "correct": "Although I had revised for weeks, my mind went completely blank in the exam.",
+    "error": "Despite",
+    "fix": "Although",
+    "distractors": [
+      "In spite of",
+      "However"
+    ],
+    "why": [
+      "'In spite of' takes a noun or -ing, not 'I had revised'.",
+      "'However' can't join two clauses like this. It starts a new sentence."
+    ],
+    "rule": "'I had revised' is a full clause with its own verb, so use although. 'Despite' takes a noun or -ing.",
+    "example": {
+      "wrong": "Despite it was late, we stayed.",
+      "right": "Although it was late, we stayed."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-15",
+    "pattern": "preposition",
+    "point": "prep-verb",
+    "context": "Chat with a friend",
+    "wrong": "My uncle insisted to pay for everyone, even though there were twelve of us.",
+    "correct": "My uncle insisted on paying for everyone, even though there were twelve of us.",
+    "error": "to pay",
+    "fix": "on paying",
+    "also": [
+      "insisted"
+    ],
+    "distractors": [
+      "in paying",
+      "on pay"
+    ],
+    "why": [
+      "The preposition after 'insist' is 'on', not 'in'.",
+      "After a preposition, the verb takes -ing."
+    ],
+    "rule": "'Insist' goes with 'on', and a verb after a preposition takes -ing: insisted on paying.",
+    "example": {
+      "wrong": "She insisted to walk home.",
+      "right": "She insisted on walking home."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-16",
+    "pattern": "preposition",
+    "point": "prep-verb",
+    "context": "Text to a friend",
+    "wrong": "My neighbour accused me from breaking his window, but I was at school all day.",
+    "correct": "My neighbour accused me of breaking his window, but I was at school all day.",
+    "error": "from",
+    "fix": "of",
+    "distractors": [
+      "for",
+      "with"
+    ],
+    "why": [
+      "You blame someone for something, but you accuse them of it.",
+      "'With' goes with 'charge': the police charge someone with a crime."
+    ],
+    "rule": "The preposition after 'accuse someone' is 'of': accused me of breaking it.",
+    "example": {
+      "wrong": "They accused him from cheating.",
+      "right": "They accused him of cheating."
+    }
   }
 ]

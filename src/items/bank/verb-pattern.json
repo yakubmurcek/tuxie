@@ -445,5 +445,140 @@
       "wrong": "It stopped to snow at noon.",
       "right": "It stopped snowing at noon."
     }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-22",
+    "pattern": "verb-pattern",
+    "point": "tell-not-to",
+    "context": "Job interview",
+    "wrong": "My teacher suggested me to apply for this job, and I'm really glad I did.",
+    "correct": "My teacher suggested that I apply for this job, and I'm really glad I did.",
+    "error": "me to apply",
+    "fix": "that I apply",
+    "also": [
+      "suggested"
+    ],
+    "distractors": [
+      "to apply",
+      "me apply"
+    ],
+    "why": [
+      "'Suggest' is never followed by 'to' + verb.",
+      "'Suggest' can't take 'me' + verb. It needs 'that I'."
+    ],
+    "rule": "You can't suggest someone to do something. Say: suggest that I apply.",
+    "example": {
+      "wrong": "He suggested me to wait.",
+      "right": "He suggested that I wait."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-23",
+    "pattern": "verb-pattern",
+    "point": "tell-not-to",
+    "context": "Message to a group chat",
+    "wrong": "Mia's mum asked us to don't post any photos from the party.",
+    "correct": "Mia's mum asked us not to post any photos from the party.",
+    "error": "to don't post",
+    "fix": "not to post",
+    "distractors": [
+      "don't post",
+      "to not posting"
+    ],
+    "why": [
+      "'Don't post' only works as her exact words, in quotation marks.",
+      "After 'asked us to' you need the base verb, not -ing."
+    ],
+    "rule": "When you report a 'don't', it becomes not to + verb: asked us not to post.",
+    "example": {
+      "wrong": "She told me to don't worry.",
+      "right": "She told me not to worry."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-24",
+    "pattern": "verb-pattern",
+    "point": "used-to",
+    "context": "Message to a neighbour",
+    "wrong": "I moved in a month ago, but I still can't get used to hear trains all night.",
+    "correct": "I moved in a month ago, but I still can't get used to hearing trains all night.",
+    "error": "hear",
+    "fix": "hearing",
+    "distractors": [
+      "heard",
+      "have heard"
+    ],
+    "why": [
+      "In 'get used to', 'to' is a preposition. A past form can't follow it.",
+      "'To have heard' looks back. After 'get used to', use -ing."
+    ],
+    "rule": "In 'get used to', the 'to' is a preposition, so the next verb takes -ing: hearing.",
+    "example": {
+      "wrong": "I can't get used to get up at six.",
+      "right": "I can't get used to getting up at six."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-25",
+    "pattern": "verb-pattern",
+    "point": "no-point",
+    "context": "Message to a group chat",
+    "wrong": "There's no point to stay up all night if you can't keep your eyes open in the exam.",
+    "correct": "There's no point in staying up all night if you can't keep your eyes open in the exam.",
+    "error": "to stay",
+    "fix": "in staying",
+    "also": [
+      "point"
+    ],
+    "distractors": [
+      "in stay",
+      "for staying"
+    ],
+    "why": [
+      "After 'in' a verb needs -ing.",
+      "The phrase is 'no point in', not 'no point for'."
+    ],
+    "rule": "After 'there's no point', use (in) + -ing: no point in staying up.",
+    "example": {
+      "wrong": "There's no point to wait for him.",
+      "right": "There's no point in waiting for him."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "verb-pattern-26",
+    "pattern": "verb-pattern",
+    "point": "no-point",
+    "context": "Message to a gym buddy",
+    "sentence": "I had trouble falling asleep before the race, so I got up and went for a walk.",
+    "rule": "'Have trouble' is followed by -ing, so 'falling' is right without 'to'."
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-27",
+    "pattern": "verb-pattern",
+    "point": "verb-ing",
+    "context": "Message about a trip",
+    "wrong": "We missed the last train and ended up to sleep at the station.",
+    "correct": "We missed the last train and ended up sleeping at the station.",
+    "error": "to sleep",
+    "fix": "sleeping",
+    "distractors": [
+      "sleep",
+      "slept"
+    ],
+    "why": [
+      "'End up' needs -ing after it, not the base verb.",
+      "'Ended' already shows the past. The next verb takes -ing."
+    ],
+    "rule": "'End up' is followed by -ing: we ended up sleeping there.",
+    "example": {
+      "wrong": "I ended up to buy both.",
+      "right": "I ended up buying both."
+    }
   }
 ]

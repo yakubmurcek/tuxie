@@ -256,5 +256,77 @@
       "wrong": "I came over an old letter.",
       "right": "I came across an old letter."
     }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-13",
+    "pattern": "phrasal-verb",
+    "point": "pv-three",
+    "context": "Message to a colleague",
+    "wrong": "We need to come up to a better name for the app before the demo.",
+    "correct": "We need to come up with a better name for the app before the demo.",
+    "error": "up to",
+    "fix": "up with",
+    "distractors": [
+      "up for",
+      "up on"
+    ],
+    "why": [
+      "'Come up for' isn't used for ideas.",
+      "'Come up on' isn't used for ideas."
+    ],
+    "rule": "'Come up with' = think of an idea or a name.",
+    "example": {
+      "wrong": "Who came up to this idea?",
+      "right": "Who came up with this idea?"
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-14",
+    "pattern": "phrasal-verb",
+    "point": "pv-three",
+    "context": "Chat with a friend",
+    "wrong": "Filip copied the whole essay off the internet and somehow got away from it.",
+    "correct": "Filip copied the whole essay off the internet and somehow got away with it.",
+    "error": "from",
+    "fix": "with",
+    "distractors": [
+      "by",
+      "of"
+    ],
+    "why": [
+      "'Get away by' doesn't mean escaping punishment.",
+      "'Get away of' doesn't exist in English."
+    ],
+    "rule": "'Get away with' = do something bad and not be punished. 'Get away from' = escape from a place or person.",
+    "example": {
+      "wrong": "You won't get away from lying.",
+      "right": "You won't get away with lying."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-15",
+    "pattern": "phrasal-verb",
+    "point": "pv-turn",
+    "context": "Message about a trip",
+    "wrong": "The easy walk you promised us turned off to be six hours of climbing!",
+    "correct": "The easy walk you promised us turned out to be six hours of climbing!",
+    "error": "turned off",
+    "fix": "turned out",
+    "distractors": [
+      "turned up",
+      "turned over"
+    ],
+    "why": [
+      "'Turn up' = arrive. It doesn't go with 'to be'.",
+      "'Turn over' = move to the other side."
+    ],
+    "rule": "'Turn out to be' = be something different from what you expected.",
+    "example": {
+      "wrong": "The test turned off to be easy.",
+      "right": "The test turned out to be easy."
+    }
   }
 ]
