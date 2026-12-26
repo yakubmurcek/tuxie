@@ -235,5 +235,65 @@
       "wrong": "How is the food like there?",
       "right": "What is the food like there?"
     }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-12",
+    "pattern": "question-order",
+    "point": "indirect",
+    "context": "Text to a friend",
+    "wrong": "When I finally got home, Mum asked me where had I been all night.",
+    "correct": "When I finally got home, Mum asked me where I had been all night.",
+    "error": "had I been",
+    "fix": "I had been",
+    "distractors": [
+      "have I been",
+      "had I be"
+    ],
+    "why": [
+      "'Have I been' is still question order. In a reported question, 'I' comes first.",
+      "After 'had' you need been, and 'I' has to come first."
+    ],
+    "rule": "A reported question isn't a question any more, so use normal word order: where I had been.",
+    "example": {
+      "wrong": "He asked me what had I done.",
+      "right": "He asked me what I had done."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-13",
+    "pattern": "question-order",
+    "point": "never-have-i",
+    "context": "Message to a group chat",
+    "wrong": "What a night! Never I have laughed so much at a school play.",
+    "correct": "What a night! Never have I laughed so much at a school play.",
+    "error": "I have",
+    "fix": "have I",
+    "also": [
+      "Never"
+    ],
+    "distractors": [
+      "I had",
+      "did I have"
+    ],
+    "why": [
+      "The order is still wrong. After 'Never' at the start, the helping verb comes first.",
+      "'Did' can't go with 'have laughed'. The helping verb here is 'have'."
+    ],
+    "rule": "When 'never' starts the sentence for effect, use question order: never have I laughed.",
+    "example": {
+      "wrong": "Never I have seen such a mess.",
+      "right": "Never have I seen such a mess."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "question-order-14",
+    "pattern": "question-order",
+    "point": "never-have-i",
+    "context": "Airport chat",
+    "sentence": "Not only did they lose my suitcase, but they also charged me for it.",
+    "rule": "'Not only' at the start is followed by question order, so 'did they lose' is right."
   }
 ]

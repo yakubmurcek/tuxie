@@ -208,5 +208,171 @@
     "context": "Slack message",
     "sentence": "If the client calls, I'll let you know.",
     "rule": "Present after 'if', will in the other half: a normal first conditional."
+  },
+  {
+    "kind": "error",
+    "id": "conditional-11",
+    "pattern": "conditional",
+    "point": "if-first",
+    "context": "Airport chat",
+    "wrong": "By the time you will land, I'll have made dinner for everyone.",
+    "correct": "By the time you land, I'll have made dinner for everyone.",
+    "error": "will land",
+    "fix": "land",
+    "distractors": [
+      "landed",
+      "would land"
+    ],
+    "why": [
+      "'Landed' is past, but this flight is still to come.",
+      "'Would' is for imagined things. This flight is real."
+    ],
+    "rule": "After 'by the time', use the present for the future: by the time you land.",
+    "example": {
+      "wrong": "Call me when you will arrive.",
+      "right": "Call me when you arrive."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-12",
+    "pattern": "conditional",
+    "point": "if-mixed",
+    "context": "Text to a friend",
+    "wrong": "If I listened to my sister last week, I wouldn't be stuck with this haircut now.",
+    "correct": "If I had listened to my sister last week, I wouldn't be stuck with this haircut now.",
+    "error": "listened",
+    "fix": "had listened",
+    "distractors": [
+      "have listened",
+      "would listen"
+    ],
+    "why": [
+      "'Have listened' can't go with 'last week' or with an imagined past.",
+      "'Would' belongs in the other half of the sentence, not after 'if'."
+    ],
+    "rule": "You're imagining a different last week, so the 'if' part needs had + past participle. The result is now: wouldn't be.",
+    "example": {
+      "wrong": "If I slept more last night, I wouldn't be tired now.",
+      "right": "If I had slept more last night, I wouldn't be tired now."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-13",
+    "pattern": "conditional",
+    "point": "if-mixed",
+    "context": "Text to a friend",
+    "sentence": "If I hadn't missed the last bus, I'd be at home in bed now.",
+    "rule": "The missed bus is past ('hadn't missed') and the result is now ('I'd be'), so mixing the two is right."
+  },
+  {
+    "kind": "error",
+    "id": "conditional-14",
+    "pattern": "conditional",
+    "point": "unless",
+    "context": "Text to a flatmate",
+    "wrong": "The shop won't give me my money back unless I don't show them the receipt.",
+    "correct": "The shop won't give me my money back unless I show them the receipt.",
+    "error": "don't show",
+    "fix": "show",
+    "also": [
+      "unless",
+      "won't"
+    ],
+    "distractors": [
+      "won't show",
+      "didn't show"
+    ],
+    "why": [
+      "'Won't' is negative too, and 'unless' already means 'if not'.",
+      "'Didn't' is negative too, and past. You haven't been to the shop yet."
+    ],
+    "rule": "'Unless' already means 'if not', so a second 'not' turns the meaning around. Say: unless I show them.",
+    "example": {
+      "wrong": "I won't go unless you don't come too.",
+      "right": "I won't go unless you come too."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-15",
+    "pattern": "conditional",
+    "point": "unless",
+    "context": "Text to a flatmate",
+    "wrong": "Take my hoodie with you in case it will get cold after the concert.",
+    "correct": "Take my hoodie with you in case it gets cold after the concert.",
+    "error": "will get",
+    "fix": "gets",
+    "distractors": [
+      "would get",
+      "got"
+    ],
+    "why": [
+      "'Would get' is for imagined things. A cold evening is a real possibility.",
+      "'Got' is past, but the concert hasn't happened yet."
+    ],
+    "rule": "After 'in case', use the present to talk about the future: in case it gets cold.",
+    "example": {
+      "wrong": "Write it down in case you will forget.",
+      "right": "Write it down in case you forget."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-16",
+    "pattern": "conditional",
+    "point": "unreal-past",
+    "context": "Message to a group chat",
+    "wrong": "The exams are in three weeks, so it's high time we will start revising together.",
+    "correct": "The exams are in three weeks, so it's high time we started revising together.",
+    "error": "will start",
+    "fix": "started",
+    "distractors": [
+      "have started",
+      "are starting"
+    ],
+    "why": [
+      "'Have started' says you're already doing it. You aren't yet.",
+      "'Are starting' is a plan. After 'it's high time we', use a past form."
+    ],
+    "rule": "After 'it's high time we', use a past form, although you mean now: it's high time we started.",
+    "example": {
+      "wrong": "It's high time you will tell him.",
+      "right": "It's high time you told him."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-17",
+    "pattern": "conditional",
+    "point": "unreal-past",
+    "context": "Chat with a friend",
+    "sentence": "I'd rather you didn't tell Mum until I've spoken to her.",
+    "rule": "'I'd rather you' takes a past form for a wish about now or later, so 'didn't tell' is right."
+  },
+  {
+    "kind": "error",
+    "id": "conditional-18",
+    "pattern": "conditional",
+    "point": "wish",
+    "context": "Message to a gym buddy",
+    "wrong": "If only I started training in September! The race is tomorrow and I can barely run five kilometres.",
+    "correct": "If only I had started training in September! The race is tomorrow and I can barely run five kilometres.",
+    "error": "started",
+    "fix": "had started",
+    "distractors": [
+      "have started",
+      "would start"
+    ],
+    "why": [
+      "'Have started' would mean you really did it. You didn't.",
+      "'Would start' is about now or later, but September is over."
+    ],
+    "rule": "You're sorry about something in the past, so after 'if only' use had + past participle: if only I had started.",
+    "example": {
+      "wrong": "If only I listened to you last week!",
+      "right": "If only I had listened to you last week!"
+    }
   }
 ]

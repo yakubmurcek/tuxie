@@ -289,5 +289,86 @@
       "wrong": "She passed, what made us happy.",
       "right": "She passed, which made us happy."
     }
+  },
+  {
+    "kind": "error",
+    "id": "relative-14",
+    "pattern": "relative",
+    "point": "prep-which",
+    "context": "Message about a trip",
+    "wrong": "The hostel in that we stayed was right next to the beach and cost almost nothing.",
+    "correct": "The hostel in which we stayed was right next to the beach and cost almost nothing.",
+    "error": "that",
+    "fix": "which",
+    "distractors": [
+      "what",
+      "where"
+    ],
+    "why": [
+      "'What' means 'the thing that', so it can't follow 'the hostel'.",
+      "'Where' already means 'in which', so it can't come after 'in'."
+    ],
+    "rule": "Right after a preposition, use which for things, never that: the hostel in which we stayed.",
+    "example": {
+      "wrong": "The team for that I play is top.",
+      "right": "The team for which I play is top."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-15",
+    "pattern": "relative",
+    "point": "prep-which",
+    "context": "Text to a friend",
+    "wrong": "The girl I sit next in chemistry is moving to Canada this summer.",
+    "correct": "The girl I sit next to in chemistry is moving to Canada this summer.",
+    "error": "next in",
+    "fix": "next to in",
+    "distractors": [
+      "next to her in",
+      "next by in"
+    ],
+    "why": [
+      "'The girl' is already the person you sit next to, so 'her' repeats her.",
+      "The phrase is 'next to', not 'next by'."
+    ],
+    "rule": "You sit next to someone. The 'to' stays, even when 'the girl' has moved to the front.",
+    "example": {
+      "wrong": "The boy I was talking is my cousin.",
+      "right": "The boy I was talking to is my cousin."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-16",
+    "pattern": "relative",
+    "point": "reduced",
+    "context": "Chat with a friend",
+    "wrong": "You have to try this game designing by two sisters from Poland.",
+    "correct": "You have to try this game designed by two sisters from Poland.",
+    "error": "designing",
+    "fix": "designed",
+    "distractors": [
+      "was designed",
+      "who designed"
+    ],
+    "why": [
+      "'Was designed' needs a link word first: a game that was designed by them.",
+      "'Who' is for people, and the game didn't design anything."
+    ],
+    "rule": "The sisters designed the game, so it 'was designed by' them. In the short form: a game designed by two sisters.",
+    "example": {
+      "wrong": "I love songs writing by teenagers.",
+      "right": "I love songs written by teenagers."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "relative-17",
+    "pattern": "relative",
+    "point": "reduced",
+    "context": "Email to a team",
+    "sentence": "Anyone wanting a lift home after the match should message me before six.",
+    "rule": "'Anyone wanting' is short for 'anyone who wants', so the -ing form is right."
   }
 ]

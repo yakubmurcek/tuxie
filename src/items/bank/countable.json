@@ -442,5 +442,41 @@
       "wrong": "Is there a room for my bag in the car?",
       "right": "Is there room for my bag in the car?"
     }
+  },
+  {
+    "kind": "error",
+    "id": "countable-22",
+    "pattern": "countable",
+    "point": "none-of",
+    "context": "Message to a group chat",
+    "wrong": "I asked two teachers, but neither of them didn't know when the results come out.",
+    "correct": "I asked two teachers, but neither of them knew when the results come out.",
+    "error": "didn't know",
+    "fix": "knew",
+    "also": [
+      "neither"
+    ],
+    "distractors": [
+      "don't know",
+      "hasn't known"
+    ],
+    "why": [
+      "'Don't' is negative again, and 'neither' already says no.",
+      "'Hasn't' is negative too, and 'neither' already says no."
+    ],
+    "rule": "'Neither' already makes the sentence negative, so the verb stays positive: neither of them knew.",
+    "example": {
+      "wrong": "Neither of us didn't win.",
+      "right": "Neither of us won."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "countable-23",
+    "pattern": "countable",
+    "point": "none-of",
+    "context": "Message to a group chat",
+    "sentence": "There was hardly any food left by the time we got to the party.",
+    "rule": "'Hardly any' means 'almost no', so the verb stays positive: 'there was' is right."
   }
 ]
