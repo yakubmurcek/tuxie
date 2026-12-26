@@ -275,7 +275,6 @@
     "id": "conditional-14",
     "pattern": "conditional",
     "point": "unless",
-    "b2": true,
     "context": "Text to a flatmate",
     "wrong": "The shop won't give me my money back unless I don't show them the receipt.",
     "correct": "The shop won't give me my money back unless I show them the receipt.",

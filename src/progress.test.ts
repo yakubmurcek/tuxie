@@ -216,11 +216,19 @@ describe('B2 sentences go to players who are ready for them', () => {
     expect(b2PerRound(() => true)).toBeGreaterThan(1.5)
     expect(b2PerRound((n) => n % 5 < 2)).toBeLessThan(1)
   })
-  it('brings a missed rule back in an easier sentence when there is one', () => {
+  it('brings a missed rule back in a new easier sentence before a harder one', () => {
     const miss = BANK.find((i) => i.id === 'preposition-01')!
-    const p = finishRound(recordAnswer(emptyProgress(), miss, false), new Date(2027, 0, 5))
-    const [back] = dueRepeats(BANK, p, new Date(2027, 0, 6))
-    expect(back.point).toBe(miss.point)
-    expect(back.b2).toBeUndefined()
+    const p = finishRound(recordAnswer({ ...emptyProgress(), seen: ['preposition-03'] }, miss, false), new Date(2027, 0, 5))
+    expect(dueRepeats(BANK, p, new Date(2027, 0, 6)).map((i) => i.id)).toEqual(['preposition-10'])
+  })
+  it('keeps going through all sentences of a topic once a strong player has seen them', () => {
+    let p = finishRound({ ...emptyProgress(), seen: BANK.map((i) => i.id), patterns: { comparative: stat(9, 9, 4) } })
+    const met = new Set<string>()
+    for (let n = 0; n < 20; n++) {
+      const { items } = pickTopicRound(BANK, p, 'comparative')
+      items.filter((i) => i.kind !== 'meaning').forEach((i) => met.add(i.id))
+      p = finishRound(items.reduce((q, i) => recordAnswer(q, i, true), p))
+    }
+    expect(met.size).toBeGreaterThanOrEqual(10)
   })
 })

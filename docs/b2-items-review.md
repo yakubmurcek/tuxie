@@ -92,7 +92,7 @@ Still open: word formation (Part 3) has no items, because no topic in the app fi
 
 ## The `b2` mark
 
-These 40 carry `b2: true`, so the app gives them first to players who are ready. So do four older sentences on forms the coverage table counts as B2: conditional-08 (wish + past perfect), passive-08 and passive-11 (is said to be), passive-12 (have something done).
+39 of these 40 carry `b2: true` (not conditional-14: unless + present is B1 in EGP), so the app gives them first to players who are ready. So do four older sentences on forms the coverage table counts as B2: conditional-08 (wish + past perfect), passive-08 and passive-11 (is said to be), passive-12 (have something done).
 
 ## Thrown out
 

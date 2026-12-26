@@ -164,10 +164,11 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
     return MAX_LEVEL - s.level + Math.min(5, p.rounds + 1 - s.lastRound) * 0.5
   }
   const ready = new Map([...new Set(bank.map((i) => i.pattern))].map((x) => [x, readyForB2(p, x)]))
-  // Less than what an unseen sentence is worth, so a B2 sentence doesn't return while easier ones are still new.
+  // Only a new B2 sentence is preferred: once seen it takes turns with the rest, or the same few would return for ever.
   const level = (i: Item) => {
     const r = ready.get(i.pattern)
-    return i.b2 && r !== null ? (r ? 3 : -5) : 0
+    if (!i.b2 || r === null) return 0
+    return r ? (seen.has(i.id) ? 0 : 3) : -5
   }
   const score = (i: Item) => need(i) * 2 + (seen.has(i.id) ? 0 : 6) + level(i) + rand() * 3
 
@@ -244,9 +245,9 @@ export function dueRepeats(bank: Item[], p: Progress, today = new Date()): Item[
     .slice(0, MAX_REPEATS)
 }
 
-/** Another sentence on the same rule: unseen first, then the one seen longest ago, one with a mistake to find before a correct one, not a harder one than was missed. */
+/** Another sentence on the same rule: unseen first, then the one seen longest ago, one with a mistake to find before a correct one, a harder one only when no easier one is new. */
 function sibling(bank: Item[], p: Progress, item: Item): Item | undefined {
-  const cost = (i: Item) => (p.seen.includes(i.id) ? 2 + p.seen.indexOf(i.id) / p.seen.length : 0) + (i.kind === 'clean' ? 1 : 0) + (i.b2 && !item.b2 ? 0.5 : 0)
+  const cost = (i: Item) => (p.seen.includes(i.id) ? 2 + p.seen.indexOf(i.id) / p.seen.length : 0) + (i.kind === 'clean' ? 1 : 0) + (i.b2 && !item.b2 ? 1.5 : 0)
   return bank.filter((i) => i.point === item.point && i.id !== item.id).sort((a, b) => cost(a) - cost(b))[0]
 }
 

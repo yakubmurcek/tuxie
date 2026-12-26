@@ -120,7 +120,7 @@ export function LookSummary({
                       <Icon name={results[i] ? 'check' : 'cross'} size={16} label={results[i] ? 'right' : 'missed'} />
                     </span>
                     <b>
-                      {PATTERN_NAMES[it.pattern]}
+                      {PATTERN_NAMES[it.pattern]}{' '}
                       {it.b2 && <span className="lk-b2">B2 level</span>}
                     </b>
                     <Icon name="chevron" size={20} className="lk-res-more" />
