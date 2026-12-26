@@ -173,10 +173,13 @@
     "pattern": "past-vs-perfect",
     "point": "since",
     "context": "Job interview",
-    "wrong": "I taught English at a language school since 2018.",
-    "correct": "I have taught English at a language school since 2018.",
+    "wrong": "I taught English at a language school since 2018, and I love it.",
+    "correct": "I have taught English at a language school since 2018, and I love it.",
     "error": "taught",
     "fix": "have taught",
+    "also": [
+      "since"
+    ],
     "distractors": [
       "teach",
       "was teaching"
@@ -345,6 +348,9 @@
     "correct": "I haven't seen Marco since the wedding, so I'm excited for Saturday.",
     "error": "didn't see",
     "fix": "haven't seen",
+    "also": [
+      "since"
+    ],
     "distractors": [
       "don't see",
       "hadn't seen"
@@ -415,8 +421,8 @@
     "id": "past-vs-perfect-20",
     "pattern": "past-vs-perfect",
     "point": "since",
-    "context": "Message to a landlord",
-    "sentence": "How long have you known your landlord?",
+    "context": "Message to a neighbour",
+    "sentence": "How long have you known our landlord?",
     "rule": "'How long' about a situation that continues now takes the present perfect, so it is correct."
   },
   {
@@ -429,6 +435,9 @@
     "correct": "Have you ever eaten sushi for breakfast?",
     "error": "eat",
     "fix": "eaten",
+    "also": [
+      "Have"
+    ],
     "distractors": [
       "ate",
       "eating"

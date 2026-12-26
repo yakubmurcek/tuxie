@@ -1,5 +1,5 @@
 import { POINTS } from './points'
-import type { Item } from './types'
+import type { ErrorItem, Item } from './types'
 
 const PATTERNS = new Set([
   'sva',
@@ -36,6 +36,14 @@ export function spanOf(sentence: string, phrase: string): [number, number] | nul
 
 const norm = (s: string) => s.trim().replace(/\s+/g, ' ')
 
+/** Does tapping word `i` count as finding the mistake: the marked words, or another word that repairs the sentence too. */
+export function findsMistake(item: ErrorItem, i: number): boolean {
+  return [item.error, ...(item.also ?? [])].some((phrase) => {
+    const at = spanOf(item.wrong, phrase)
+    return !!at && i >= at[0] && i <= at[1]
+  })
+}
+
 /** Every problem with one item; an empty list means the item may ship. */
 export function problems(item: Item): string[] {
   const out: string[] = []
@@ -71,6 +79,12 @@ export function problems(item: Item): string[] {
   if (!spanOf(wrong, error)) out.push(`error "${error}" is not whole words`)
   if (norm(wrong.replace(error, fix)) !== norm(correct))
     out.push(`applying fix gives "${norm(wrong.replace(error, fix))}", not correct`)
+  const errorAt = spanOf(wrong, error)
+  for (const a of item.also ?? []) {
+    const at = wrong.split(a).length === 2 ? spanOf(wrong, a) : null
+    if (!at || at[0] !== at[1]) out.push(`also "${a}" must be one whole word that occurs once in wrong`)
+    else if (errorAt && at[0] >= errorAt[0] && at[0] <= errorAt[1]) out.push(`also "${a}" is already part of the error`)
+  }
   if (norm(wrong) === norm(correct)) out.push('wrong equals correct')
   const options = [fix, ...(distractors ?? [])].map((o) => o.toLowerCase().trim())
   if (distractors?.length !== 2) out.push('need exactly 2 distractors')

@@ -27,7 +27,7 @@ interface Props {
   total: number
   /** Right answers in a row before this sentence (the combo). */
   streak: number
-  /** Tuxie is talking over the screen: hold the hesitation timer. */
+  /** Tuxie is talking over the screen: hold the hesitation timer, and keep the keyboard out of the sentence behind him. */
   paused?: boolean
   onDone: (ok: boolean) => void
 }
@@ -42,7 +42,7 @@ const flip = (id: string) => [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % 
  * pointing, wincing) and jumping out in front of it when the answer is right.
  */
 export function RoundLook({ item, firstEver, firstTap, again, index, total, streak, paused, onDone }: Props) {
-  const { phase, tapped, words, inSpan, options, tapWord, looksGood, pick, clear } = useRound(item)
+  const { phase, tapped, words, inSpan, finds, options, tapWord, looksGood, pick, clear } = useRound(item)
   const [hint, setHint] = useState(false)
   const [leaving, setLeaving] = useState(false)
 
@@ -63,7 +63,7 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
   const onWord = (i: number) => {
     if (phase.step !== 'spot') return
     const clean = item.kind === 'clean'
-    spotted.current = { spot: clean ? 'clean-wrong' : inSpan(i) ? 'found' : 'missed', tapped: words[i], ms: since() }
+    spotted.current = { spot: clean ? 'clean-wrong' : finds(i) ? 'found' : 'missed', tapped: words[i], ms: since() }
     saveStep(`${item.id}.spotted`, spotted.current)
     if (clean) send('', false)
     tapWord(i)
@@ -139,6 +139,7 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
   return (
     <div
       className={`lk-round step-${phase.step} ${result} side-${side} ${out ? 'popped' : ''} ${hinting ? 'hinting' : ''} ${leaving ? 'leaving' : ''}`}
+      inert={paused}
     >
       <Hud index={index} total={total} streak={streak} ok={phase.step === 'reveal' ? phase.ok : null} />
 
@@ -174,7 +175,7 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
                   const cls = [
                     'word',
                     showSpan && inSpan(i) ? (phase.step === 'fix' && phase.foundIt ? 'hit' : 'miss') : '',
-                    tapped === i && !inSpan(i) && phase.step !== 'spot' ? 'wrongtap' : '',
+                    tapped === i && !finds(i) && phase.step !== 'spot' ? 'wrongtap' : '',
                   ].join(' ')
                   return (
                     <button

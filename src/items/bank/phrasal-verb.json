@@ -113,7 +113,7 @@
       "'Turn over' means flip to the other side.",
       "'Turn in' means hand something over, or go to bed."
     ],
-    "rule": "'Turn down' means make quieter, and 'a bit' shows the music stays on.",
+    "rule": "'Turn down' means make quieter or lower, and 'a bit' shows the music stays on.",
     "example": {
       "wrong": "Turn the heating out a little.",
       "right": "Turn the heating down a little."

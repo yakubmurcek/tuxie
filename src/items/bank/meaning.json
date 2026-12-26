@@ -165,7 +165,7 @@
     },
     "other": {
       "text": "Who did Sam call?",
-      "reply": "Nobody. His phone rang, he just answered it.",
+      "reply": "Nobody. His phone rang, and he just answered it.",
       "means": "Sam called someone. You want to know who."
     },
     "rule": "No 'did' when 'who' does the action. With 'did', 'who' gets the action."

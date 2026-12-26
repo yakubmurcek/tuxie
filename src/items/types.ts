@@ -34,6 +34,11 @@ export interface ErrorItem {
   error: string
   /** The replacement for `error`. */
   fix: string
+  /**
+   * Single words outside `error` that a player could change, drop or add to and also get a correct sentence
+   * ("that documents": those documents, or that document). Tapping one counts as finding the mistake.
+   */
+  also?: string[]
   /** Two plausible but wrong replacements for `error`. */
   distractors: [string, string]
   /** Why each distractor is wrong here, in the same order: shown to the player who picked it. */

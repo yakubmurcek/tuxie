@@ -177,6 +177,9 @@
     "correct": "She speaks English much more fluently than her brother.",
     "error": "fluently",
     "fix": "more fluently",
+    "also": [
+      "much"
+    ],
     "distractors": [
       "most fluently",
       "fluenter"

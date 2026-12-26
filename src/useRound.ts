@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { CleanItem, ErrorItem } from './items/types'
-import { spanOf, tokenize } from './items/validate'
+import { findsMistake, spanOf, tokenize } from './items/validate'
 import { clearStep, loadStep, saveStep } from './session'
 
 /** A short buzz on phones that support it: one tap for right, two for wrong. */
@@ -44,6 +44,7 @@ export function useRound(item: ErrorItem | CleanItem) {
   const words = tokenize(sentence)
   const span = item.kind === 'error' ? spanOf(item.wrong, item.error) : null
   const inSpan = (i: number) => !!span && i >= span[0] && i <= span[1]
+  const finds = (i: number) => item.kind === 'error' && findsMistake(item, i)
   const options = useMemo(
     () => (item.kind === 'error' ? stableShuffle([item.fix, ...item.distractors], item.id) : []),
     [item],
@@ -55,7 +56,7 @@ export function useRound(item: ErrorItem | CleanItem) {
     if (item.kind === 'clean') {
       buzz(false)
       setPhase({ step: 'reveal', ok: false })
-    } else setPhase({ step: 'fix', foundIt: inSpan(i) })
+    } else setPhase({ step: 'fix', foundIt: finds(i) })
   }
 
   const looksGood = () => {
@@ -79,5 +80,5 @@ export function useRound(item: ErrorItem | CleanItem) {
     clearStep(`${item.id}.tap`)
   }
 
-  return { phase, tapped, words, inSpan, options, tapWord, looksGood, pick, clear }
+  return { phase, tapped, words, inSpan, finds, options, tapWord, looksGood, pick, clear }
 }

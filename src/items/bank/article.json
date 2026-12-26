@@ -267,6 +267,9 @@
     "correct": "Could you send me those documents before lunch?",
     "error": "that",
     "fix": "those",
+    "also": [
+      "documents"
+    ],
     "distractors": [
       "this",
       "them"
