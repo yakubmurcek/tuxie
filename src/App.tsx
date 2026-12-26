@@ -135,6 +135,7 @@ export default function App() {
             index={screen.index}
             total={screen.items.length}
             streak={streakOf(screen.results)}
+            paused={!!interlude}
             onDone={onDone}
           />
         ) : (
