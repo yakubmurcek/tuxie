@@ -283,5 +283,80 @@
       "wrong": "I'm interesting in art.",
       "right": "I'm interested in art."
     }
+  },
+  {
+    "kind": "error",
+    "id": "passive-14",
+    "pattern": "passive",
+    "point": "was-told",
+    "context": "Email to a shop",
+    "wrong": "I was said that these trainers could be exchanged without a receipt.",
+    "correct": "I was told that these trainers could be exchanged without a receipt.",
+    "error": "was said",
+    "fix": "was told",
+    "also": [
+      "I"
+    ],
+    "distractors": [
+      "told",
+      "was telling"
+    ],
+    "why": [
+      "'I told' makes you the speaker, and it would need a person: I told her that.",
+      "'I was telling' makes you the speaker. You're the one who heard it."
+    ],
+    "rule": "You tell a person something, so the passive is 'I was told'. With 'say', the person needs 'to': they said to me.",
+    "example": {
+      "wrong": "I was said that you were closed.",
+      "right": "I was told that you were closed."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-15",
+    "pattern": "passive",
+    "point": "was-told",
+    "context": "Text to a friend",
+    "wrong": "Guess what! I offered a summer job by my sister's boss.",
+    "correct": "Guess what! I was offered a summer job by my sister's boss.",
+    "error": "offered",
+    "fix": "was offered",
+    "distractors": [
+      "have offered",
+      "was offering"
+    ],
+    "why": [
+      "'Have offered' means you made the offer. The boss made it.",
+      "'Was offering' is active too, so you'd be the one giving the job."
+    ],
+    "rule": "The boss made the offer and you received it ('by my sister's boss'), so use the passive: was offered.",
+    "example": {
+      "wrong": "I gave a second chance by my coach.",
+      "right": "I was given a second chance by my coach."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-16",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Slack message",
+    "wrong": "We should have told about the new shifts last week, not on Monday morning.",
+    "correct": "We should have been told about the new shifts last week, not on Monday morning.",
+    "error": "have told",
+    "fix": "have been told",
+    "distractors": [
+      "have being told",
+      "have been telling"
+    ],
+    "why": [
+      "After 'have' you need been, not being.",
+      "'Have been telling' is active. You're the ones who needed the news."
+    ],
+    "rule": "Nobody told you, so you need the passive. After 'should': have been + past participle.",
+    "example": {
+      "wrong": "The room should have cleaned yesterday.",
+      "right": "The room should have been cleaned yesterday."
+    }
   }
 ]
