@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { THEMES, themeOf } from '../themes'
 import { BANK } from './bank'
 import { POINTS } from './points'
-import { bankProblems, problems, spanOf } from './validate'
+import { bankProblems, findsMistake, problems, spanOf, tokenize } from './validate'
 import type { Item } from './types'
 
 describe('validator', () => {
@@ -20,8 +20,24 @@ describe('validator', () => {
     expect(problems({ ...good, why: ['Only one.', ''] })).toContain('each distractor needs its reason'))
   it('rejects an error that is part of a word', () =>
     expect(spanOf('She works hard.', 'work')).toBeNull())
+  it('rejects an also-word that is missing or inside the error', () => {
+    expect(problems({ ...good, also: ['Mondays'] }).length).toBe(1)
+    expect(problems({ ...good, also: ['work'] }).length).toBe(1)
+    expect(problems({ ...good, also: ['She'] })).toEqual([])
+  })
   it('finds a multi-word span', () =>
     expect(spanOf('Where you live now?', 'you live')).toEqual([1, 2]))
+})
+
+describe('tapping another word that also repairs the sentence', () => {
+  const found = (id: string) => {
+    const item = BANK.find((i) => i.id === id)
+    if (item?.kind !== 'error') throw new Error(`${id} is not an error item`)
+    return tokenize(item.wrong).filter((_, i) => findsMistake(item, i))
+  }
+  it('counts as finding it: that document, or those documents', () => expect(found('article-13')).toEqual(['that', 'documents']))
+  it('counts on both sides of a missing word', () => expect(found('comparative-08')).toEqual(['much', 'fluently']))
+  it('still wants the mistake everywhere else', () => expect(found('conditional-01')).toEqual(['will', 'rain']))
 })
 
 describe('shipped bank', () => {

@@ -107,6 +107,7 @@ export default function App() {
     const onDone = (ok: boolean) => {
       const p = recordAnswer(progress, item, ok)
       const results = [...screen.results, ok]
+      scrollTo(0, 0) // the explanation may have been scrolled; the next sentence and the score start at their top
       if (screen.index === 0) track('round_start')
       if (screen.index + 1 < screen.items.length) {
         update(p)
@@ -135,6 +136,7 @@ export default function App() {
             index={screen.index}
             total={screen.items.length}
             streak={streakOf(screen.results)}
+            paused={!!interlude}
             onDone={onDone}
           />
         ) : (

@@ -5,6 +5,8 @@ import { THEMES, type Theme } from './themes'
 /**
  * Where the learner is right now (screen, round, sentence, answer step), kept in sessionStorage
  * so a reload — a manual one or a live update while we change the app — lands on the same spot.
+ * An unfinished round or exam set is also kept in localStorage for a day, so a closed tab or in-app browser
+ * doesn't throw away the sentences already done.
  */
 export type Screen =
   | { name: 'home' }
@@ -13,6 +15,8 @@ export type Screen =
   | { name: 'exam'; items: Transformation[]; index: number; marks: number[] }
 
 const KEY = 'tuxie.screen.v1'
+const OPEN_KEY = 'tuxie.open.v1'
+const KEEP_OPEN_MS = 24 * 60 * 60 * 1000
 
 type Stored =
   | { name: 'home' }
@@ -20,7 +24,7 @@ type Stored =
   | { name: 'summary'; ids: string[]; results: boolean[] }
   | { name: 'exam'; ids: string[]; index: number; marks: number[] }
 
-export function saveScreen(s: Screen, storage: Pick<Storage, 'setItem'> = sessionStorage) {
+export function saveScreen(s: Screen, storage: Pick<Storage, 'setItem'> = sessionStorage, device: Pick<Storage, 'setItem' | 'removeItem'> = localStorage, now = Date.now()) {
   const stored: Stored =
     s.name === 'home'
       ? s
@@ -31,15 +35,24 @@ export function saveScreen(s: Screen, storage: Pick<Storage, 'setItem'> = sessio
           : { name: 'summary', ids: s.items.map((i) => i.id), results: s.results }
   try {
     storage.setItem(KEY, JSON.stringify(stored))
+    const begun = (s.name === 'round' || s.name === 'exam') && s.index > 0 && s.index < s.items.length
+    if (begun) device.setItem(OPEN_KEY, JSON.stringify({ at: now, screen: stored }))
+    else device.removeItem(OPEN_KEY)
   } catch {
     // Storage off: reloads just start from home.
   }
 }
 
+/** The round left open in a tab that is gone, if it is less than a day old. */
+function leftOpen(device: Pick<Storage, 'getItem'>, now: number): Stored | null {
+  const open = JSON.parse(device.getItem(OPEN_KEY) ?? 'null') as { at: number; screen: Stored } | null
+  return open && now - open.at < KEEP_OPEN_MS ? open.screen : null
+}
+
 /** The saved spot, or home when nothing is saved or a saved sentence no longer exists. */
-export function loadScreen(bank: Item[], storage: Pick<Storage, 'getItem'> = sessionStorage): Screen {
+export function loadScreen(bank: Item[], storage: Pick<Storage, 'getItem'> = sessionStorage, device: Pick<Storage, 'getItem'> = localStorage, now = Date.now()): Screen {
   try {
-    const s = JSON.parse(storage.getItem(KEY) ?? 'null') as Stored | null
+    const s = (JSON.parse(storage.getItem(KEY) ?? 'null') as Stored | null) ?? leftOpen(device, now)
     if (!s || s.name === 'home') return { name: 'home' }
     if (s.name === 'exam') {
       const items = s.ids.map((id) => TRANSFORMATIONS.find((t) => t.id === id))

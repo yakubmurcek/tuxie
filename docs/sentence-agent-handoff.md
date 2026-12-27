@@ -37,11 +37,13 @@ interface ErrorItem {
   id: string            // "<pattern>-01"
   pattern: string       // the pattern id
   point: string         // the one rule it tests, an id from src/items/points.ts (a missed rule returns in another sentence with the same point)
+  b2?: true             // only if the form is mastered at B2, with evidence in b2-items-review.md
   context: string       // where you'd see it, from the context list below
   wrong: string         // the sentence with exactly ONE mistake
   correct: string       // the same sentence fixed
   error: string         // the exact wrong words inside `wrong` (whole words, 1–3 words, occurs once)
   fix: string           // what replaces `error`
+  also?: string[]       // other single words a player could change instead and also get it right ("that documents" → that document: ["documents"]); tapping one counts as finding the mistake
   distractors: [string, string] // two plausible WRONG replacements for `error`
   why: [string, string]  // why each distractor is wrong in THIS sentence, same order, max 110 chars, true about English in general
   rule: string          // one plain sentence, max 160 chars, naming the trigger in THIS sentence

@@ -43,7 +43,7 @@ export const LINES: Record<Moment, string[]> = {
   spotStreak: ["You're on a roll. Stay sharp.", 'Nice run. Examiner hat on.', 'Hot streak. This one is sneakier.'],
   found: ['Got it. Now pick the fix.', 'Sharp eyes. Which word goes there?', "That's the one. Fix it."],
   missed: ["It's hiding here. Pick the fix.", 'Sneaky one. Fix this word.', 'Not that word. This one.'],
-  right: ['Yes! Exactly right.', 'Clean fix. Mark saved.', "That's a mark saved.", 'Nailed it.', 'Text-book.'],
+  right: ['Yes! Exactly right.', 'Clean fix. Mark saved.', "That's a mark saved.", 'Nailed it.', 'Textbook answer.'],
   wrong: ['Ouch. Happens to everyone.', 'Not quite. Remember this one.', 'Easy to miss. Here’s the trick.', 'Nearly. Look below.'],
   cleanRight: ['Right, nothing to fix.', 'Correct. Not every line is a trap.', 'Spot on. That one was clean.'],
   cleanWrong: ['Trick question: it was fine.', 'That word was correct.', "Don't over-correct on the day."],

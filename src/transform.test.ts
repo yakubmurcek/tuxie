@@ -42,6 +42,7 @@ describe('marking', () => {
     ['kwt-13', "'s not old enough"],
     ['kwt-24', '’s said to be'],
     ['kwt-03', 'wish that I could come'],
+    ['kwt-20', 'when did you start to'],
   ])('%s: "%s" is not marked down for a contraction or a small word', (id, a) => expect(markAnswer(byId(id), a)).toBe(2))
   it('wants the key word unchanged, so a contraction of NOT breaks the rule', () =>
     expect(markAnswer(byId('kwt-05'), "we mustn't touch")).toBe(0))

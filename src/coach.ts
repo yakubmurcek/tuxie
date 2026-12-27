@@ -83,6 +83,9 @@ export function interludeAfter(args: {
   return null
 }
 
+/** The keys that close Tuxie's word between two sentences, like a tap does. */
+export const closesMoment = (key: string) => key === 'Enter' || key === ' ' || key === 'Escape'
+
 /** A nudge that points where to look, never at the answer. */
 export function hintFor(item: Item): string {
   return pick(`hint.${item.pattern}`, HINTS[item.pattern], item.id)
@@ -93,6 +96,6 @@ export function examLine(items: Item[], results: boolean[]): string {
   const caught = items.filter((it, i) => it.kind === 'error' && results[i]).length
   const errors = items.filter((it) => it.kind === 'error').length
   if (caught === 0) return 'Each slip you saw now, you know for the exam.'
-  if (caught === errors && errors > 1) return `Caught all ${caught} slips an examiner would mark.`
+  if (caught === errors && errors > 1) return `Caught ${caught === 2 ? 'both' : `all ${caught}`} slips an examiner would mark.`
   return `Caught ${caught} of ${errors} ${errors === 1 ? 'slip' : 'slips'} an examiner would mark.`
 }
