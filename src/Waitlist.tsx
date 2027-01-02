@@ -4,7 +4,7 @@ import { visitSource } from './track'
 import { Tuxie } from './Tuxie'
 
 /** Version of the notice shown next to the form; stored with each sign-up as proof of what they agreed to. */
-export const NOTICE_VERSION = '2027-01-02.4'
+export const NOTICE_VERSION = '2027-01-02.5'
 
 type State = 'idle' | 'sending' | 'done' | 'error'
 

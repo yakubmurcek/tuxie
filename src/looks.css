@@ -522,3 +522,8 @@ label.plan-row { align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .lk-reveal .report-open, .lk-reveal .report { position: relative; z-index: 5; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* When an app's own browser won't let go: the reminder's link, to open in a real one. */
+.remind-link { display: block; width: 100%; color: var(--muted); font-size: 14px; }
+.remind-link input { width: 100%; margin-top: 8px; padding: 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 14px; }
+.plan-row:has(.remind-link) { flex-wrap: wrap; }

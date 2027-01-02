@@ -11,7 +11,7 @@ import { Plan } from './Plan'
 import { BlindSpots, CountUp } from './Results'
 import { GUIDE_SIZE } from './RoundLook'
 import { ShareRound } from './ShareRound'
-import { SecretCard, TomorrowCard } from './Tomorrow'
+import { RemindTomorrow, SecretCard, TomorrowCard } from './Tomorrow'
 import type { Pose } from './Tuxie'
 import { Waitlist } from './Waitlist'
 
@@ -144,14 +144,18 @@ export function LookSummary({
             <button className="primary wide" onClick={() => onTopic(topic)}>
               Another 5: {PATTERN_NAMES[topic]}
             </button>
+            <RemindTomorrow progress={progress} />
             <button className="ghost wide" onClick={onAgain}>
               Mix all topics
             </button>
           </>
         ) : (
-          <button className="primary wide" onClick={onAgain}>
-            Another 5
-          </button>
+          <>
+            <button className="primary wide" onClick={onAgain}>
+              Another 5
+            </button>
+            <RemindTomorrow progress={progress} />
+          </>
         )}
         <SecretCard progress={progress} />
         <RuleNews items={items} progress={progress} />
