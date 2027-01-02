@@ -136,3 +136,20 @@ Five clean drafts were also left out, only because eight were needed.
 | relative-14 | Example "The team for that I play is top." | Example "The house in that he lives is old." | "Is top" was stiff and odd. |
 
 The rule name for `pv-turn` now includes "turn out", which phrasal-verb-15 tests.
+
+# 10 more for work
+
+Date: 2027-01-02. Work scenes had 5 B2 sentences, against 25 for friends. These bring work to 15. Eleven home sentences from the same batch follow in their own change. Written by one AI agent and judged by a fresh AI reader who did not write them: of 22 drafts for work and home, 11 kept, 10 changed, 1 dropped. A second fresh AI reader then judged the 10 changed ones: 8 kept, 2 changed. No human has read them yet. Level evidence comes from the checks above and EGP was not opened again. All 10 carry `b2: true`.
+
+| Id | Context | Sentence as shown | Rule tested | Level evidence | Verdict |
+|---|---|---|---|---|---|
+| past-vs-perfect-26 | Slack message | Good thing you saved a copy yesterday. We could lost the whole presentation! (could lost -> could have lost) | modal-perfect | EGP B2: could have + -ed, past possibility | Changed: the rule claimed the risk was yesterday, which the sentence doesn't say. |
+| past-vs-perfect-27 | Message to a colleague | I missed your call because I had left my phone in the meeting room. (clean) | past-perfect | EGP B2: past perfect after "because" | Keep. "I left" is also possible, which doesn't matter in a clean sentence. |
+| conditional-19 | Job interview | If I didn't spend 2019 in Spain, I wouldn't speak Spanish so well today. (didn't spend -> hadn't spent) | if-mixed | Mixed conditional: not listed in EGP; Handbook Part 4 | Keep. 2019 is over, so only the past perfect fits. |
+| passive-17 | Message to a colleague | We taught how to use the new system by a trainer from Oslo. (taught -> were taught) | was-told | EGP B2: passive with a wide range of two-object verbs | Changed: clearer reasons, and "by" added to `also` ("taught ... to a trainer"). |
+| relative-18 | Slack message | The colleague I share an office keeps singing all day. (office keeps -> office with keeps) | prep-which | EGP B2: relative clause ending in a preposition | Keep. |
+| relative-19 | Email to a team | All the boxes leaving in the corridor will be thrown away at noon. (leaving -> left) | reduced | Short relative with a past participle: no B2 entry found in EGP | Keep, level is a judgement. |
+| preposition-17 | Email to a client | Heavy rain prevented us to finish the roof on time. (to finish -> from finishing) | prep-verb | Handbook Part 1 (complementation); not a separate EGP entry | Changed: "prevented" added to `also` ("forced us to finish"). "Prevented us finishing" is right too and is not an option. |
+| preposition-18 | Email to a client | In spite the delays in March, we delivered everything before the deadline. (In spite the -> In spite of the) | despite | Handbook Part 2 (linkers); EGP B2: complex linkers | Keep. |
+| question-order-15 | Job interview | Not only we finished the project early, but we also saved money. (we finished -> did we finish) | never-have-i | EGP: inversion after "not only", listed at both B2 and C1 | Changed: "Not" and "only" added to `also`, because moving them repairs it. |
+| phrasal-verb-16 | Slack message | I've been away for two weeks, so I need to catch up on about 300 emails. (clean) | pv-three | EGP B2: verb + particle + preposition | Keep. |

@@ -374,5 +374,55 @@
     "context": "Email to a team",
     "sentence": "Anyone wanting a lift home after the match should message me before six.",
     "rule": "'Anyone wanting' is short for 'anyone who wants', so the -ing form is right."
+  },
+  {
+    "kind": "error",
+    "id": "relative-18",
+    "pattern": "relative",
+    "point": "prep-which",
+    "b2": true,
+    "context": "Slack message",
+    "wrong": "The colleague I share an office keeps singing all day.",
+    "correct": "The colleague I share an office with keeps singing all day.",
+    "error": "office keeps",
+    "fix": "office with keeps",
+    "distractors": [
+      "office together keeps",
+      "office who keeps"
+    ],
+    "why": [
+      "'Together' can't replace the preposition. You share an office with someone.",
+      "'Who' doesn't add the missing preposition: you share an office with someone."
+    ],
+    "rule": "You share an office with someone, and 'with' stays even when the person comes first.",
+    "example": {
+      "wrong": "The man I work is from Peru.",
+      "right": "The man I work with is from Peru."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "relative-19",
+    "pattern": "relative",
+    "point": "reduced",
+    "b2": true,
+    "context": "Email to a team",
+    "wrong": "All the boxes leaving in the corridor will be thrown away at noon.",
+    "correct": "All the boxes left in the corridor will be thrown away at noon.",
+    "error": "leaving",
+    "fix": "left",
+    "distractors": [
+      "are left",
+      "which left"
+    ],
+    "why": [
+      "'Are left' adds a second main verb. The main verb is 'will be thrown'.",
+      "'Which left' means the boxes went away by themselves."
+    ],
+    "rule": "Someone left the boxes there, so the short form is the past participle: boxes left in the corridor.",
+    "example": {
+      "wrong": "The cakes making by Ola are gone.",
+      "right": "The cakes made by Ola are gone."
+    }
   }
 ]

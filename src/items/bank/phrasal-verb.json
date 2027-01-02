@@ -331,5 +331,15 @@
       "wrong": "The test turned off to be easy.",
       "right": "The test turned out to be easy."
     }
+  },
+  {
+    "kind": "clean",
+    "id": "phrasal-verb-16",
+    "pattern": "phrasal-verb",
+    "point": "pv-three",
+    "b2": true,
+    "context": "Slack message",
+    "sentence": "I've been away for two weeks, so I need to catch up on about 300 emails.",
+    "rule": "'Catch up on' something means do what you missed, so 'on' is right."
   }
 ]
