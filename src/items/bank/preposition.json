@@ -359,5 +359,58 @@
       "wrong": "They accused him from cheating.",
       "right": "They accused him of cheating."
     }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-17",
+    "pattern": "preposition",
+    "point": "prep-verb",
+    "b2": true,
+    "context": "Email to a client",
+    "wrong": "Heavy rain prevented us to finish the roof on time.",
+    "correct": "Heavy rain prevented us from finishing the roof on time.",
+    "error": "to finish",
+    "fix": "from finishing",
+    "also": [
+      "prevented"
+    ],
+    "distractors": [
+      "from finish",
+      "of finishing"
+    ],
+    "why": [
+      "After a preposition, the verb takes -ing.",
+      "The preposition after 'prevent someone' is 'from', not 'of'."
+    ],
+    "rule": "'Prevent someone' goes with from + -ing: prevented us from finishing.",
+    "example": {
+      "wrong": "The noise prevented me to sleep.",
+      "right": "The noise prevented me from sleeping."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-18",
+    "pattern": "preposition",
+    "point": "despite",
+    "b2": true,
+    "context": "Email to a client",
+    "wrong": "In spite the delays in March, we delivered everything before the deadline.",
+    "correct": "In spite of the delays in March, we delivered everything before the deadline.",
+    "error": "In spite the",
+    "fix": "In spite of the",
+    "distractors": [
+      "Despite of the",
+      "Although the"
+    ],
+    "why": [
+      "'Despite' never takes 'of'. Only 'in spite' does.",
+      "'Although' needs a verb after it: although there were delays."
+    ],
+    "rule": "'In spite' always needs 'of' before a noun: in spite of the delays.",
+    "example": {
+      "wrong": "In spite the cold, we ate outside.",
+      "right": "In spite of the cold, we ate outside."
+    }
   }
 ]

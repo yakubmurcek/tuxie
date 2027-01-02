@@ -382,5 +382,75 @@
       "wrong": "If only I listened to you last week!",
       "right": "If only I had listened to you last week!"
     }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-19",
+    "pattern": "conditional",
+    "point": "if-mixed",
+    "b2": true,
+    "context": "Job interview",
+    "wrong": "If I didn't spend 2019 in Spain, I wouldn't speak Spanish so well today.",
+    "correct": "If I hadn't spent 2019 in Spain, I wouldn't speak Spanish so well today.",
+    "error": "didn't spend",
+    "fix": "hadn't spent",
+    "distractors": [
+      "haven't spent",
+      "wouldn't have spent"
+    ],
+    "why": [
+      "The present perfect can't imagine a different past. You need 'had'.",
+      "'Would have' belongs in the result, not after 'if' here."
+    ],
+    "rule": "2019 is over, so a different past needs had + past participle: if I hadn't spent.",
+    "example": {
+      "wrong": "If I didn't break my leg last month, I'd be skiing now.",
+      "right": "If I hadn't broken my leg last month, I'd be skiing now."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-20",
+    "pattern": "conditional",
+    "point": "unless",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "sentence": "I've left a spare key under the mat in case you get home before me.",
+    "rule": "After 'in case', the present simple talks about the future, so 'get' is right without 'will'."
+  },
+  {
+    "kind": "error",
+    "id": "conditional-21",
+    "pattern": "conditional",
+    "point": "wish",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "wrong": "If only we measured the sofa before we bought it! It doesn't fit through the door.",
+    "correct": "If only we had measured the sofa before we bought it! It doesn't fit through the door.",
+    "error": "measured",
+    "fix": "had measured",
+    "distractors": [
+      "would measure",
+      "have measured"
+    ],
+    "why": [
+      "'Would' after 'if only' is about now or the future, but you've already bought it.",
+      "After 'if only', a regret about the past needs 'had', not 'have'."
+    ],
+    "rule": "You already bought the sofa, so the regret is about the past: if only + had measured.",
+    "example": {
+      "wrong": "If only I brought an umbrella yesterday!",
+      "right": "If only I had brought an umbrella yesterday!"
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-22",
+    "pattern": "conditional",
+    "point": "if-mixed",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "sentence": "If you had told me you were cooking, I wouldn't be full of pizza now.",
+    "rule": "'Had told' imagines a different past and 'wouldn't be' gives the result now, so both are right."
   }
 ]

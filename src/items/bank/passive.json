@@ -364,5 +364,83 @@
       "wrong": "The room should have cleaned yesterday.",
       "right": "The room should have been cleaned yesterday."
     }
+  },
+  {
+    "kind": "error",
+    "id": "passive-17",
+    "pattern": "passive",
+    "point": "was-told",
+    "b2": true,
+    "context": "Message to a colleague",
+    "wrong": "We taught how to use the new system by a trainer from Oslo.",
+    "correct": "We were taught how to use the new system by a trainer from Oslo.",
+    "error": "taught",
+    "fix": "were taught",
+    "also": [
+      "by"
+    ],
+    "distractors": [
+      "have taught",
+      "were teaching"
+    ],
+    "why": [
+      "'Have taught' is active, so 'we' would be the teachers. The trainer did the teaching.",
+      "'Were teaching' is active too. After 'were' the passive needs 'taught'."
+    ],
+    "rule": "'By a trainer' shows who did the teaching, so 'we' need the passive: were taught.",
+    "example": {
+      "wrong": "I showed the building by a guide.",
+      "right": "I was shown the building by a guide."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-18",
+    "pattern": "passive",
+    "point": "have-done",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "wrong": "I had the lock replace this morning, so your old key won't work any more.",
+    "correct": "I had the lock replaced this morning, so your old key won't work any more.",
+    "error": "replace",
+    "fix": "replaced",
+    "distractors": [
+      "replacing",
+      "been replaced"
+    ],
+    "why": [
+      "'Replacing' would mean the lock was doing the replacing.",
+      "'Have something done' takes the past participle on its own, without 'been'."
+    ],
+    "rule": "Someone else did the job for you: had + the lock + past participle (replaced).",
+    "example": {
+      "wrong": "I had my hair cutting yesterday.",
+      "right": "I had my hair cut yesterday."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-19",
+    "pattern": "passive",
+    "point": "passive-be",
+    "b2": true,
+    "context": "Email to a landlord",
+    "wrong": "The boiler should have serviced in the autumn, but nobody came.",
+    "correct": "The boiler should have been serviced in the autumn, but nobody came.",
+    "error": "have serviced",
+    "fix": "have been serviced",
+    "distractors": [
+      "had been serviced",
+      "have being serviced"
+    ],
+    "why": [
+      "After 'should' the helper is always 'have', never 'had'.",
+      "After 'have' you need 'been', not 'being'."
+    ],
+    "rule": "A boiler can't service itself, so use the passive: should have been + past participle.",
+    "example": {
+      "wrong": "The bill should have paid on Monday.",
+      "right": "The bill should have been paid on Monday."
+    }
   }
 ]
