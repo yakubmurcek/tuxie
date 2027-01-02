@@ -272,7 +272,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .word:disabled { cursor: default; color: inherit; }
 .word.hit { background: var(--good-bg); color: var(--good); animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .word.miss { background: var(--bad-bg); color: var(--bad); text-decoration: underline wavy; text-underline-offset: 4px; animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.word.wrongtap { opacity: 0.45; text-decoration: line-through; }
+.word.wrongtap { opacity: 0.7; text-decoration: underline dotted; text-underline-offset: 4px; }
 
 .pills { display: flex; flex-direction: column; gap: 10px; }
 .pill {

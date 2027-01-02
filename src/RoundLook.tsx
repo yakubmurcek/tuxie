@@ -215,6 +215,11 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
           <div className={`lk-reveal ${phase.ok ? 'good' : 'bad'}`}>
             <span className="tag">{PATTERN_NAMES[item.pattern]}</span>
             <p className="lk-rule">{item.rule}</p>
+            {item.kind === 'clean' && !phase.ok && tapped !== null && (
+              <p className="yours">
+                You tapped <b>{words[tapped].replace(/[.,!?;:]+$/, '')}</b>. It's right as it is.
+              </p>
+            )}
             {item.kind === 'error' && phase.picked && <YourPick item={item} picked={phase.picked} foundIt={!!phase.foundIt} />}
             {item.kind === 'error' && (
               <div className="pair">

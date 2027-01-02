@@ -296,10 +296,14 @@ export function daysToExam(p: Progress, today = new Date()): number | null {
   return Math.round((utc(+m[1], +m[2] - 1, +m[3]) - utc(today.getFullYear(), today.getMonth(), today.getDate())) / 86_400_000)
 }
 
+/** Below this many tries a share in percent says more than we know. */
+export const FEW_TRIES = 3
+
 /** How one pattern shows on the blind-spot map: share right, a colour and a short label. */
 export function spotOf(s: PatternStat | undefined): { rate: number | null; tone: 'none' | 'bad' | 'mid' | 'good'; label: string } {
   if (!s || s.tries === 0) return { rate: null, tone: 'none', label: 'not tried' }
   const rate = s.right / s.tries
-  const tone = rate >= 0.8 ? 'good' : rate >= 0.5 ? 'mid' : 'bad'
+  // One or two tries are too few to call a topic weak.
+  const tone = rate >= 0.8 ? 'good' : rate >= 0.5 || s.tries < FEW_TRIES ? 'mid' : 'bad'
   return { rate, tone, label: `${s.right} of ${s.tries} right` }
 }

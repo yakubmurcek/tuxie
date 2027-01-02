@@ -226,7 +226,7 @@ main { gap: 16px; padding-top: 12px; }
 .rs-out .word.hit, .rs-out .word.miss { background: #fff; }
 .rs-out .word.hit { color: var(--good); }
 .rs-out .word.miss { color: var(--bad); text-decoration: underline wavy; text-underline-offset: 4px; }
-.rs-out .word.wrongtap { opacity: 0.6; text-decoration: line-through; }
+.rs-out .word.wrongtap { opacity: 0.8; text-decoration: underline dotted; text-underline-offset: 4px; }
 .rs-out .word:not(:disabled):active { background: rgba(255, 255, 255, 0.22); }
 @media (hover: hover) { .rs-out .word:not(:disabled):hover { background: rgba(255, 255, 255, 0.16); } }
 
@@ -272,7 +272,8 @@ main { gap: 16px; padding-top: 12px; }
 /* tapped and marked words, outside the phone's blue bubble */
 .rs-team .word.hit, .rs-mail .word.hit, .rs-said .word.hit { background: var(--good-bg); color: var(--good); }
 .rs-team .word.miss, .rs-mail .word.miss, .rs-said .word.miss { background: var(--bad-bg); color: var(--bad); text-decoration: underline wavy; text-underline-offset: 4px; }
-.rs .word.wrongtap { opacity: 0.45; text-decoration: line-through; }
+/* The tapped word is right as it is, so it is never crossed out. */
+.rs .word.wrongtap { opacity: 0.7; text-decoration: underline dotted; text-underline-offset: 4px; }
 
 /* ───────── Tuxie steps in between sentences ───────── */
 .lk-moment { position: fixed; inset: 0; z-index: 40; display: grid; place-items: end center; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade-in 0.2s ease-out both; cursor: pointer; }
@@ -387,6 +388,8 @@ main { gap: 16px; padding-top: 12px; }
 .lk-results .lk-review small { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; }
 
 .share p { margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+.share input { width: 100%; margin-top: 8px; padding: 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 14px; }
+.exam-short { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
 .share .ghost { display: flex; align-items: center; justify-content: center; gap: 8px; }
 
 /* ───────── Blind spots are buttons ───────── */

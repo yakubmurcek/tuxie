@@ -89,6 +89,8 @@ export function LookSummary({
   onExamDate: (date: string | undefined) => void
 }) {
   const score = results.filter(Boolean).length
+  // A round on one topic (a teacher's link, or a blind spot) goes on with that topic.
+  const topic = items.length > 1 && items.every((i) => i.pattern === items[0].pattern) ? items[0].pattern : null
   const best = results.reduce((acc, ok) => ({ run: ok ? acc.run + 1 : 0, max: Math.max(acc.max, ok ? acc.run + 1 : 0) }), { run: 0, max: 0 }).max
   const popped = score >= results.length - 1
   const pose: Pose = score === results.length ? 'cheer' : popped ? 'jump' : 'watch'
@@ -138,9 +140,20 @@ export function LookSummary({
           </Bubble>
           <Guide pose={pose} size={132} className="lk-guide" />
         </div>
-        <button className="primary wide" onClick={onAgain}>
-          Another 5
-        </button>
+        {topic ? (
+          <>
+            <button className="primary wide" onClick={() => onTopic(topic)}>
+              Another 5: {PATTERN_NAMES[topic]}
+            </button>
+            <button className="ghost wide" onClick={onAgain}>
+              Mix all topics
+            </button>
+          </>
+        ) : (
+          <button className="primary wide" onClick={onAgain}>
+            Another 5
+          </button>
+        )}
         <RuleNews items={items} results={results} progress={progress} />
         <ShareRound items={items} score={score} />
         <ConsentAsk />
