@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
  */
 const PATHS = {
   check: <path d="M5 12.5 10 17.5 19 7" />,
+  ticks: <path d="M1.5 12.5 6 17 15 7.5M11 16l1 1L21.5 7.5" />,
   cross: <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />,
   ok: (
     <>
@@ -29,12 +30,7 @@ const PATHS = {
       <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" />
     </>
   ),
-  crystal: (
-    <>
-      <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
-      <path d="m9.5 4.5 2.5 2.5 2.5-2.5M9.5 19.5l2.5-2.5 2.5 2.5" />
-    </>
-  ),
+  bolt: <path d="M13.5 2.5 5 13.5h5.5L9.5 21.5 19 10h-6z" fill="currentColor" />,
   smile: (
     <>
       <path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z" className="ic-tint" />
