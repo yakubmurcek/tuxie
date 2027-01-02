@@ -124,12 +124,13 @@ export function RichScene({ context, reply, children }: { context: string; reply
     )
 
   if (s.kind === 'spoken') {
-    const interview = /interview/i.test(context)
+    const teacher = /teacher/i.test(context)
+    const interview = teacher || /interview/i.test(context) // both sit at a desk by a window
     return (
       <div className={`rs rs-spoken ${interview ? 'interview' : 'shop'}`}>
         <div className="rs-room" aria-hidden>
           <Listener interview={interview} />
-          <span className="rs-plate">{interview ? 'Interviewer' : 'Shop assistant'}</span>
+          <span className="rs-plate">{teacher ? 'Teacher' : interview ? 'Interviewer' : 'Shop assistant'}</span>
         </div>
         <div className="rs-you">
           <div className="rs-said">{children}</div>
