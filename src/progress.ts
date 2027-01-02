@@ -209,10 +209,11 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
   // mistakes with at most two from one topic; no rule twice where the bank allows it.
   take(of('meaning'), 2, (i) => newPoint(i) && !count(i), newPoint)
   take(of('clean'), 1, newPoint)
+  // The harder sentence must fit a scene that still has room.
   // A topic the player hasn't met beats a harder sentence, or topics without B2 sentences would wait for ever.
   const stretch = of('error').filter((i) => i.b2 && ready.get(i.pattern) && !seen.has(i.id) && newPoint(i) && count(i) < maxPerPattern)
   const unmet = bank.some((i) => i.kind === 'error' && !i.b2 && !fixedIn.has(i.pattern) && !stretch.some((x) => x.pattern === i.pattern))
-  if (!unmet && must.filter((i) => i.kind === 'error').length < size - picked.length) take(stretch, 1, () => true)
+  if (!unmet && must.filter((i) => i.kind === 'error').length < size - picked.length) take(stretch.filter(roomy), 1, () => true)
   const newTopic = (i: Item) => !picked.some((x) => x.pattern === i.pattern)
   take(of('error'), size - picked.length, ...(mixed ? [newTopic] : []), (i) => (newPoint(i) || !mixed) && count(i) < maxPerPattern, (i) => count(i) < maxPerPattern)
 
