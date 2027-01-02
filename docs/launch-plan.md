@@ -15,8 +15,8 @@ Drafted 2026-12-16. Evidence: `docs/launch-channels.md` (sources), ai-brain `kno
 1. A trustworthy link (Beacon "trustworthy domain") with `?src=` tags per channel, so every visit is counted by source. Counting is live already.
 2. The success target is agreed (Beacon "success target"): 20 strangers who finish a round and come back on a later day, within 14 days.
 3. Every team browser is excluded on the domain strangers get: open it once with `?team=1` on Jakub's Mac Chrome, iPhone and hal3000, and in every agent browser profile. The flag is per domain, so a new custom domain needs this again.
-4. PostHog (EU, free plan, 1 project shared with KhaZix watch; filter Tuxie by host): cookieless tracking and session replay switched on 2026-12-17; replay kept 30 days, events 1 year (free plan); client IP not discarded project-wide because KhaZix uses geo. Key in `.env.production`; `npm run deploy` refuses a build without it.
-5. Recording is for players aged 16 or over (2027-01-02): the yes button reads "Sure, I'm 16+". 16 is the highest age any EU country can set for consenting alone (GDPR Art. 8; Czechia 15, law 110/2019 §7), so one line covers every country. It relies on the player's word, which the EU guidelines (EDPB 05/2020 ¶135) accept for low-risk uses only.
+4. PostHog (EU, free plan, 1 project shared with KhaZix watch; filter Tuxie by host): cookieless tracking switched on 2026-12-17; session replay removed from the app 2027-01-02, old recordings kept 30 days; events 1 year (free plan); client IP not discarded project-wide because KhaZix uses geo. Key in `.env.production`; `npm run deploy` refuses a build without it.
+5. The waitlist is for players aged 16 or over (2027-01-02). 16 is the highest age any EU country can set for consenting alone (GDPR Art. 8; Czechia 15, law 110/2019 §7), so one line covers every country. It relies on the player's word, which the EU guidelines (EDPB 05/2020 ¶135) accept for low-risk uses only.
 6. The offer text matches reality. The daily drill email is either built or no longer promised.
 
 ## Channels, in order of expected strangers per hour of Jakub's time

@@ -17,8 +17,10 @@ Planned (add to `answer` or new events when the redesign lands):
 - coach moments shown and skipped; waitlist form seen vs submitted; validation errors.
 - device class (phone / desktop) and viewport width bucket; app version.
 
-## Tier 2: PostHog EU, after one consent tap
-Built (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for everyone (no device storage), and after "Can I watch how you play?" → "Sure, I'm 16+", a device ID and session replay with inputs masked; Stop withdraws it. Team browsers and dev builds never load it. Details: `public/privacy.html`.
+## Tier 2: PostHog EU, cookieless
+Built (`src/posthog.ts`): cookieless PostHog for everyone, no device storage, no recordings. Team browsers and dev builds never load it. Details: `public/privacy.html`.
+
+Recordings and the question before them were removed on 2027-01-02 (Jakub): the anonymous numbers show whether strangers finish and come back, and the question made a bad first impression. Session replay needs a yes first, so bringing it back means bringing the question back: revert the PR that removed it. Worth it if many players quit at one spot and the numbers can't say why.
 
 ## Never
 - IPs, raw user agents, emails in events, fingerprinting, ad pixels; any device storage for measurement without the consent tap.

@@ -1,4 +1,3 @@
-import { ConsentAsk } from './ConsentAsk'
 import { useEffect } from 'react'
 import { closesMoment, examLine, type Interlude } from './coach'
 import { Bubble, Guide } from './Guide'
@@ -156,7 +155,6 @@ export function LookSummary({
         )}
         <RuleNews items={items} results={results} progress={progress} />
         <ShareRound items={items} score={score} />
-        <ConsentAsk />
       </section>
       <BlindSpots progress={progress} onTopic={onTopic} />
       <ExamCard progress={progress} onStart={onExam} />
