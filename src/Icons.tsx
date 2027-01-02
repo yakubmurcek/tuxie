@@ -45,6 +45,13 @@ const PATHS = {
   arrow: <path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" />,
   share: <path d="M12 15V4M7.5 8 12 3.5 16.5 8M5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-5.5" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  lock: (
+    <>
+      <rect className="ic-tint" x="5" y="10.5" width="14" height="10" rx="3" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+    </>
+  ),
+  again: <path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4.5 4.5v4h4" />,
   more: <path d="M6 12h.01M12 12h.01M18 12h.01" />,
 } satisfies Record<string, ReactNode>
 

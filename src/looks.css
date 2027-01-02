@@ -446,6 +446,15 @@ label.plan-row { align-items: center; }
 .mn-side span { display: block; font-size: 15px; line-height: 1.4; color: var(--muted); }
 
 /* What the round changed: rules put right, rules coming back. */
+.secret h2, .tomorrow h2 { margin: 0; font-size: 22px; font-weight: 900; }
+.secret p, .tomorrow p { margin: 0; line-height: 1.45; }
+.secret .tag { background: color-mix(in srgb, var(--brand) 12%, #fff); color: var(--brand); padding: 4px 10px; }
+.secret small { color: var(--muted); font-size: 13px; }
+.secret a { color: var(--brand); font-weight: 700; }
+.tomorrow p { display: flex; gap: 10px; }
+.tomorrow p b { display: block; }
+.tomorrow .ic { color: var(--brand); margin-top: 2px; }
+.hero-rules { display: block; margin-top: 8px; }
 .lk-news { display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 0 0 1.5px var(--line); }
 .lk-news p { margin: 0; font-size: 15px; line-height: 1.45; }
 .lk-news b, .lk-news span { display: block; }
