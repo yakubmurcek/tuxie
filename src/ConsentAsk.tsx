@@ -37,7 +37,7 @@ export function ConsentAsk() {
         <>
           <p>
             <b>Can I watch how you play?</b> I'd record your screen while you play here (never your name or email) to pick
-            better sentences. Only if you're 16 or older. <a href="/privacy.html">Details</a>
+            better sentences. Only if you're 16 or older. <a href="/privacy.html#recording">Details</a>
           </p>
           <div className="consent-btns">
             <button className="ghost" onClick={() => pick('yes')}>
