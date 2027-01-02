@@ -412,5 +412,29 @@
       "wrong": "In spite the cold, we ate outside.",
       "right": "In spite of the cold, we ate outside."
     }
+  },
+  {
+    "kind": "error",
+    "id": "preposition-19",
+    "pattern": "preposition",
+    "point": "prep-adjective",
+    "context": "Message to a classmate",
+    "wrong": "I'm terrible in drawing, so can you do the pictures for our poster?",
+    "correct": "I'm terrible at drawing, so can you do the pictures for our poster?",
+    "error": "terrible in",
+    "fix": "terrible at",
+    "distractors": [
+      "terrible on",
+      "terrible to"
+    ],
+    "why": [
+      "A skill takes 'at', not 'on'.",
+      "'Terrible to' is about how you treat someone, like 'terrible to my sister'."
+    ],
+    "rule": "Good, bad and terrible take 'at' when you talk about a skill.",
+    "example": {
+      "wrong": "My brother is really good in chess.",
+      "right": "My brother is really good at chess."
+    }
   }
 ]

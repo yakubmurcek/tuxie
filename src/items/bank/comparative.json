@@ -319,5 +319,29 @@
       "wrong": "I have the same bag like you.",
       "right": "I have the same bag as you."
     }
+  },
+  {
+    "kind": "error",
+    "id": "comparative-16",
+    "pattern": "comparative",
+    "point": "than-as",
+    "context": "Message to the class chat",
+    "wrong": "This year's exam was much harder as last year's.",
+    "correct": "This year's exam was much harder than last year's.",
+    "error": "harder as",
+    "fix": "harder than",
+    "distractors": [
+      "harder that",
+      "hard than"
+    ],
+    "why": [
+      "'That' doesn't compare things; the word is 'than'.",
+      "Before 'than' you need the comparative form: harder, not hard."
+    ],
+    "rule": "After a comparative like 'harder', use 'than'.",
+    "example": {
+      "wrong": "My sister is older as me.",
+      "right": "My sister is older than me."
+    }
   }
 ]

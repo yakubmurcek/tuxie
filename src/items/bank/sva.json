@@ -454,5 +454,32 @@
       "wrong": "Tom and Ana works here.",
       "right": "Tom and Ana work here."
     }
+  },
+  {
+    "kind": "error",
+    "id": "sva-22",
+    "pattern": "sva",
+    "point": "sva-one",
+    "context": "Message to the class chat",
+    "wrong": "Everyone in our class have to give a short talk next week.",
+    "correct": "Everyone in our class has to give a short talk next week.",
+    "error": "have",
+    "fix": "has",
+    "also": [
+      "Everyone"
+    ],
+    "distractors": [
+      "are having",
+      "having"
+    ],
+    "why": [
+      "'Everyone' takes a singular verb, so 'are' doesn't fit.",
+      "An -ing form can't be the main verb on its own."
+    ],
+    "rule": "'Everyone' means many people but takes a singular verb: has.",
+    "example": {
+      "wrong": "Everyone want to go home early.",
+      "right": "Everyone wants to go home early."
+    }
   }
 ]

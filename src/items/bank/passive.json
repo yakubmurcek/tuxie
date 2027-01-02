@@ -442,5 +442,29 @@
       "wrong": "The bill should have paid on Monday.",
       "right": "The bill should have been paid on Monday."
     }
+  },
+  {
+    "kind": "error",
+    "id": "passive-20",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Message to the class chat",
+    "wrong": "Our maths lesson was move to room 12 this morning.",
+    "correct": "Our maths lesson was moved to room 12 this morning.",
+    "error": "was move",
+    "fix": "was moved",
+    "distractors": [
+      "were moved",
+      "has move"
+    ],
+    "why": [
+      "It's one lesson, so it takes 'was', not 'were'.",
+      "After 'has' you need the past participle, 'moved', not 'move'."
+    ],
+    "rule": "Somebody moved the lesson, so it's passive: was + past participle.",
+    "example": {
+      "wrong": "The window was broke last night.",
+      "right": "The window was broken last night."
+    }
   }
 ]
