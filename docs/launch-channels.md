@@ -405,3 +405,32 @@ Searches and commands run:
 | https://isls.zcu.cz/kontakt | Named coordinator, email, subject contacts | 2026-12-16 | Yes |
 | curl to https://www.britishcouncil.cz/... (3 URLs) | No response (HTTP 000) | 2026-12-16 | Blocked |
 | https://www.poradte.cz/skola/15882-zkousky-fce.html and https://www.modrykonik.sk/forum/studium-skoly-a-vysoke-skoly/jazykova-skuska/ | Seen in search results only, not opened | 2026-12-16 | Partly (summary) |
+
+## 7. Beyond Facebook and Reddit, 2027-01-02
+
+All pages were read through WebFetch, which returns a summary of the page and sometimes a stored copy. Nothing was posted or joined.
+
+**Result:** the best new lead is @firstcertificatebcn, because it is alive and its followers have exactly this exam. No source gave current B2 First candidate numbers by country.
+
+| URL | What it showed | Useful |
+|---|---|---|
+| https://t.me/s/firstcertificatebcn | About 8,230 subscribers, English, daily quizzes, posts mention 2027. Settled posts: about 570 to 830 views, 210 to 295 voters. Older posts had 1.84K to 2.57K views. Only its own links | Yes, first move |
+| https://getb2first.com/about/ and /contact | Run by Marcel Solé and Matthew Fisher, who sell a B2 First course. Contact form, no email shown | Yes |
+| https://t.me/s/eltresources | 3.64K subscribers, English teachers; recommends tools, sells materials priced in UZS, takes ads (copy of 2026-10-10) | Maybe |
+| https://t.me/s/aee_edu and its telemetr.io page | 4,336 subscribers, last post 2026-12-31, mostly C1 and C2 | No, level too high |
+| https://aptisbot.es/en/cambridge/ | Competitor: Telegram bot for B2 First and C1 with AI feedback | Yes, competitor |
+| https://www.helpforenglish.cz/forum | General section 3 hours old, exam section 11 months, teachers' section about a year | Maybe |
+| https://www.e-ang.pl/forum/ | Exam section silent since May 2023 | No |
+| https://discord.com/invite/maturalni-com-917756511277699152 | 94,754 members, Polish school exams; rules not visible | Later |
+| https://discord.com/invite/EuKqkyygCr | "Tu Matura", about 95 members (copy of 2026-12-26) | No |
+| https://discord.com/servers/english-363985050578190336 | 1,054,459 members; names IELTS and TOEFL, not Cambridge (October 2026 copy) | No |
+| https://ogarnijangielski.pl/matura-rozszerzona | Polish extended English: 184,653 takers in 2025, includes key word transformations, next on 2027-05-07 | Yes, later segment |
+| https://aptisacademia.com/blog/b2-obligatorio-universidad-certificado | Spain: B2 required by some universities, no national law, many accepted exams | Yes |
+| https://www.vlec.es/blog/primer-millon-examenes-first-espana/ | About one million First certificates in Spain from 1975 to 2017 | Partly, old |
+| https://www.tes.com/author-academy/growing-your-tes-shop/resource-file-types-and-including-external-links-faqs | Links in resources may not promote commercial or personal gain | No |
+| https://www.producthunt.com/products/cambridge-b2-tests-2026/launches | A B2 First practice app, launched 2026-01-04, 6 points | No |
+| https://kseacademy.com/en/cambridge/b2-first-fce/use-of-english/part-4/ | Luis Porras Wadley's site, own exercises and book, contact form | Maybe, competitor |
+| https://eslmaterials.org/blog/cambridge-english-reddit-exam/ | Names time pressure as the main Use of English complaint | Partly |
+| disboard.org, gradestatistics.cambridgeenglish.org | Could not be read | Blocked |
+
+Seen in search results only: Forocoches threads on failing the First, itch.io language-game tags, Wordwall's community page.
