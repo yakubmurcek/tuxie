@@ -7,7 +7,8 @@ main { gap: 16px; padding-top: 12px; }
 
 /* ───────── Layout: progress, the scene filling the middle, Tuxie and the controls at the bottom ───────── */
 .lk-round { position: relative; display: flex; flex-direction: column; min-height: calc(100dvh - 52px - env(safe-area-inset-bottom)); }
-.lk-round > .meta { margin-bottom: 24px; }
+/* as tall as the combo, so the screen doesn't jump when that appears */
+.lk-round > .meta { min-height: 32px; margin-bottom: 8px; }
 /* free height is shared out evenly: above the scene and above the answer controls */
 .lk-table { position: relative; }
 .lk-card { position: relative; z-index: 2; rotate: -1.5deg; transform-origin: 50% 100%; animation: card-in 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
@@ -133,17 +134,18 @@ main { gap: 16px; padding-top: 12px; }
 /* ───────── Words and options ───────── */
 .rs .sentence { margin: 0; display: flex; flex-wrap: wrap; gap: 0; font-size: 23px; line-height: 1.3; }
 .rs .word { min-height: 44px; padding: 4px 3px; margin: -4px 0; border-radius: 10px; transition: transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.15s, box-shadow 0.15s; }
+.rs .sentence .word.hit, .rs .sentence .word.miss { border-block: 4px solid transparent; padding-block: 0; background-clip: padding-box; border-radius: 12px; }
 .word.hit, .word.miss { animation: wobble 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
 @keyframes wobble { 0% { transform: scale(1); } 30% { transform: translateY(-6px) rotate(-6deg) scale(1.15); } 60% { transform: rotate(4deg) scale(1.05); } 100% { transform: none; } }
 .pills { gap: 12px; }
 
 /* The fix lands: wrong word knocked up out of the line, right word drops in. */
 .rs .lk-fixed { display: block; line-height: 1.5; }
-.knock-slot { position: relative; display: inline-block; padding-top: 0.8em; }
+.knock-slot { position: relative; display: inline-block; padding-top: 0.95em; }
 .knock {
   position: absolute;
   left: 50%;
-  top: -0.1em;
+  top: 0.12em;
   translate: -50% 0;
   rotate: -8deg;
   font-size: 0.62em;
@@ -171,6 +173,7 @@ main { gap: 16px; padding-top: 12px; }
 
 /* ───────── Reveal panel ───────── */
 .lk-reveal { display: flex; flex-direction: column; gap: 12px; animation: rise 0.4s 0.1s ease-out both; }
+.lk-reveal p { margin: 0; line-height: 1.45; }
 .lk-reveal .tag { background: #fff; box-shadow: 0 0 0 1.5px var(--line); }
 .lk-reveal.good .tag { color: var(--good); }
 .lk-reveal.bad .tag { color: var(--bad); }
@@ -182,10 +185,10 @@ main { gap: 16px; padding-top: 12px; }
 .lk-stamp {
   position: absolute;
   z-index: 6;
-  right: 12px;
-  top: -16px;
-  width: 52px;
-  height: 52px;
+  right: 16px;
+  bottom: -24px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -249,7 +252,8 @@ main { gap: 16px; padding-top: 12px; }
 
 /* email being written */
 .rs-mail { border-radius: 18px; }
-.rs-mail-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--card-2); color: var(--muted); font-size: 13px; font-weight: 700; border-bottom: 1.5px solid var(--line); }
+/* centred, clear of Tuxie's flippers on either corner */
+.rs-mail-bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; background: var(--card-2); color: var(--muted); font-size: 13px; font-weight: 700; border-bottom: 1.5px solid var(--line); }
 .rs-field { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1.5px solid var(--line); font-size: 14px; }
 .rs-field > span:first-child { width: 56px; color: var(--muted); font-size: 13px; }
 .rs-mail-body { padding: 16px 13px 20px; }
@@ -257,7 +261,7 @@ main { gap: 16px; padding-top: 12px; }
 /* an answer said across an interview desk or a shop counter */
 .rs-spoken { border-radius: 18px; }
 .rs-room { position: relative; height: 104px; background: color-mix(in srgb, var(--brand) 9%, #fff); border-bottom: 1.5px solid var(--line); }
-.rs-listener { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rs-listener { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ill-line { stroke: var(--ink); stroke-width: 2.2; }
 .ill-tint { fill: color-mix(in srgb, var(--brand) 18%, #fff); }
 .ill-paper { fill: #fff; }
@@ -276,13 +280,19 @@ main { gap: 16px; padding-top: 12px; }
 .rs .word.wrongtap { opacity: 0.7; text-decoration: underline dotted; text-underline-offset: 4px; }
 
 /* ───────── Tuxie steps in between sentences ───────── */
-.lk-moment { position: fixed; inset: 0; z-index: 40; display: grid; place-items: end center; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade-in 0.2s ease-out both; cursor: pointer; }
+.lk-moment { position: fixed; inset: 0; z-index: 40; display: grid; place-items: end center; background: color-mix(in srgb, var(--bg) 93%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade-in 0.2s ease-out both; cursor: pointer; }
 .lk-moment-inner { width: min(100%, 480px); padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .lk-moment-kicker { font-family: var(--display); font-weight: 900; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--brand); padding: 4px 12px; border-radius: 99px; }
 .kind-halfway .lk-moment-kicker { font-size: 28px; letter-spacing: 0.02em; text-transform: none; padding: 4px 20px; border-radius: 16px; }
 .lk-moment-row { display: flex; align-items: flex-end; gap: 8px; width: 100%; }
 .lk-moment-row .lk-bubble { flex: 1 1 auto; margin-bottom: 70px; font-size: 20px; }
 .lk-moment-guide .guide-body.in { animation: g-slide-in 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+/* on the narrowest phones a smaller Tuxie leaves his words some width */
+@media (max-width: 350px) {
+  .lk-moment-guide .tuxie { width: 116px; height: auto; }
+  .lk-moment-row .lk-bubble { margin-bottom: 52px; font-size: 18px; }
+  .lk-sum .lk-guide .tuxie { width: 104px; height: auto; }
+}
 .lk-moment-go { width: 100%; }
 .lk-moment-skip { font-size: 13px; font-weight: 700; color: var(--muted); }
 @keyframes g-slide-in { from { transform: translateX(110vw) rotate(12deg); } 70% { transform: translateX(-12px) rotate(-4deg); } }
@@ -290,7 +300,8 @@ main { gap: 16px; padding-top: 12px; }
 
 /* ───────── Summary: a score card with Tuxie tucked behind its corner ───────── */
 .lk-sum { display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
-.lk-sum-card { position: relative; z-index: 2; background: #fff; border-radius: 28px; padding: 20px 20px 24px; rotate: -1.5deg; box-shadow: 0 0 0 1.5px var(--line), 0 22px 30px -16px rgba(11, 60, 120, 0.35); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 16px; animation: card-in 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+/* tilted less than a scene: it is taller, and opened lines would swing its corners to the screen edge */
+.lk-sum-card { position: relative; z-index: 2; background: #fff; border-radius: 28px; padding: 20px 20px 24px; rotate: -0.75deg; box-shadow: 0 0 0 1.5px var(--line), 0 22px 30px -16px rgba(11, 60, 120, 0.35); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 16px; animation: card-in 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
 .lk-sum .lk-coach { margin: 0; padding: 0; }
 .lk-sum .lk-coach .guide-body { z-index: 3; }
 .lk-sum .lk-coach .lk-bubble { margin-bottom: 44px; }
@@ -304,8 +315,8 @@ main { gap: 16px; padding-top: 12px; }
 .lk-res-mark .ic { stroke-width: 3; }
 .lk-results li.ok .lk-res-mark { background: var(--good); }
 .lk-results li.no .lk-res-mark { background: var(--bad); }
-.lk-results b { font-size: 15px; }
-.lk-b2 { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--bg-2); color: var(--ink); font-size: 12px; white-space: nowrap; }
+.lk-results summary b { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 15px; }
+.lk-b2 { padding: 2px 8px; border-radius: 999px; background: var(--bg-2); color: var(--ink); font-size: 12px; white-space: nowrap; }
 .lk-results small { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 600; }
 .week { background: #fff; box-shadow: 0 0 0 1.5px var(--line); }
 
@@ -317,9 +328,7 @@ main { gap: 16px; padding-top: 12px; }
 .lk-rule { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
 
 /* ───────── Combo: right answers in a row, next to the progress bar ───────── */
-.lk-round > .meta { position: relative; }
-.lk-round > .meta .combo { position: absolute; right: 0; top: 24px; z-index: 4; }
-.combo { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px 4px 8px; border-radius: 99px; font-family: var(--display); font-weight: 900; font-size: 17px; color: var(--brand); background: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 22%, transparent); animation: combo-pop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+.combo { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px 4px 8px; border-radius: 99px; white-space: nowrap; font-family: var(--display); font-weight: 900; font-size: 17px; color: var(--brand); background: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 22%, transparent); animation: combo-pop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1) both; }
 .combo.hot { background: var(--brand); color: #fff; box-shadow: none; }
 .combo.broke { background: var(--bad-bg); color: var(--bad); box-shadow: 0 0 0 2px var(--bad); animation: combo-crack 0.5s ease-in-out both; }
 @keyframes combo-pop { 0% { transform: scale(0.5); } 60% { transform: scale(1.3) rotate(-6deg); } 100% { transform: none; } }
@@ -334,18 +343,22 @@ main { gap: 16px; padding-top: 12px; }
 /* the reveal needs the room: the scene drops its status rows, gaps tighten */
 .step-reveal .rs-receipt, .step-reveal .rs-status { display: none; }
 .step-reveal .rs-phone-head { padding-top: 12px; }
+/* room under the last line for the stamp on the corner */
+.step-reveal:not(.mn) .rs-you-tag { display: none; }
+.step-reveal:not(.mn) :is(.rs-you, .rs-msg, .rs-mail-body) { padding-bottom: 28px; }
 /* so do three options on a phone with the browser bars showing */
 @media (max-height: 740px) {
   .step-fix .rs-receipt, .step-fix .rs-status { display: none; }
   .step-fix .rs-phone-head { padding-top: 12px; }
-  .step-fix .lk-coach, .step-fix .lk-actions { padding-top: 8px; }
+  .step-fix .rs-day { display: none; }
+  .step-fix .rs-thread { padding-bottom: 16px; }
+  .step-fix .pills { gap: 8px; }
+  .step-fix .pill { min-height: 52px; padding-block: 10px; }
+  .step-fix .lk-coach { padding-top: 8px; }
 }
 .step-fix .pills { scroll-margin-bottom: 12px; }
 .step-reveal .lk-coach { padding-top: 8px; }
-.step-reveal .lk-actions { padding-top: 8px; }
-.lk-reveal .pair { padding: 10px 14px; gap: 4px; }
-/* Tuxie stands at the top right when he cheers, so the stamp moves to the bottom corner */
-.side-right .lk-stamp { top: auto; bottom: -14px; right: 16px; rotate: 12deg; }
+.lk-reveal .pair { padding: 12px 14px; gap: 8px; }
 
 /* ───────── First visit: what this is, in the free space above Tuxie ───────── */
 .lk-intro { margin: 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
@@ -380,11 +393,12 @@ button.spot:active { scale: 0.97; }
 .spots-all { min-height: 48px; padding: 10px; font-size: 16px; }
 
 /* ───────── Plan: exam date, weekly goal, reminder ───────── */
+.plan .spots-head { align-items: center; }
 .plan h2, .exam-card h2 { margin: 0; font-size: 22px; font-weight: 900; }
 .plan small { color: var(--muted); font-size: 13px; }
 .plan-row { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
-label.plan-row { align-items: center; }
-.plan-row span { font-weight: 700; font-size: 15px; }
+label.plan-row { align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.plan-row span { font-weight: 700; font-size: 15px; white-space: nowrap; }
 .plan-row label { display: flex; flex-direction: column; gap: 8px; }
 .plan-row input, .plan-row select { font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); min-height: 48px; padding: 8px 12px; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
 .plan-row .ghost { min-height: 48px; padding: 8px 16px; font-size: 16px; }
@@ -401,10 +415,12 @@ label.plan-row { align-items: center; }
 .exam-count { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; }
 .exam-q p { margin: 0; }
 .exam-lead { font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1.35; }
-.exam-key { color: var(--muted); font-size: 14px; }
-.exam-key b { display: inline-block; margin-left: 4px; padding: 4px 12px; border-radius: 10px; background: var(--brand); color: #fff; font-size: 16px; letter-spacing: 0.06em; }
+.exam-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: 14px; }
+.exam-key b { padding: 4px 12px; border-radius: 10px; background: var(--brand); color: #fff; font-size: 16px; letter-spacing: 0.06em; }
 .exam-gap { font-size: 19px; font-weight: 600; line-height: 1.7; }
-.exam-gap input { font: inherit; font-weight: 800; width: 100%; min-height: 52px; padding: 8px 14px; border: 2px solid var(--brand); border-radius: 14px; background: #fff; color: var(--ink); }
+.exam-gap input { display: block; margin: 6px 0; font: inherit; font-weight: 800; width: 100%; min-height: 52px; padding: 8px 14px; border: 2px solid var(--brand); border-radius: 14px; background: #fff; color: var(--ink); }
+/* five words fit on the narrowest phones */
+@media (max-width: 350px) { .exam-gap input { font-size: 17px; padding-inline: 10px; } }
 .exam-gap input::placeholder { color: var(--muted); font-weight: 500; }
 .exam-answer { color: var(--good); background: var(--good-bg); border-radius: 8px; padding: 2px 8px; }
 .exam-rules { margin: 0; display: flex; justify-content: center; gap: 16px; color: var(--muted); font-size: 14px; font-weight: 700; }
@@ -415,13 +431,14 @@ label.plan-row { align-items: center; }
 .exam-result .yours { margin: 0; }
 .exam-result .primary { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .exam-done { align-items: center; text-align: center; }
+.exam-done .lk-score { margin-block: 8px; line-height: 0.9; }
 .exam-done .tag { align-self: center; }
 .share .ic { color: var(--brand); }
 .foot { text-align: center; color: var(--muted); font-size: 13px; }
 .foot a { color: var(--brand); font-weight: 700; }
 
 /* ───────── "What did you just say?": pick a message, get the reply it really earns ───────── */
-.mn-goal { border-radius: 22px; background: #fff; padding: 20px 20px 24px; }
+.mn-goal { border-radius: 22px; background: #fff; padding: 28px 20px 24px; }
 .mn-goal small { display: block; color: var(--muted); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
 .mn-goal p { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1.35; }
 .mn-pills .pill { font-size: 18px; line-height: 1.3; text-align: left; }
@@ -455,6 +472,15 @@ label.plan-row { align-items: center; }
 .tomorrow p b { display: block; }
 .tomorrow .ic { color: var(--brand); margin-top: 2px; }
 .hero-rules { display: block; margin-top: 8px; }
+/* The day's tip takes the top, so the rest of the start screen makes room: Tuxie moves onto the tip. */
+.secret-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.secret-head .tag { align-self: center; }
+.secret { gap: 8px; }
+.secret + .hero { padding-top: 8px; gap: 12px; }
+.secret + .hero h1 { font-size: 36px; }
+.secret + .hero .hero-art, .secret + .hero .steps { display: none; }
+.hero-go { --under: calc(14px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 5; display: grid; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under) + 4px); background: var(--bg); }
+.hero-go .primary { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .lk-news { display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 0 0 1.5px var(--line); }
 .lk-news p { margin: 0; font-size: 15px; line-height: 1.45; }
 .lk-news b, .lk-news span { display: block; }
@@ -467,6 +493,8 @@ label.plan-row { align-items: center; }
 /* Next stays in reach while a long explanation scrolls behind it.
    Its bar is filled down to the screen edge, so no half line of text shows around or under the button. */
 .lk-next { --under: calc(12px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 4; display: grid; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: var(--bg); }
+/* text fades out behind a docked button instead of being cut through a line */
+.lk-next::before, .hero-go::before { content: ''; position: absolute; inset: auto 0 100%; height: 20px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .lk-reveal .report-open, .lk-reveal .report { position: relative; z-index: 5; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
