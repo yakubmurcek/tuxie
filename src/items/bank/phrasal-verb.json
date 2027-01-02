@@ -341,5 +341,30 @@
     "context": "Slack message",
     "sentence": "I've been away for two weeks, so I need to catch up on about 300 emails.",
     "rule": "'Catch up on' something means do what you missed, so 'on' is right."
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-17",
+    "pattern": "phrasal-verb",
+    "point": "pv-three",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "wrong": "I don't know how you put up to that dripping tap all night.",
+    "correct": "I don't know how you put up with that dripping tap all night.",
+    "error": "to",
+    "fix": "with",
+    "distractors": [
+      "for",
+      "from"
+    ],
+    "why": [
+      "'Put up for' is used in phrases like 'put up for sale', not for accepting something annoying.",
+      "'Put up' never goes with 'from' when it means accept something annoying."
+    ],
+    "rule": "'Put up with' something means accept it although it annoys you.",
+    "example": {
+      "wrong": "I can't put up to this heat.",
+      "right": "I can't put up with this heat."
+    }
   }
 ]
