@@ -18,7 +18,7 @@ Planned (add to `answer` or new events when the redesign lands):
 - device class (phone / desktop) and viewport width bucket; app version.
 
 ## Tier 2: PostHog EU, after one consent tap
-Built (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for everyone (no device storage), and after "Can I watch how you play?" → yes, a device ID and session replay with inputs masked; Stop withdraws it. Team browsers and dev builds never load it. Details: `public/privacy.html`.
+Built (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for everyone (no device storage), and after "Can I watch how you play?" → "Sure, I'm 16+", a device ID and session replay with inputs masked; Stop withdraws it. Team browsers and dev builds never load it. Details: `public/privacy.html`.
 
 ## Never
 - IPs, raw user agents, emails in events, fingerprinting, ad pixels; any device storage for measurement without the consent tap.

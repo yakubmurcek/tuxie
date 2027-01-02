@@ -179,7 +179,7 @@ Expect most posts to do little. A post with no answers is a normal result, not a
 
 ## Watch out for
 
-- **Under 15s:** Czech law wants a parent's OK for the recordings we ask about after a round. B2 students are mostly older, so post only where secondary teachers and adults are. Don't offer it to lower-school classes yet.
+- **Under 15s:** Czech law wants a parent's OK before they agree to recordings, so the yes button is for players aged 16 or over. B2 students are mostly older, so post only where secondary teachers and adults are. Don't offer it to lower-school classes yet.
 - **A teacher says a sentence is wrong:** thank them, fix it the same day, reply with the fix. That earns more trust than the post did.
 - **Facebook hides your post:** don't repost. Message the group's admin and ask.
 

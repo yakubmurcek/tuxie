@@ -5,7 +5,8 @@ import { Tuxie } from './Tuxie'
 
 /**
  * The one consent question, asked once after a finished round, below "Another 5" so it never stands between
- * the player and the next round. A yes turns on session replay and links rounds across days (src/posthog.ts).
+ * the player and the next round. Only players aged 16 or over can say yes, and the yes button says so, which keeps
+ * it one tap; nobody is asked for a birthday and a no never says why. A yes turns on session replay and links rounds across days (src/posthog.ts).
  */
 export function ConsentAsk() {
   const [answer, setAnswer] = useState(loadConsent)
@@ -36,11 +37,11 @@ export function ConsentAsk() {
         <>
           <p>
             <b>Can I watch how you play?</b> I'd record your screen while you play here (never your name or email) to pick
-            better sentences. <a href="/privacy.html">Details</a>
+            better sentences. Only if you're 16 or older. <a href="/privacy.html">Details</a>
           </p>
           <div className="consent-btns">
             <button className="ghost" onClick={() => pick('yes')}>
-              Sure
+              Sure, I'm 16+
             </button>
             <button className="ghost quiet" onClick={() => pick('no')}>
               No thanks
