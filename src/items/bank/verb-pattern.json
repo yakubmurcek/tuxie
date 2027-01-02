@@ -586,33 +586,5 @@
       "wrong": "I ended up to buy both.",
       "right": "I ended up buying both."
     }
-  },
-  {
-    "kind": "error",
-    "id": "verb-pattern-28",
-    "pattern": "verb-pattern",
-    "point": "no-point",
-    "b2": true,
-    "context": "Message to a neighbour",
-    "wrong": "We had trouble to get the wardrobe up the stairs, so it's still in the hall.",
-    "correct": "We had trouble getting the wardrobe up the stairs, so it's still in the hall.",
-    "error": "to get",
-    "fix": "getting",
-    "also": [
-      "trouble"
-    ],
-    "distractors": [
-      "get",
-      "for getting"
-    ],
-    "why": [
-      "After 'have trouble' the verb needs -ing, not the base form.",
-      "'Have trouble' takes -ing straight after it, without 'for'."
-    ],
-    "rule": "'Have trouble' is followed by -ing: we had trouble getting it up the stairs.",
-    "example": {
-      "wrong": "I had trouble to find your house.",
-      "right": "I had trouble finding your house."
-    }
   }
 ]

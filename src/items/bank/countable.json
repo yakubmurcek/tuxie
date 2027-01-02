@@ -480,33 +480,5 @@
     "context": "Message to a group chat",
     "sentence": "There was hardly any food left by the time we got to the party.",
     "rule": "'Hardly any' means 'almost no', so the verb stays positive: 'there was' is right."
-  },
-  {
-    "kind": "error",
-    "id": "countable-24",
-    "pattern": "countable",
-    "point": "none-of",
-    "b2": true,
-    "context": "Email to a landlord",
-    "wrong": "Neither of the bathroom taps doesn't work, and the heating is off again.",
-    "correct": "Neither of the bathroom taps works, and the heating is off again.",
-    "error": "doesn't work",
-    "fix": "works",
-    "also": [
-      "Neither"
-    ],
-    "distractors": [
-      "isn't working",
-      "don't work"
-    ],
-    "why": [
-      "'Isn't' is a second 'not'. 'Neither' is already negative.",
-      "'Don't' is a second 'not'. 'Neither' is already negative."
-    ],
-    "rule": "'Neither' already means 'not one and not the other', so the verb stays positive: works.",
-    "example": {
-      "wrong": "Neither of my keys doesn't fit.",
-      "right": "Neither of my keys fits."
-    }
   }
 ]

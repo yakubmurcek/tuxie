@@ -553,7 +553,7 @@
       "could have lose"
     ],
     "why": [
-      "After 'could' the helper stays 'have', never 'had'.",
+      "After 'could' use the base form 'have', never 'had'.",
       "After 'could have' you need the past participle: lost."
     ],
     "rule": "It was possible but it didn't happen: could have + past participle (lost).",
@@ -571,30 +571,5 @@
     "context": "Message to a colleague",
     "sentence": "I missed your call because I had left my phone in the meeting room.",
     "rule": "Leaving the phone came before missing the call, so 'had left' is right."
-  },
-  {
-    "kind": "error",
-    "id": "past-vs-perfect-28",
-    "pattern": "past-vs-perfect",
-    "point": "past-perfect",
-    "b2": true,
-    "context": "Text to a flatmate",
-    "wrong": "The kitchen was freezing yesterday morning because someone has left the window open all night.",
-    "correct": "The kitchen was freezing yesterday morning because someone had left the window open all night.",
-    "error": "has left",
-    "fix": "had left",
-    "distractors": [
-      "has been leaving",
-      "was left"
-    ],
-    "why": [
-      "This is still a present perfect form. The cold kitchen is already in the past.",
-      "'Was left' is passive, but 'someone' is the person who did it."
-    ],
-    "rule": "Someone left the window open before the kitchen got cold, so go one step further back: had left.",
-    "example": {
-      "wrong": "I was tired because I have slept badly.",
-      "right": "I was tired because I had slept badly."
-    }
   }
 ]
