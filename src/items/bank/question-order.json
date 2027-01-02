@@ -327,5 +327,30 @@
       "wrong": "Not only she sings, but she also dances.",
       "right": "Not only does she sing, but she also dances."
     }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-16",
+    "pattern": "question-order",
+    "point": "indirect",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "wrong": "The plumber wanted to know when had we last cleaned the pipes.",
+    "correct": "The plumber wanted to know when we had last cleaned the pipes.",
+    "error": "had we last",
+    "fix": "we had last",
+    "distractors": [
+      "did we last",
+      "have we last"
+    ],
+    "why": [
+      "'Did we' is still question order, and 'did' can't go with 'cleaned'.",
+      "'Have we' is still question order."
+    ],
+    "rule": "After 'wanted to know', it's no longer a direct question, so the subject comes first: we had.",
+    "example": {
+      "wrong": "She asked where had I put it.",
+      "right": "She asked where I had put it."
+    }
   }
 ]
