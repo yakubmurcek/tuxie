@@ -2,15 +2,16 @@
 
 Written 2026-12-23. Replaces the channel order in `launch-plan.md`; its research is in `launch-channels.md`.
 
-> **Simplified on 2027-01-02: one post, then react.** This replaces the dated steps below; they stay as a store of texts and research.
+> **Simplified on 2027-01-02: one message, one post, then react.** This replaces the dated steps below; they stay as a store of texts and research.
 >
+> 0. **First, one message** to the two teachers behind the Telegram channel [@firstcertificatebcn](https://t.me/s/firstcertificatebcn) (about 8,200 B2 First followers), with `?src=tg-getb2first`, after the phone check. Text and limits: [the plan](https://claude.ai/artifact/XychGBWXpqM68KSAT8bs7u). Don't wait for their reply before step 1.
 > 1. **One post without a link** in Učitelé angličtiny: teachers with FCE students who want to try Tuxie name a topic in the comments. Asking for the link is the demand test.
 > 2. **Each teacher who asks gets one link** to their topic (`?topic=…&src=cz-ucitele`), after the phone check in Messenger.
 > 3. **Only if nobody asks:** the same post in Lektoři angličtiny, then paid testers or one Google Search test of at most 1,000 Kč.
 >
 > - **Demand:** 3 or more teachers ask within 3 days of the post being visible. **No demand from teachers:** nobody asks in either group. A post that was never approved tests nothing.
 > - **The count starts the day after the first link goes out.** 5 January is the planned day; if the first link goes out later, move `TUXIE_LAUNCH`. `npm run readout` also shows the answers to "Useful for your exam?".
-> - **Who it's for:** people aged 16+ in Czechia with a B2 First exam this spring, reached through their teachers. C1 Advanced waits: every sentence we have is written for B2 First.
+> - **Who it's for:** people aged 16+ preparing for B2 First now, in any country; Czech students come through their teachers. C1 Advanced waits: every sentence we have is written for B2 First.
 
 **Goal:** 10 strangers who come back on a later day, by **Sunday 17 January 2027**.
 **Your time:** about 10 minutes on each marked day, 9 days in all. Nothing costs money.
