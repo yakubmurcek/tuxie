@@ -424,5 +424,30 @@
       "wrong": "The cakes making by Ola are gone.",
       "right": "The cakes made by Ola are gone."
     }
+  },
+  {
+    "kind": "error",
+    "id": "relative-20",
+    "pattern": "relative",
+    "point": "reduced",
+    "b2": true,
+    "context": "Message to a neighbour",
+    "wrong": "There's a parcel addressing to you in our hall. Come and get it any time.",
+    "correct": "There's a parcel addressed to you in our hall. Come and get it any time.",
+    "error": "addressing",
+    "fix": "addressed",
+    "distractors": [
+      "is addressed",
+      "addresses"
+    ],
+    "why": [
+      "'There's a parcel' already has its verb, so a second 'is' doesn't fit.",
+      "'Addresses' would make the parcel do the writing."
+    ],
+    "rule": "Someone addressed the parcel to you, so use the past participle: a parcel addressed to you.",
+    "example": {
+      "wrong": "I found a letter writing in French.",
+      "right": "I found a letter written in French."
+    }
   }
 ]

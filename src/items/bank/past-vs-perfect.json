@@ -571,5 +571,30 @@
     "context": "Message to a colleague",
     "sentence": "I missed your call because I had left my phone in the meeting room.",
     "rule": "Leaving the phone came before missing the call, so 'had left' is right."
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-28",
+    "pattern": "past-vs-perfect",
+    "point": "past-perfect",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "wrong": "The kitchen was freezing yesterday morning because someone has left the window open all night.",
+    "correct": "The kitchen was freezing yesterday morning because someone had left the window open all night.",
+    "error": "has left",
+    "fix": "had left",
+    "distractors": [
+      "had leave",
+      "was left"
+    ],
+    "why": [
+      "After 'had' you need the past participle: left.",
+      "'Was left' is passive, but 'someone' is the person who did it."
+    ],
+    "rule": "Someone left the window open before the kitchen got cold, so go one step further back: had left.",
+    "example": {
+      "wrong": "I was tired because I have slept badly.",
+      "right": "I was tired because I had slept badly."
+    }
   }
 ]
