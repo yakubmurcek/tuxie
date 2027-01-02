@@ -272,7 +272,6 @@ const showAll = (el: HTMLElement | null) => el?.scrollIntoView({ block: 'nearest
 /** Progress through the round, and the run of right answers. `ok` is null until this sentence is answered. */
 export function Hud({ index, total, streak, ok }: { index: number; total: number; streak: number; ok: boolean | null }) {
   const combo = ok === null ? streak : ok ? streak + 1 : 0
-  const broke = ok === false
   return (
     <div className="meta lk-hud">
       <span className="dots" aria-label={`Sentence ${index + 1} of ${total}`}>
@@ -280,16 +279,16 @@ export function Hud({ index, total, streak, ok }: { index: number; total: number
           <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
         ))}
       </span>
-      {(combo >= 2 || (broke && streak >= 2)) && <Combo n={combo} broke={broke} />}
+      {combo >= 2 && <Combo n={combo} />}
     </div>
   )
 }
 
-/** Right answers in a row, shown next to the progress bar; it pops on a hit and cracks on a miss. */
-function Combo({ n, broke }: { n: number; broke: boolean }) {
+/** Right answers in a row, shown next to the progress bar; it pops on a hit and goes on a miss. */
+function Combo({ n }: { n: number }) {
   return (
-    <span className={`combo ${broke ? 'broke' : ''} ${n >= 2 ? 'hot' : ''}`} aria-label={`${n} in a row`} key={n}>
-      <Icon name="crystal" size={22} />
+    <span className="combo hot" aria-label={`${n} in a row`} key={n}>
+      <Icon name="bolt" size={20} />
       <b>×{n}</b>
     </span>
   )

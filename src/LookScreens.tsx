@@ -105,7 +105,7 @@ export function LookSummary({
           </p>
           {best > 0 && (
             <p className="combo hot lk-best">
-              <Icon name="crystal" size={18} /> Best run <b>×{best}</b>
+              <Icon name="bolt" size={18} /> Best run <b>×{best}</b>
             </p>
           )}
           {friendScore !== null && (
