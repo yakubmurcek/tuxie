@@ -350,6 +350,10 @@ main { gap: 16px; padding-top: 12px; }
 @media (max-height: 740px) {
   .step-fix .rs-receipt, .step-fix .rs-status { display: none; }
   .step-fix .rs-phone-head { padding-top: 12px; }
+  .step-fix .rs-day { display: none; }
+  .step-fix .rs-thread { padding-bottom: 16px; }
+  .step-fix .pills { gap: 8px; }
+  .step-fix .pill { min-height: 52px; padding-block: 10px; }
   .step-fix .lk-coach { padding-top: 8px; }
 }
 .step-fix .pills { scroll-margin-bottom: 12px; }
