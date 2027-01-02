@@ -64,7 +64,9 @@ export default function App() {
   // Phones keep a tab open for days: coming back to it tomorrow must show tomorrow.
   useEffect(() => {
     const onShow = () => {
-      if (document.visibilityState === 'visible' && isOld(screen, progress)) setScreen({ name: 'home' })
+      if (document.visibilityState !== 'visible' || !isOld(screen, progress)) return
+      scrollTo(0, 0) // the tip that opened is at the top
+      setScreen({ name: 'home' })
     }
     document.addEventListener('visibilitychange', onShow)
     return () => document.removeEventListener('visibilitychange', onShow)
