@@ -15,8 +15,7 @@ export function ExamCard({ progress, onStart }: { progress: Progress; onStart: (
       <span className="tag">Use of English · Part 4</span>
       <h2>Key word transformations</h2>
       <p>
-        Type the answer, like in the real paper. {PER_SET} questions, {PER_SET * MARKS_EACH} marks.
-        {done && ` So far: ${done.marks} of ${done.outOf} marks.`}
+        {done ? `${done.marks} of ${done.outOf} marks so far.` : `${PER_SET} questions, ${PER_SET * MARKS_EACH} marks.`}
       </p>
       <button className="ghost" onClick={onStart}>
         {done ? `Next ${PER_SET} questions` : 'Try Part 4'}

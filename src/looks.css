@@ -22,7 +22,7 @@ main { gap: 16px; padding-top: 12px; }
 /* Tuxie peeks over the scene's top edge: the scene hides him from the scarf down, his flippers
    rest on its edge (a second layer in front), and his beak lines up with the bubble's tail.
    Free height collects above him, so Tuxie, scene and controls sit together at the bottom. */
-.lk-coach { position: relative; display: flex; align-items: flex-end; gap: 8px; margin-bottom: -46px; padding-top: 16px; }
+.lk-coach { position: relative; display: flex; align-items: flex-end; gap: 8px; margin-bottom: -29px; padding-top: 16px; }
 /* spare height: two parts above Tuxie, one part (at most 56px) between the scene and the buttons */
 .lk-gap { flex: 2 1 0; }
 .lk-gap.low { flex: 1 1 0; max-height: 56px; }
@@ -31,7 +31,7 @@ main { gap: 16px; padding-top: 12px; }
 .side-left .lk-coach .lk-guide { margin: 0 0 0 8px; }
 .lk-coach .guide-body { z-index: 1; }
 .guide .guide-body.guide-front { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.lk-coach .lk-bubble { flex: 1 1 auto; margin-bottom: 54px; }
+.lk-coach .lk-bubble { flex: 1 1 auto; margin-bottom: 36px; }
 /* popped out: he jumps in front of the scene to cheer */
 .popped .lk-coach .guide-body { z-index: 3; }
 
@@ -66,8 +66,6 @@ main { gap: 16px; padding-top: 12px; }
 .is-wrong .lk-coach .bubble { color: var(--bad); }
 .hinting .bubble { box-shadow: 0 0 0 2.5px var(--brand), 0 10px 24px -14px rgba(11, 110, 180, 0.5); }
 @keyframes bubble-in { from { opacity: 0; transform: scale(0.85); } }
-.bubble-react { display: block; }
-.bubble-rule { display: block; margin-top: 4px; font-family: 'Inter Variable', Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--muted); }
 
 /* ───────── Tuxie the guide: six poses, each with its own entrance and exit ───────── */
 .guide { position: relative; flex: none; width: fit-content; }
@@ -145,7 +143,7 @@ main { gap: 16px; padding-top: 12px; }
 .knock {
   position: absolute;
   left: 50%;
-  top: 0.12em;
+  top: 0.25em;
   translate: -50% 0;
   rotate: -8deg;
   font-size: 0.62em;
@@ -177,11 +175,8 @@ main { gap: 16px; padding-top: 12px; }
 .lk-reveal .tag { background: #fff; box-shadow: 0 0 0 1.5px var(--line); }
 .lk-reveal.good .tag { color: var(--good); }
 .lk-reveal.bad .tag { color: var(--bad); }
-.lk-reveal .pair { background: #fff; box-shadow: 0 0 0 1.5px var(--line); padding: 12px 16px; border-radius: 16px; gap: 8px; }
 .lk-reveal .yours { margin: 0; font-size: 15px; color: var(--muted); }
 .lk-reveal .yours s { color: var(--bad); font-weight: 700; }
-.pair i { color: #fff; }
-.pair i .ic { stroke-width: 3.4; }
 .lk-stamp {
   position: absolute;
   z-index: 6;
@@ -285,13 +280,11 @@ main { gap: 16px; padding-top: 12px; }
 .lk-moment-kicker { font-family: var(--display); font-weight: 900; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--brand); padding: 4px 12px; border-radius: 99px; }
 .kind-halfway .lk-moment-kicker { font-size: 28px; letter-spacing: 0.02em; text-transform: none; padding: 4px 20px; border-radius: 16px; }
 .lk-moment-row { display: flex; align-items: flex-end; gap: 8px; width: 100%; }
-.lk-moment-row .lk-bubble { flex: 1 1 auto; margin-bottom: 70px; font-size: 20px; }
+.lk-moment-row .lk-bubble { flex: 1 1 auto; margin-bottom: 44px; font-size: 20px; }
 .lk-moment-guide .guide-body.in { animation: g-slide-in 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
 /* on the narrowest phones a smaller Tuxie leaves his words some width */
 @media (max-width: 350px) {
-  .lk-moment-guide .tuxie { width: 116px; height: auto; }
-  .lk-moment-row .lk-bubble { margin-bottom: 52px; font-size: 18px; }
-  .lk-sum .lk-guide .tuxie { width: 104px; height: auto; }
+  .lk-moment-row .lk-bubble { font-size: 18px; }
 }
 .lk-moment-go { width: 100%; }
 .lk-moment-skip { font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -304,7 +297,7 @@ main { gap: 16px; padding-top: 12px; }
 .lk-sum-card { position: relative; z-index: 2; background: #fff; border-radius: 28px; padding: 20px 20px 24px; rotate: -0.75deg; box-shadow: 0 0 0 1.5px var(--line), 0 22px 30px -16px rgba(11, 60, 120, 0.35); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 16px; animation: card-in 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
 .lk-sum .lk-coach { margin: 0; padding: 0; }
 .lk-sum .lk-coach .guide-body { z-index: 3; }
-.lk-sum .lk-coach .lk-bubble { margin-bottom: 44px; }
+.lk-sum .lk-coach .lk-bubble { margin-bottom: 24px; }
 .lk-score { margin: 0; font-family: var(--display); font-weight: 900; line-height: 0.9; display: flex; align-items: baseline; letter-spacing: -0.05em; font-size: 104px; }
 .lk-score .count { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 2px; }
 .lk-score > span:last-child { color: var(--muted); font-size: 40px; letter-spacing: 0; }
@@ -341,7 +334,17 @@ main { gap: 16px; padding-top: 12px; }
 @keyframes card-out { to { transform: translate(-120%, -20px) rotate(-18deg); opacity: 0.5; } }
 
 /* the reveal needs the room: the scene drops its status rows, gaps tighten */
-.step-reveal .rs-receipt, .step-reveal .rs-status { display: none; }
+.step-reveal :is(.rs-receipt, .rs-status, .rs-day, .rs-field, .rs-channel-head) { display: none; }
+.step-reveal .lk-fixed { line-height: 1.4; }
+.step-reveal .lk-reveal { gap: 8px; }
+.lk-reveal .lk-next { margin-top: 4px; }
+/* the smallest phones: smaller words instead of more scrolling */
+@media (max-width: 350px) {
+  .rs .sentence { font-size: 20px; }
+  .rs .word { min-height: 40px; }
+  .lk-rule { font-size: 16px; }
+}
+.step-reveal .lk-actions { padding-top: 12px; }
 .step-reveal .rs-phone-head { padding-top: 12px; }
 /* room under the last line for the stamp on the corner */
 .step-reveal:not(.mn) .rs-you-tag { display: none; }
@@ -358,14 +361,13 @@ main { gap: 16px; padding-top: 12px; }
 }
 .step-fix .pills { scroll-margin-bottom: 12px; }
 .step-reveal .lk-coach { padding-top: 8px; }
-.lk-reveal .pair { padding: 12px 14px; gap: 8px; }
 
 /* ───────── First visit: what this is, in the free space above Tuxie ───────── */
 .lk-intro { margin: 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .lk-intro b { display: block; color: var(--ink); font-family: var(--display); font-size: 18px; font-weight: 900; }
 
 /* ───────── Summary: review each sentence ───────── */
-.lk-res-hint, .lk-friend { grid-column: 1 / -1; margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.lk-friend { grid-column: 1 / -1; margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .lk-friend { color: var(--ink); font-size: 16px; }
 .lk-results li { display: block; }
 .lk-results summary { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; border-radius: 12px; }
@@ -454,13 +456,14 @@ label.plan-row { align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .rs-typing i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes typing { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-5px); opacity: 1; } }
 .mn-both { display: flex; flex-direction: column; gap: 8px; }
-.mn-side { display: block; width: 100%; min-height: 44px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 0; border-radius: 16px; padding: 12px 14px; box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; }
+.mn-side { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 0; border-radius: 16px; padding: 8px 14px; box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; }
 .mn-side[aria-pressed='true'] { box-shadow: 0 0 0 2.5px var(--brand); }
 .mn-side:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 60%, transparent); outline-offset: 3px; }
-.mn-side small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
-.mn-side small .ic { color: var(--good); stroke-width: 3.4; }
-.mn-side b { display: block; font-size: 16px; line-height: 1.35; }
-.mn-side span { display: block; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.mn-side .ic { color: var(--brand); }
+.mn-side b { display: block; color: var(--ink); font-size: 16px; line-height: 1.35; }
+.mn-side b .ic { color: var(--good); stroke-width: 3.4; }
+.mn-text { font-size: 15px; line-height: 1.35; color: var(--muted); }
+.step-reveal.mn .rs-thread { padding-bottom: 16px; }
 
 /* What the round changed: rules put right, rules coming back. */
 .secret h2, .tomorrow h2 { margin: 0; font-size: 22px; font-weight: 900; }
@@ -471,14 +474,13 @@ label.plan-row { align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .tomorrow p { display: flex; gap: 10px; }
 .tomorrow p b { display: block; }
 .tomorrow .ic { color: var(--brand); margin-top: 2px; }
-.hero-rules { display: block; margin-top: 8px; }
 /* The day's tip takes the top, so the rest of the start screen makes room: Tuxie moves onto the tip. */
 .secret-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .secret-head .tag { align-self: center; }
 .secret { gap: 8px; }
 .secret + .hero { padding-top: 8px; gap: 12px; }
 .secret + .hero h1 { font-size: 36px; }
-.secret + .hero .hero-art, .secret + .hero .steps { display: none; }
+.secret + .hero .hero-art { display: none; }
 .hero-go { --under: calc(14px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 5; display: grid; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under) + 4px); background: var(--bg); }
 .hero-go .primary { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .lk-news { display: flex; flex-direction: column; gap: 12px; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 0 0 1.5px var(--line); }
@@ -494,7 +496,7 @@ label.plan-row { align-items: center; flex-wrap: wrap; gap: 8px 12px; }
    Its bar is filled down to the screen edge, so no half line of text shows around or under the button. */
 .lk-next { --under: calc(12px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 4; display: grid; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: var(--bg); }
 /* text fades out behind a docked button instead of being cut through a line */
-.lk-next::before, .hero-go::before { content: ''; position: absolute; inset: auto 0 100%; height: 20px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.lk-next::before, .hero-go::before { content: ''; position: absolute; inset: auto 0 100%; height: 12px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .lk-reveal .report-open, .lk-reveal .report { position: relative; z-index: 5; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

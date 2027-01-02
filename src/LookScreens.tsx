@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { closesMoment, examLine, type Interlude } from './coach'
+import { closesMoment, type Interlude } from './coach'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import { ExamCard } from './Exam'
@@ -9,6 +9,7 @@ import { lineFor, summaryMoment } from './lines'
 import { PATTERN_NAMES, type Progress } from './progress'
 import { Plan } from './Plan'
 import { BlindSpots, CountUp } from './Results'
+import { GUIDE_SIZE } from './RoundLook'
 import { ShareRound } from './ShareRound'
 import { SecretCard, TomorrowCard } from './Tomorrow'
 import type { Pose } from './Tuxie'
@@ -53,7 +54,7 @@ export function CoachMoment({ moment, onClose }: { moment: Interlude; onClose: (
           <Bubble say={moment.text} className="lk-bubble">
             {moment.text}
           </Bubble>
-          <Guide pose={MOMENT_POSE[moment.kind]} size={150} className="lk-moment-guide" />
+          <Guide pose={MOMENT_POSE[moment.kind]} size={108} className="lk-moment-guide" />
         </div>
         {moment.kind === 'slump' ? (
           <button className="primary lk-moment-go" autoFocus onClick={onClose}>
@@ -112,7 +113,6 @@ export function LookSummary({
               Your friend got <b>{friendScore}/{results.length}</b> on these.
             </p>
           )}
-          <p className="lk-res-hint">Tap a line to see the sentence and its rule.</p>
           <ol className="lk-results">
             {items.map((it, i) => (
               <li key={it.id} className={results[i] ? 'ok' : 'no'} style={{ '--n': i } as React.CSSProperties}>
@@ -135,10 +135,9 @@ export function LookSummary({
         </div>
         <div className="lk-coach talk">
           <Bubble say="summary" className="lk-bubble">
-            <b className="bubble-react">{lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join())}</b>
-            <span className="bubble-rule">{examLine(items, results)}</span>
+            {lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join())}
           </Bubble>
-          <Guide pose={pose} size={132} className="lk-guide" />
+          <Guide pose={pose} size={GUIDE_SIZE} className="lk-guide" />
         </div>
         {topic ? (
           <>

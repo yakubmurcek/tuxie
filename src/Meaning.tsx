@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
-import { POINTS } from './items/points'
 import type { MeaningItem } from './items/types'
 import { lineFor } from './lines'
 import { reducedMotion } from './look'
 import { Report } from './Report'
-import { focusStill, Hud, Intro, LEAVE_MS } from './RoundLook'
+import { focusStill, GUIDE_SIZE, Hud, Intro, LEAVE_MS } from './RoundLook'
 import { RichScene } from './Scene'
 import { clearStep, loadStep, saveStep } from './session'
 import { trackAnswer } from './track'
@@ -94,7 +93,7 @@ export function MeaningRound({ item, firstEver, again, index, total, streak, pau
             {line}
           </Bubble>
         )}
-        <Guide pose={answered ? (ok ? 'cheer' : 'wince') : 'watch'} size={132} className="lk-guide" peek />
+        <Guide pose={answered ? (ok ? 'cheer' : 'wince') : 'watch'} size={GUIDE_SIZE} className="lk-guide" peek />
       </div>
 
       <div className="lk-table">
@@ -127,16 +126,16 @@ export function MeaningRound({ item, firstEver, again, index, total, streak, pau
         )}
         {picked && answered && (
           <div className={`lk-reveal ${ok ? 'good' : 'bad'}`}>
-            <span className="tag">{POINTS[item.point]}</span>
             <div className="mn-both" role="group" aria-label="See each message and its reply">
               {[picked, picked === 'right' ? ('other' as const) : ('right' as const)].map((side) => (
                 <button key={side} className={`mn-side ${side}`} aria-pressed={shown === side} onClick={() => setShown(side)}>
-                  <small>
-                    {side === picked ? 'You sent' : shown === side ? 'The other one' : 'Tap to see the other reply'}
-                    {side === 'right' && <Icon name="check" size={14} label="says what you meant" />}
-                  </small>
-                  <b>{item[side].text}</b>
-                  <span>{item[side].means}</span>
+                  <span className="mn-text">
+                    <b>
+                      {side === 'right' && <Icon name="check" size={16} label="says what you meant:" />} {item[side].text}
+                    </b>
+                    {item[side].means}
+                  </span>
+                  {shown !== side && <Icon name="arrow" size={18} label="see this reply" />}
                 </button>
               ))}
             </div>

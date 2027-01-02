@@ -4,7 +4,6 @@ import { interludeAfter, type Interlude } from './coach'
 import { ExamCard, ExamSet } from './Exam'
 import type { Item, PatternId } from './items/types'
 import { BANK } from './items/bank'
-import { POINTS } from './items/points'
 import { isNewLink, parseLink } from './links'
 import { CoachMoment, LookSummary } from './LookScreens'
 import { MeaningRound } from './Meaning'
@@ -31,7 +30,7 @@ import { RoundLook } from './RoundLook'
 import { track } from './track'
 import { clearSteps, loadScreen, saveScreen, type Screen } from './session'
 import { MARKS_EACH, pickSet } from './transform'
-import { rules, SecretCard, TomorrowCard } from './Tomorrow'
+import { missedRules, SecretCard, TomorrowCard } from './Tomorrow'
 import { Tuxie } from './Tuxie'
 
 const LINK = parseLink(location.search, BANK)
@@ -216,7 +215,8 @@ export default function App() {
   const days = daysToExam(progress)
   const counting = days !== null && days > 0
   const back = dueRepeats(BANK, progress)
-  const backLine = `${rules(back.length)} you missed ${back.length === 1 ? 'is' : 'are'} back.`
+  const backLine = `${missedRules(back.length)} ${back.length === 1 ? 'is' : 'are'} back.`
+  const newHere = progress.rounds === 0
   return (
     <main>
       <Header />
@@ -226,32 +226,29 @@ export default function App() {
           <Tuxie mood="happy" size={120} />
         </div>
         <h1 className="ph-mask">{counting ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : back.length ? backLine : 'Fewer slips on exam day.'}</h1>
-        {back.length > 0 ? (
-          <p>
-            {counting && `${backLine} `}Got {back.length === 1 ? 'it' : 'them'} now? 5 sentences, about 90 seconds.
-            <b className="hero-rules">{back.map((i) => POINTS[i.point]).join('\u00a0· ')}</b>
-          </p>
-        ) : (
-          <p>5 real-world sentences. See what your English really says, and fix the slips examiners mark down. About 90 seconds.</p>
+        <p>{newHere ? '5 sentences, 90 seconds. Fix the slips examiners mark down.' : counting && back.length ? backLine : '5 sentences, 90 seconds.'}</p>
+        {newHere && (
+          <>
+            <Demo />
+            <ol className="steps" aria-label="How it works">
+              <li>
+                <b>1</b> Send
+              </li>
+              <li>
+                <b>2</b> Fix
+              </li>
+              <li>
+                <b>3</b> Learn
+              </li>
+            </ol>
+          </>
         )}
-        {progress.rounds === 0 && <Demo />}
-        <ol className="steps" aria-label="How it works">
-          <li>
-            <b>1</b> Send
-          </li>
-          <li>
-            <b>2</b> Fix
-          </li>
-          <li>
-            <b>3</b> Learn
-          </li>
-        </ol>
         <div className="hero-go">
           <button className="primary wide" onClick={start}>
-            <Icon name="play" size={18} /> {progress.rounds ? 'Next round' : 'Start'}
+            <Icon name="play" size={18} /> {newHere ? 'Start' : 'Next round'}
           </button>
         </div>
-        <small>For Cambridge B2 First candidates · free · no account</small>
+        {newHere && <small>For Cambridge B2 First candidates · free · no account</small>}
       </section>
       <ExamCard progress={progress} onStart={startExam} />
       {progress.rounds > 0 && <BlindSpots progress={progress} onTopic={startTopic} />}
