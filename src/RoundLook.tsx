@@ -15,6 +15,8 @@ import { useRound } from './useRound'
 
 const CONFETTI = Array.from({ length: 14 }, (_, i) => i)
 export const LEAVE_MS = 360
+/** Small enough that the sentence, the rule and the button fit one phone screen. */
+export const GUIDE_SIZE = 84
 
 interface Props {
   item: ErrorItem | CleanItem
@@ -149,7 +151,7 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
         <Bubble say={`${item.id}.${say}`} className="lk-bubble">
           {line}
         </Bubble>
-        <Guide pose={pose} size={132} className="lk-guide" peek={!out} />
+        <Guide pose={pose} size={GUIDE_SIZE} className="lk-guide" peek={!out} />
       </div>
 
       <div className="lk-table">
@@ -221,22 +223,6 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
               </p>
             )}
             {item.kind === 'error' && phase.picked && <YourPick item={item} picked={phase.picked} foundIt={!!phase.foundIt} />}
-            {item.kind === 'error' && (
-              <div className="pair">
-                <p className="pair-wrong">
-                  <i>
-                    <Icon name="cross" size={12} label="wrong" />
-                  </i>
-                  {item.example.wrong}
-                </p>
-                <p className="pair-right">
-                  <i>
-                    <Icon name="check" size={12} label="right" />
-                  </i>
-                  {item.example.right}
-                </p>
-              </div>
-            )}
             <div className="lk-next">
               <button className="primary" onClick={next} ref={focusStill}>
                 {index === total - 1 ? 'See my round' : 'Next'}

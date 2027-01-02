@@ -49,7 +49,7 @@ export function Plan({ progress, onExamDate }: { progress: Progress; onExamDate:
           Remind me
         </button>
       </div>
-      <small>Adds a reminder to your own calendar{ahead ? ' until your exam' : ` for ${DEFAULT_DAYS} days`}. No email needed.</small>
+      <small>In your own calendar, {ahead ? 'until your exam' : `for ${DEFAULT_DAYS} days`}.</small>
     </section>
   )
 }

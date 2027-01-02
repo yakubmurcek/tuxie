@@ -1,11 +1,10 @@
 import { Icon } from './Icons'
 import { BANK } from './items/bank'
-import { POINTS } from './items/points'
 import { dueRepeats, type Progress } from './progress'
 import { secretToday, secretTomorrow, tomorrow } from './secrets'
 import { Tuxie } from './Tuxie'
 
-export const rules = (n: number) => `${n} ${n === 1 ? 'rule' : 'rules'}`
+export const missedRules = (n: number) => `${n} missed ${n === 1 ? 'rule' : 'rules'}`
 
 /** Today's secret exam tip, open: the thing that was promised yesterday. */
 export function SecretCard({ progress }: { progress: Progress }) {
@@ -20,7 +19,6 @@ export function SecretCard({ progress }: { progress: Progress }) {
       <h2>{secret.title}</h2>
       <p>{secret.text}</p>
       <small>
-        Source:{' '}
         <a href={secret.url} target="_blank" rel="noreferrer">
           {secret.source}
         </a>
@@ -41,8 +39,7 @@ export function TomorrowCard({ progress }: { progress: Progress }) {
         <p>
           <Icon name="again" size={20} />
           <span>
-            <b>{rules(back.length)} you missed {back.length === 1 ? 'comes' : 'come'} back</b>
-            {back.map((i) => POINTS[i.point]).join('\u00a0· ')}
+            <b>{missedRules(back.length)}</b>
           </span>
         </p>
       )}
@@ -50,7 +47,7 @@ export function TomorrowCard({ progress }: { progress: Progress }) {
         <p>
           <Icon name="lock" size={20} />
           <span>
-            <b>A secret exam tip opens</b>
+            <b>A secret exam tip</b>
             {secret.teaser.charAt(0).toUpperCase() + secret.teaser.slice(1)}
           </span>
         </p>

@@ -3,8 +3,7 @@ import { pick } from './lines'
 
 /**
  * Tuxie's coaching beyond the per-answer reaction: exam tips between sentences, a hint when the
- * player hesitates, a word after two misses in a row, a halfway beat, and the summary line that
- * ties the score to the exam. Pure: the round decides when to show them, this decides what and if.
+ * player hesitates, a word after two misses in a row and a halfway beat. Pure: the round decides when to show them, this decides what and if.
  * He keeps the goal in view (passing B2 First) but never promises a pass.
  */
 
@@ -89,13 +88,4 @@ export const closesMoment = (key: string) => key === 'Enter' || key === ' ' || k
 /** A nudge that points where to look, never at the answer. */
 export function hintFor(item: Item): string {
   return pick(`hint.${item.pattern}`, HINTS[item.pattern], item.id)
-}
-
-/** The summary line that turns the score into exam terms. */
-export function examLine(items: Item[], results: boolean[]): string {
-  const caught = items.filter((it, i) => it.kind === 'error' && results[i]).length
-  const errors = items.filter((it) => it.kind === 'error').length
-  if (caught === 0) return 'Better to meet these slips here than in the exam.'
-  if (caught === errors && errors > 1) return `Caught ${caught === 2 ? 'both' : `all ${caught}`} slips an examiner would mark.`
-  return `Caught ${caught} of ${errors} ${errors === 1 ? 'slip' : 'slips'} an examiner would mark.`
 }

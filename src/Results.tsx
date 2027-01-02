@@ -31,12 +31,7 @@ export function Week({ progress }: { progress: Progress }) {
           </text>
         )}
       </svg>
-      <span>
-        <b className="week-title">Weekly goal</b>
-        <span>
-          This week: <b>{Math.min(n, 7)}</b> of {WEEK_GOAL} days
-        </span>
-      </span>
+      <b className="week-title">{share >= 1 ? 'Weekly goal reached' : 'days this week'}</b>
     </div>
   )
 }
@@ -53,10 +48,7 @@ export function BlindSpots({ progress, onTopic }: { progress: Progress; onTopic:
     .sort((a, b) => (a.rate ?? 2) - (b.rate ?? 2))
   return (
     <section className="card spots">
-      <div className="spots-head">
-        <h2>Your blind spots</h2>
-        <small>Tap to practise</small>
-      </div>
+      <h2>Your blind spots</h2>
       <div className="spot-grid">
         {(all ? rows : rows.slice(0, TOP_SPOTS)).map((r, n) => (
           <button
@@ -74,7 +66,6 @@ export function BlindSpots({ progress, onTopic }: { progress: Progress; onTopic:
             <span className={`meter ${r.tone}`}>
               <i style={{ width: `${Math.max(r.rate === null ? 0 : 6, (r.rate ?? 0) * 100)}%` }} />
             </span>
-            <small>{r.label}</small>
           </button>
         ))}
       </div>
