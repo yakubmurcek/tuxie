@@ -16,6 +16,14 @@ import { OPENER,
   spotOf,
 } from './progress'
 
+/** Repeatable random numbers (mulberry32). */
+const seeded = (a: number) => () => {
+  a = (a + 0x6d2b79f5) | 0
+  let t = Math.imul(a ^ (a >>> 15), 1 | a)
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+}
+
 describe('blind-spot map', () => {
   it('shows a topic answered right every time as good, not weak', () =>
     expect(spotOf({ tries: 1, right: 1, level: 1, lastRound: 1 })).toEqual({ rate: 1, tone: 'good', label: '1 of 1 right' }))
@@ -168,12 +176,14 @@ describe('rounds', () => {
     }
     expect(met.size).toBe(new Set(BANK.map((i) => i.pattern)).size)
   })
-  it('mixes scenes of life: never mostly one of them, and office talk at most once', () => {
+  // Seeds where a harder sentence used to come from a scene that was already full.
+  it.each([22, 700, 785])('mixes scenes of life: never mostly one of them, and office talk at most once (seed %i)', (seed) => {
+    const rand = seeded(seed)
     let p = emptyProgress()
     for (let n = 0; n < 40; n++) {
       const day = new Date(2027, 0, 5 + n)
       const back = new Set(dueRepeats(BANK, p, day))
-      const items = pickMixedRound(BANK, p, Math.random, day)
+      const items = pickMixedRound(BANK, p, rand, day)
       const scenes = items.filter((i) => !back.has(i)).map((i) => sceneOfLife(i.context))
       for (const s of SCENES) expect(scenes.filter((x) => x === s).length, s).toBeLessThanOrEqual(s === 'work' ? 1 : 2)
       p = finishRound(items.reduce((q, i, k) => recordAnswer(q, i, (n + k) % 3 > 0), p), day)
