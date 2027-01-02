@@ -4,7 +4,7 @@ import { visitSource } from './track'
 import { Tuxie } from './Tuxie'
 
 /** Version of the notice shown next to the form; stored with each sign-up as proof of what they agreed to. */
-export const NOTICE_VERSION = '2027-01-02.2'
+export const NOTICE_VERSION = '2027-01-02.3'
 
 type State = 'idle' | 'sending' | 'done' | 'error'
 
@@ -61,7 +61,7 @@ export function Waitlist() {
       </div>
       {state === 'error' && <p className="err" role="alert">{message}</p>}
       <small>
-        Only Tuxie news. Unsubscribe any time. <a href="/privacy.html">Privacy</a>
+        For ages 16 and over. Only Tuxie news. Unsubscribe any time. <a href="/privacy.html">Privacy</a>
       </small>
     </form>
   )
