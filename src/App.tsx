@@ -30,7 +30,8 @@ import { RoundLook } from './RoundLook'
 import { track } from './track'
 import { clearSteps, loadScreen, saveScreen, type Screen } from './session'
 import { MARKS_EACH, pickSet } from './transform'
-import { missedRules, SecretCard, TomorrowCard } from './Tomorrow'
+import { missedRules } from './reminder'
+import { RemindTomorrow, SecretCard, TomorrowCard } from './Tomorrow'
 import { Tuxie } from './Tuxie'
 
 const LINK = parseLink(location.search, BANK)
@@ -134,6 +135,7 @@ export default function App() {
           <>
             <SecretCard progress={progress} />
             <TomorrowCard progress={progress} />
+            <RemindTomorrow progress={progress} />
           </>
         )}
       </main>

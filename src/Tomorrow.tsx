@@ -1,10 +1,11 @@
 import { Icon } from './Icons'
 import { BANK } from './items/bank'
-import { dueRepeats, type Progress } from './progress'
+import { packPlace } from './carry'
+import { dueRepeats, localDay, type Progress } from './progress'
+import { Remind } from './Remind'
+import { missedRules, nextTime } from './reminder'
 import { secretToday, secretTomorrow, tomorrow } from './secrets'
 import { Tuxie } from './Tuxie'
-
-export const missedRules = (n: number) => `${n} missed ${n === 1 ? 'rule' : 'rules'}`
 
 /** Today's secret exam tip, open: the thing that was promised yesterday. */
 export function SecretCard({ progress }: { progress: Progress }) {
@@ -53,5 +54,24 @@ export function TomorrowCard({ progress }: { progress: Progress }) {
         </p>
       )}
     </section>
+  )
+}
+
+/** One tap puts tomorrow in the player's own calendar, at the time they play today. */
+export function RemindTomorrow({ progress }: { progress: Progress }) {
+  const time = nextTime()
+  const day = localDay(tomorrow())
+  const reminder = () => ({
+    from: day,
+    until: day,
+    time,
+    missed: dueRepeats(BANK, progress, tomorrow()).length,
+    tip: !!secretTomorrow(progress),
+    back: packPlace(progress),
+  })
+  return (
+    <Remind wide reminder={reminder}>
+      <Icon name="bell" size={20} /> Remind me tomorrow at {time}
+    </Remind>
   )
 }
