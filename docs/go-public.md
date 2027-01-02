@@ -2,6 +2,14 @@
 
 Written 2026-12-23. Replaces the channel order in `launch-plan.md`; its research is in `launch-channels.md`.
 
+> **Order and dates changed on 2027-01-02.** Where this page and the list below differ, the list wins.
+>
+> - **First link: Saturday 2 January**, in Success With Cambridge English (was 5 January). Comebacks count from 3 January, so the 14 days end on 16 January and we read them on the 17th: `npm run readout -- --since 2027-01-02 --launch 2027-01-03`.
+> - **Who it's for:** people aged 16+ in Czechia with a B2 First exam this spring, reached through their teachers. C1 Advanced waits: every sentence we have is written for B2 First.
+> - **Ads:** one Google Search test, at most 1,000 Kč in total over 7 days, run by Jakub. It tests whether people who search for FCE practice finish a round. Ads beyond that still wait for 10 comebacks.
+> - **Tucumán is off the list:** it is outside Czechia, and private.
+> - **The class text for teachers** must say that some tasks are a choice between two sentences; a topic link is no longer five mistakes to find.
+
 **Goal:** 10 strangers who come back on a later day, by **Sunday 17 January 2027**.
 **Your time:** about 10 minutes on each marked day, 9 days in all. Nothing costs money.
 **Who does what:** 👤 is you, 🤖 is an agent. Nothing is sent or posted without you.
@@ -108,7 +116,7 @@ In Tucumán, end the link with `src=fb-tucuman` instead.
 ```text
 Dobrý den, mám pro vás krátkou gramatickou rozcvičku na úrovni B2, klidně si ji vezměte do hodiny.
 
-Studenti dostanou na mobil pět vět a hledají v nich chybu. U každé je krátké pravidlo v angličtině. Trvá to asi minutu a půl, je to zdarma a bez registrace.
+Studenti dostanou na mobil pět krátkých úloh. V některých hledají chybu, v jiných vybírají ze dvou vět tu, která říká, co chtějí říct. U každé je krátké vysvětlení v angličtině. Trvá to asi minutu a půl, je to zdarma a bez registrace.
 
 Každé téma má svůj odkaz, stačí ho poslat třídě:
 
@@ -174,7 +182,7 @@ Expect most posts to do little. A post with no answers is a normal result, not a
 
 - **Cold emails or calls to schools.** Czech law wants consent for the emails, and our two notes disagree on calls.
 - **Reddit.** One B2 First post in ten days, and the English subreddits ban promotion.
-- **Friends as testers, ads, or a price** before 10 people come back.
+- **Friends as testers, ads beyond the one test above, or a price** before 10 people come back.
 - **Fake accounts, fake reviews, or a story that isn't yours.**
 
 ## Watch out for

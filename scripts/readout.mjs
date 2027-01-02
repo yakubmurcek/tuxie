@@ -43,6 +43,7 @@ const funnel = await sql(`SELECT blob2 AS source,
   sumIf(_sample_interval, blob1 = 'visit') AS visits,
   sumIf(_sample_interval, blob1 = 'round_start') AS started,
   sumIf(_sample_interval, blob1 = 'round_done') AS finished,
+  sumIf(_sample_interval, blob1 = 'exam_done') AS part4_finished,
   sumIf(_sample_interval, blob1 = 'signup') AS signups,
   sumIf(_sample_interval, blob1 = 'comeback') AS comebacks
 FROM tuxie_events WHERE ${window} AND ${notUs}

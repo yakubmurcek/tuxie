@@ -24,7 +24,7 @@ Built (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for everyone 
 - IPs, raw user agents, emails in events, fingerprinting, ad pixels; any device storage for measurement without the consent tap.
 
 ## Success target (agreed by Jakub, 2026-12-16)
-**10 strangers who finish a round, then finish another round on a later day, within 14 days of launch** (Jakub cut it from the proposed 20; launch: 5 January 2027, the first post with a Tuxie link, see `docs/go-public.md`).
+**10 strangers who finish a round, then finish another round on a later day, within 14 days of launch** (Jakub cut it from the proposed 20; launch day for the count: 3 January 2027, the day after the first post with a Tuxie link, see `docs/go-public.md`).
 - Count = sum of `comeback` rows from strangers. `comeback` fires once per device, on the finished round or Part 4 set that adds the player's second local calendar day, at least 3 h after their first round (`isComeback` in `src/progress.ts`), so one sitting across midnight doesn't count. It reuses the weekly-goal progress the app already keeps: no ID, no new storage, no consent.
 - Stranger = not a team browser and not a preview link. Opening the app once with `?team=1` sets a yes/no flag in `localStorage` on our own devices (our opt-out, not a player ID), and every later event from that browser is `team`; the worker tags every `*.workers.dev` host other than `tuxie.` as `friends`. Jakub sets `?team=1` once per browser on each of his devices; agents' scripted visits use it too.
 - The counter starts at launch day: a comeback that fired before launch is left out, but a device that first played before launch and comes back after launch counts. So every tester opens the app with `?team=1` on each device before launch.
@@ -36,7 +36,7 @@ Built (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for everyone 
 ## Readout
 `npm run readout` (`scripts/readout.mjs`, the queries live there only) prints, for strangers only:
 - line 1: comebacks since launch against the target of 10 (`TUXIE_LAUNCH=yyyy-mm-dd` or `--launch`; until then it says "not launched yet"),
-- the funnel per source for the last 7 days (`--since yyyy-mm-dd` for another start): visits → started → finished → signups → comebacks,
+- the funnel per source for the last 7 days (`--since yyyy-mm-dd` for another start): visits → started → finished → signups → comebacks, plus finished Part 4 sets (`part4_finished`; Part 4 sends no start event),
 - the 10 most-missed sentences (at least 10 answers each, ranked by miss share, not raw misses, because sentence 1 gets the most answers),
 - the sentences players reported as wrong, if any.
 
