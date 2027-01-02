@@ -56,6 +56,9 @@ body::before {
 }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 60%, transparent); outline-offset: 2px; }
+/* no single word left alone on the last line */
+h1, h2, .hero p, .exam-done p { text-wrap-style: balance; }
+:where(p:not(.sentence)) { text-wrap-style: pretty; }
 h1, h2, .logo, .big, .primary, .ghost, .pill, .sentence, .tag, .summary-title { font-family: var(--display); }
 main {
   max-width: 480px;
@@ -93,7 +96,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 }
 .primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-deep), 0 6px 14px -8px rgba(255, 110, 40, 0.7); }
 .primary:focus-visible { outline: none; box-shadow: 0 5px 0 var(--accent-deep), 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
-.primary:disabled { filter: saturate(0.4); opacity: 0.75; }
+.primary:disabled { background: #e6eef5; color: var(--muted); text-shadow: none; box-shadow: 0 5px 0 #d3dfea; cursor: default; }
 @media (hover: hover) { .primary:hover:not(:disabled) { filter: brightness(1.06); } }
 .wide { width: 100%; }
 .ghost {
@@ -109,8 +112,6 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 }
 .ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 @media (hover: hover) { .ghost:hover { border-color: var(--good); } }
-/* Main action stays reachable under the thumb on a phone. */
-.dock { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; }
 
 /* ───────────── Home ───────────── */
 .hero { text-align: center; display: flex; flex-direction: column; gap: 16px; padding-top: 2vh; }
@@ -477,9 +478,9 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .ring text { transform: rotate(90deg); transform-origin: 36px 36px; font-family: var(--display); font-weight: 900; font-size: 17px; fill: var(--ink); }
 
 /* Blind-spot map: one tile per topic, weakest first, red / amber / green. */
-.spots-head { display: flex; justify-content: space-between; align-items: baseline; }
+.spots-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .spots h2 { margin: 0; font-size: 22px; font-weight: 900; }
-.spots-head small { color: var(--muted); font-weight: 700; font-size: 13px; }
+.spots-head small { white-space: nowrap; color: var(--muted); font-weight: 700; font-size: 13px; }
 .spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .spot {
   --tone: var(--muted);

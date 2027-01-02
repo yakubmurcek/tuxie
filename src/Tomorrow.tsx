@@ -3,6 +3,7 @@ import { BANK } from './items/bank'
 import { POINTS } from './items/points'
 import { dueRepeats, type Progress } from './progress'
 import { secretToday, secretTomorrow, tomorrow } from './secrets'
+import { Tuxie } from './Tuxie'
 
 export const rules = (n: number) => `${n} ${n === 1 ? 'rule' : 'rules'}`
 
@@ -12,7 +13,10 @@ export function SecretCard({ progress }: { progress: Progress }) {
   if (!secret) return null
   return (
     <section className="card secret">
-      <span className="tag">Your secret exam tip</span>
+      <div className="secret-head">
+        <span className="tag">Your secret exam tip</span>
+        <Tuxie mood="happy" size={44} />
+      </div>
       <h2>{secret.title}</h2>
       <p>{secret.text}</p>
       <small>
@@ -38,7 +42,7 @@ export function TomorrowCard({ progress }: { progress: Progress }) {
           <Icon name="again" size={20} />
           <span>
             <b>{rules(back.length)} you missed {back.length === 1 ? 'comes' : 'come'} back</b>
-            {back.map((i) => POINTS[i.point]).join(' · ')}
+            {back.map((i) => POINTS[i.point]).join('\u00a0· ')}
           </span>
         </p>
       )}
@@ -47,7 +51,7 @@ export function TomorrowCard({ progress }: { progress: Progress }) {
           <Icon name="lock" size={20} />
           <span>
             <b>A secret exam tip opens</b>
-            {secret.teaser}
+            {secret.teaser.charAt(0).toUpperCase() + secret.teaser.slice(1)}
           </span>
         </p>
       )}

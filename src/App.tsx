@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Icon } from './Icons'
 import { interludeAfter, type Interlude } from './coach'
 import { ExamCard, ExamSet } from './Exam'
 import type { Item, PatternId } from './items/types'
@@ -228,7 +229,7 @@ export default function App() {
         {back.length > 0 ? (
           <p>
             {counting && `${backLine} `}Got {back.length === 1 ? 'it' : 'them'} now? 5 sentences, about 90 seconds.
-            <b className="hero-rules">{back.map((i) => POINTS[i.point]).join(' · ')}</b>
+            <b className="hero-rules">{back.map((i) => POINTS[i.point]).join('\u00a0· ')}</b>
           </p>
         ) : (
           <p>5 real-world sentences. See what your English really says, and fix the slips examiners mark down. About 90 seconds.</p>
@@ -245,9 +246,11 @@ export default function App() {
             <b>3</b> Learn
           </li>
         </ol>
-        <button className="primary wide dock" onClick={start}>
-          {progress.rounds ? '▶ Next round' : '▶ Start'}
-        </button>
+        <div className="hero-go">
+          <button className="primary wide" onClick={start}>
+            <Icon name="play" size={18} /> {progress.rounds ? 'Next round' : 'Start'}
+          </button>
+        </div>
         <small>For Cambridge B2 First candidates · free · no account</small>
       </section>
       <ExamCard progress={progress} onStart={startExam} />

@@ -201,8 +201,8 @@ function Listener({ interview }: { interview: boolean }) {
           {/* window and wall clock behind the interviewer */}
           <rect className="ill-tint" x="18" y="14" width="64" height="52" rx="6" />
           <path className="ill-line" d="M50 14v52M18 40h64" />
-          <circle className="ill-paper ill-line" cx="270" cy="34" r="16" />
-          <path className="ill-line" d="M270 25v9l6 4" />
+          <circle className="ill-paper ill-line" cx="108" cy="42" r="12" />
+          <path className="ill-line" d="M108 35v7l5 3" />
         </>
       ) : (
         <>
@@ -222,8 +222,8 @@ function Listener({ interview }: { interview: boolean }) {
       <circle className="ill-dot" cx="152" cy="58" r="2.4" />
       <circle className="ill-dot" cx="168" cy="58" r="2.4" />
       <path className="ill-line" d="M154 67q6 4 12 0" />
-      {/* desk or counter in front */}
-      <rect className="ill-desk" x="0" y="104" width="320" height="24" />
+      {/* desk or counter in front, drawn wider than the picture so it reaches both walls */}
+      <rect className="ill-desk" x="-120" y="104" width="560" height="24" />
       {interview ? (
         <>
           <path className="ill-paper ill-line" d="M62 104l8-26h44l-8 26z" />
