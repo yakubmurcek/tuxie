@@ -614,5 +614,14 @@
       "wrong": "I had trouble to find your house.",
       "right": "I had trouble finding your house."
     }
+  },
+  {
+    "kind": "clean",
+    "id": "verb-pattern-30",
+    "pattern": "verb-pattern",
+    "point": "verb-ing",
+    "context": "Message to the class chat",
+    "sentence": "I suggest meeting in the library after the last lesson.",
+    "rule": "'Suggest' takes -ing when you say what to do: suggest meeting."
   }
 ]

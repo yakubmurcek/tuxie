@@ -508,5 +508,14 @@
       "wrong": "Neither of my keys doesn't fit.",
       "right": "Neither of my keys fits."
     }
+  },
+  {
+    "kind": "clean",
+    "id": "countable-26",
+    "pattern": "countable",
+    "point": "singular-mass",
+    "context": "Chat with a classmate",
+    "sentence": "Physics is my favourite subject, but maths is easier.",
+    "rule": "'Physics' and 'maths' end in -s but are singular, so 'is' is right."
   }
 ]

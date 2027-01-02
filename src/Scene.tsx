@@ -18,7 +18,7 @@ export function sceneOf(context: string): SceneInfo {
   const who = target ? cap(target) : cap(c)
   if (c.includes('slack')) return { kind: 'slack', who: '#team' }
   if (c.includes('email')) return { kind: 'email', who: target ? who : cap(c.replace(/ ?email/, '').trim() || 'reception') }
-  if (/interview|complaint|said|spoken|call/.test(c)) return { kind: 'spoken', who: cap(context) }
+  if (/interview|complaint|talking|said|spoken|call/.test(c)) return { kind: 'spoken', who: cap(context) }
   return { kind: 'chat', who }
 }
 
@@ -29,6 +29,7 @@ const initial = (who: string) => who.replace(/^#/, '').charAt(0).toUpperCase()
 function subjectFor(who: string) {
   const w = who.toLowerCase()
   if (w.includes('landlord')) return 'Our flat'
+  if (w.includes('teacher')) return 'Our class'
   if (w.includes('members')) return 'News for members'
   if (w.includes('gym')) return 'Membership'
   if (w.includes('hotel')) return 'Booking'

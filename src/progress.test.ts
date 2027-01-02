@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { SCENES, sceneOfLife } from './scenes'
 import { BANK } from './items/bank'
 import { OPENER,
   daysToExam,
@@ -8,7 +9,7 @@ import { OPENER,
   isComeback,
   localDay,
   missedBefore,
-  pickThemedRound,
+  pickMixedRound,
   pickTopicRound,
   readyForB2,
   recordAnswer,
@@ -109,7 +110,7 @@ describe('missed rules come back', () => {
   })
   it('puts it in the next round and keeps five sentences with one correct one', () => {
     for (let n = 0; n < 50; n++) {
-      const { items } = pickThemedRound(BANK, afterMiss, Math.random, new Date(2027, 0, 6, 9))
+      const items = pickMixedRound(BANK, afterMiss, Math.random, new Date(2027, 0, 6, 9))
       expect(items.some((i) => i.point === miss.point && i.id !== miss.id)).toBe(true)
       expect(new Set(items).size).toBe(5)
       expect(items.filter((i) => i.kind === 'clean')).toHaveLength(1)
@@ -129,7 +130,7 @@ describe('rounds', () => {
   it('every round holds two choices of meaning on different topics, two mistakes and one correct sentence', () => {
     let p = finishRound(emptyProgress())
     for (let n = 0; n < 400; n++) {
-      const { items } = pickThemedRound(BANK, p)
+      const items = pickMixedRound(BANK, p)
       expect(items.map((i) => i.kind).sort()).toEqual(['clean', 'error', 'error', 'meaning', 'meaning'])
       const [a, b] = items.filter((i) => i.kind === 'meaning')
       expect(a.point).not.toBe(b.point)
@@ -139,7 +140,7 @@ describe('rounds', () => {
   })
   it("a newcomer first sees what their English says, then finds a mistake", () => {
     for (let n = 0; n < 50; n++) {
-      const { items } = pickThemedRound(BANK, emptyProgress())
+      const items = pickMixedRound(BANK, emptyProgress())
       expect(items[0].id).toBe(OPENER)
       expect(items[1].kind).toBe('error')
       expect(items.filter((i) => i.point === items[0].point)).toHaveLength(1)
@@ -151,7 +152,7 @@ describe('rounds', () => {
     const total = BANK.filter((i) => i.kind === 'meaning').length
     const met: string[] = []
     for (let n = 0; n < 20; n++) {
-      const { items } = pickThemedRound(BANK, p)
+      const items = pickMixedRound(BANK, p)
       met.push(...items.filter((i) => i.kind === 'meaning').map((i) => i.id))
       p = finishRound(items.reduce((q, i) => recordAnswer(q, i, true), p))
     }
@@ -161,15 +162,26 @@ describe('rounds', () => {
     let p = emptyProgress()
     const met = new Set<string>()
     for (let n = 0; n < 20; n++) {
-      const { items } = pickThemedRound(BANK, p)
+      const items = pickMixedRound(BANK, p)
       for (const i of items) if (i.kind === 'error') met.add(i.pattern)
       p = finishRound(items.reduce((q, i, k) => recordAnswer(q, i, (n + k) % 5 > 1), p))
     }
     expect(met.size).toBe(new Set(BANK.map((i) => i.pattern)).size)
   })
+  it('mixes scenes of life: never mostly one of them, and office talk at most once', () => {
+    let p = emptyProgress()
+    for (let n = 0; n < 40; n++) {
+      const day = new Date(2027, 0, 5 + n)
+      const back = new Set(dueRepeats(BANK, p, day))
+      const items = pickMixedRound(BANK, p, Math.random, day)
+      const scenes = items.filter((i) => !back.has(i)).map((i) => sceneOfLife(i.context))
+      for (const s of SCENES) expect(scenes.filter((x) => x === s).length, s).toBeLessThanOrEqual(s === 'work' ? 1 : 2)
+      p = finishRound(items.reduce((q, i, k) => recordAnswer(q, i, (n + k) % 3 > 0), p), day)
+    }
+  })
   it('every topic fills a round of its own', () => {
     for (const pattern of new Set(BANK.map((i) => i.pattern))) {
-      const { items } = pickTopicRound(BANK, finishRound(emptyProgress()), pattern)
+      const items = pickTopicRound(BANK, finishRound(emptyProgress()), pattern)
       expect(items).toHaveLength(5)
       expect(items.every((i) => i.pattern === pattern)).toBe(true)
     }
@@ -198,7 +210,7 @@ describe('B2 sentences go to players who are ready for them', () => {
       let n = 0
       for (let r = 0; r < rounds; r++) {
         const day = new Date(2027, 0, 5 + r)
-        const { items } = pickThemedRound(BANK, p, Math.random, day)
+        const items = pickMixedRound(BANK, p, Math.random, day)
         if (r > 0) total += items.filter((i) => i.b2).length
         p = finishRound(items.reduce((q, i) => recordAnswer(q, i, ok(n++)), p), day)
       }
@@ -232,7 +244,7 @@ describe('B2 sentences go to players who are ready for them', () => {
     let p = finishRound({ ...emptyProgress(), seen: BANK.map((i) => i.id), patterns: { comparative: stat(9, 9, 4) } })
     const met = new Set<string>()
     for (let n = 0; n < 20; n++) {
-      const { items } = pickTopicRound(BANK, p, 'comparative')
+      const items = pickTopicRound(BANK, p, 'comparative')
       items.filter((i) => i.kind !== 'meaning').forEach((i) => met.add(i.id))
       p = finishRound(items.reduce((q, i) => recordAnswer(q, i, true), p))
     }

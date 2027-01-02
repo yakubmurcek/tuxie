@@ -1,7 +1,7 @@
 import { BANK } from './items/bank'
 import type { PointId } from './items/points'
 import type { Item, PatternId } from './items/types'
-import { playableThemes, themeOf, type Theme } from './themes'
+import { sceneOfLife, type Scene } from './scenes'
 
 /** How a learner is doing on one grammar pattern. Kept on the device only. */
 export interface PatternStat {
@@ -150,10 +150,16 @@ export function readyForB2(p: Progress, pattern: PatternId): boolean | null {
  * sentence, the rest mistakes.
  * Weak and long-unpractised patterns come first; unseen sentences before seen ones.
  * A player who is ready for B2 on a topic gets its B2 sentences first, and at least one B2
- * mistake a round once every topic in the scene is met; one who isn't gets the easier ones first.
+ * mistake a round once every topic is met; one who isn't gets the easier ones first.
  * `must` items (missed rules coming back) get their places first, as far as the mix of kinds has room.
  * `rand` is injectable so tests are repeatable.
  */
+/** Most players are students: school a little sooner, the office a little later. */
+const LEAN: Record<Scene, number> = { friends: 0, school: 3, home: 0, out: 0, work: -3 }
+
+/** Most sentences one scene of life may take in a round; the office gets one when topics are mixed. */
+const sceneCap = (scene: Scene, mixed: boolean) => (mixed && scene === 'work' ? 1 : 2)
+
 export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.random, maxPerPattern = 2, must: Item[] = []): Item[] {
   const seen = new Set(p.seen)
   // Topics whose mistakes the player has met: sending a message on a topic must not make its mistakes look practised.
@@ -170,7 +176,7 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
     if (!i.b2 || r === null) return 0
     return r ? (seen.has(i.id) ? 0 : 3) : -5
   }
-  const score = (i: Item) => need(i) * 2 + (seen.has(i.id) ? 0 : 6) + level(i) + rand() * 3
+  const score = (i: Item) => need(i) * 2 + (seen.has(i.id) ? 0 : 6 + LEAN[sceneOfLife(i.context)]) + level(i) + rand() * 3
 
   const byScore = (items: Item[]) =>
     items.map((i) => ({ i, s: score(i) })).sort((a, b) => b.s - a.s).map((x) => x.i)
@@ -185,10 +191,15 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
   const take = (items: Item[], n: number, ...tests: ((i: Item) => boolean)[]) => {
     for (let k = 0; k < n; k++) {
       const left = items.filter((i) => !picked.includes(i))
-      const next = left.find((i) => must.includes(i)) ?? [...tests, () => true].map((t) => left.find(t)).find((i) => !!i)
+      const spread = tests.flatMap((t) => [newScene, roomy].map((ok) => (i: Item) => ok(i) && t(i)))
+      const next = left.find((i) => must.includes(i)) ?? [...spread, ...tests, () => true].map((t) => left.find(t)).find((i) => !!i)
       if (next) picked.push(next)
     }
   }
+  const inScene = (i: Item) => picked.filter((x) => sceneOfLife(x.context) === sceneOfLife(i.context)).length
+  /** A scene this round doesn't have yet, but never at the price of a sentence the player already knows. */
+  const newScene = (i: Item) => !inScene(i) && !seen.has(i.id)
+  const roomy = (i: Item) => inScene(i) < sceneCap(sceneOfLife(i.context), mixed)
   const newPoint = (i: Item) => !picked.some((x) => x.point === i.point)
   const count = (i: Item) => picked.filter((x) => x.kind === i.kind && x.pattern === i.pattern).length
 
@@ -199,8 +210,9 @@ export function pickRound(bank: Item[], p: Progress, size = 5, rand = Math.rando
   // A topic the player hasn't met beats a harder sentence, or topics without B2 sentences would wait for ever.
   const stretch = of('error').filter((i) => i.b2 && ready.get(i.pattern) && !seen.has(i.id) && newPoint(i) && count(i) < maxPerPattern)
   const unmet = bank.some((i) => i.kind === 'error' && !i.b2 && !fixedIn.has(i.pattern) && !stretch.some((x) => x.pattern === i.pattern))
-  if (!unmet && must.filter((i) => i.kind === 'error').length < size - picked.length) take(stretch, 1)
-  take(of('error'), size - picked.length, (i) => (newPoint(i) || !mixed) && count(i) < maxPerPattern, (i) => count(i) < maxPerPattern)
+  if (!unmet && must.filter((i) => i.kind === 'error').length < size - picked.length) take(stretch, 1, () => true)
+  const newTopic = (i: Item) => !picked.some((x) => x.pattern === i.pattern)
+  take(of('error'), size - picked.length, ...(mixed ? [newTopic] : []), (i) => (newPoint(i) || !mixed) && count(i) < maxPerPattern, (i) => count(i) < maxPerPattern)
 
   // Shuffle so the clean sentence is not always last.
   for (let k = picked.length - 1; k > 0; k--) {
@@ -267,25 +279,16 @@ export const isNewcomer = (p: Progress) => p.seen.length === 0
 /** True until the player has met a sentence to tap in; then they know how. */
 export const neverTapped = (p: Progress) => !p.seen.some((id) => byId.get(id)?.kind !== 'meaning')
 
-export interface Round {
-  theme: Theme | null
-  items: Item[]
-}
-
-/** The next round stays in one scene of life (scenes take turns), plus up to two sentences missed earlier. */
-export function pickThemedRound(bank: Item[], p: Progress, rand = Math.random, today = new Date()): Round {
-  const themes = playableThemes(bank)
-  const theme = themes.length ? themes[p.rounds % themes.length] : null
-  const pool = theme ? bank.filter((i) => themeOf(i.context) === theme.id) : bank
-  if (!isNewcomer(p)) return { theme, items: pickRound(pool, p, 5, rand, 2, dueRepeats(bank, p, today)) }
-  const opener = pool.filter((i) => i.id === OPENER)
-  return { theme, items: newcomerOrder(pickRound(pool, p, 5, rand, 2, opener)) }
+/** The next round: every topic and every scene of life, plus up to two rules missed earlier. */
+export function pickMixedRound(bank: Item[], p: Progress, rand = Math.random, today = new Date()): Item[] {
+  if (!isNewcomer(p)) return pickRound(bank, p, 5, rand, 2, dueRepeats(bank, p, today))
+  return newcomerOrder(pickRound(bank, p, 5, rand, 2, bank.filter((i) => i.id === OPENER)))
 }
 
 /** Five sentences on one grammar topic, picked from the blind-spot map or a teacher's link. */
-export function pickTopicRound(bank: Item[], p: Progress, pattern: PatternId, rand = Math.random): Round {
+export function pickTopicRound(bank: Item[], p: Progress, pattern: PatternId, rand = Math.random): Item[] {
   const items = pickRound(bank.filter((i) => i.pattern === pattern), p, 5, rand, 4)
-  return { theme: null, items: isNewcomer(p) ? newcomerOrder(items) : items }
+  return isNewcomer(p) ? newcomerOrder(items) : items
 }
 
 /** Whole days from today to the exam; null without a date, negative once it has passed. */

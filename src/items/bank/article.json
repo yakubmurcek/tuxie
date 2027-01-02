@@ -283,5 +283,14 @@
       "wrong": "Who are that people?",
       "right": "Who are those people?"
     }
+  },
+  {
+    "kind": "clean",
+    "id": "article-15",
+    "pattern": "article",
+    "point": "no-article",
+    "context": "Message to a classmate",
+    "sentence": "I can't talk now. I'm at school until three.",
+    "rule": "When you're there as a student, it's 'at school', without 'the'."
   }
 ]

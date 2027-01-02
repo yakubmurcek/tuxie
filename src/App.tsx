@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { interludeAfter, type Interlude } from './coach'
 import { ExamCard, ExamSet } from './Exam'
-import type { PatternId } from './items/types'
+import type { Item, PatternId } from './items/types'
 import { BANK } from './items/bank'
 import { isNewLink, parseLink } from './links'
 import { CoachMoment, LookSummary } from './LookScreens'
@@ -16,12 +16,11 @@ import {
   missedBefore,
   neverTapped,
   newcomerOrder,
-  pickThemedRound,
+  pickMixedRound,
   pickTopicRound,
   recordAnswer,
   saveProgress,
   type Progress,
-  type Round,
 } from './progress'
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
@@ -37,17 +36,17 @@ const FRESH_LINK = LINK && isNewLink(location.search) ? LINK : null
 /** How long the next sentence ignores taps after Tuxie's moment closes. */
 const SETTLE_MS = 600
 
-const roundScreen = (r: Round): Screen => ({ name: 'round', ...r, index: 0, results: [] })
+const roundScreen = (items: Item[]): Screen => ({ name: 'round', items, index: 0, results: [] })
 const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.exam?.seen ?? []), index: 0, marks: [] })
 
 function firstScreen(progress: Progress): Screen {
   if (FRESH_LINK) clearSteps()
-  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: !isNewcomer(progress) ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items) })
+  if (FRESH_LINK?.kind === 'set') return roundScreen(!isNewcomer(progress) ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items))
   if (FRESH_LINK?.kind === 'topic') return roundScreen(pickTopicRound(BANK, progress, FRESH_LINK.pattern))
   if (FRESH_LINK?.kind === 'exam') return examScreen(progress)
   const saved = loadScreen(BANK)
   // New visitors skip the start screen and land straight on their first sentence.
-  return saved.name === 'home' && progress.rounds === 0 ? roundScreen(pickThemedRound(BANK, progress)) : saved
+  return saved.name === 'home' && progress.rounds === 0 ? roundScreen(pickMixedRound(BANK, progress)) : saved
 }
 
 export default function App() {
@@ -82,7 +81,7 @@ export default function App() {
     scrollTo(0, 0)
     setScreen(next)
   }
-  const start = () => go(roundScreen(pickThemedRound(BANK, progress)))
+  const start = () => go(roundScreen(pickMixedRound(BANK, progress)))
   const startTopic = (pattern: PatternId) => go(roundScreen(pickTopicRound(BANK, progress, pattern)))
   const startExam = () => go(examScreen(progress))
   const setExamDate = (examDate: string | undefined) => update({ ...progress, examDate })
@@ -141,7 +140,7 @@ export default function App() {
     // How to answer is said once, on the first sentence that is tapped rather than sent.
     const firstTap = item.kind !== 'meaning' && neverTapped(progress)
     return (
-      <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
+      <main>
         {item.kind === 'meaning' ? (
           <MeaningRound
             key={item.id}
