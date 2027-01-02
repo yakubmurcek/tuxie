@@ -43,6 +43,7 @@ const funnel = await sql(`SELECT blob2 AS source,
   sumIf(_sample_interval, blob1 = 'visit') AS visits,
   sumIf(_sample_interval, blob1 = 'round_start') AS started,
   sumIf(_sample_interval, blob1 = 'round_done') AS finished,
+  sumIf(_sample_interval, blob1 = 'exam_done') AS part4_sets,
   sumIf(_sample_interval, blob1 = 'signup') AS signups,
   sumIf(_sample_interval, blob1 = 'comeback') AS comebacks
 FROM tuxie_events WHERE ${window} AND ${notUs}
@@ -71,7 +72,7 @@ WHERE blob1 = 'comeback' AND timestamp >= toDateTime('${launch} 00:00:00') AND t
 }
 console.log(headline)
 console.log(`\nStrangers only, ${since ? `since ${since}` : 'last 7 days'}.\n`)
-console.log('Funnel per source (comebacks = finished a round on a later day):')
+console.log('Funnel per source (started, finished = rounds; part4_sets = Part 4 sets finished, not in those two; comebacks = practised on a later day):')
 if (!funnel.length) console.log('  no visits yet')
 else console.table(funnel.map((r) => ({ ...r, source: r.source || '(none)' })))
 console.log('Most-missed sentences (at least 10 answers):')

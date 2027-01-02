@@ -36,7 +36,7 @@ Built (`src/posthog.ts`, `src/ConsentAsk.tsx`): cookieless PostHog for everyone 
 ## Readout
 `npm run readout` (`scripts/readout.mjs`, the queries live there only) prints, for strangers only:
 - line 1: comebacks since launch against the target of 10 (`TUXIE_LAUNCH=yyyy-mm-dd` or `--launch`; until then it says "not launched yet"),
-- the funnel per source for the last 7 days (`--since yyyy-mm-dd` for another start): visits → started → finished → signups → comebacks,
+- the funnel per source for the last 7 days (`--since yyyy-mm-dd` for another start): visits → started → finished → signups → comebacks; Part 4 sets finished have their own column, because a Part 4 link never starts a round,
 - the 10 most-missed sentences (at least 10 answers each, ranked by miss share, not raw misses, because sentence 1 gets the most answers),
 - the sentences players reported as wrong, if any.
 
