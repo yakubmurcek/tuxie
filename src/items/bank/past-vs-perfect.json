@@ -536,5 +536,40 @@
     "context": "Message about a trip",
     "sentence": "We hadn't been waiting long when the bus turned up, so we were pretty lucky.",
     "rule": "The waiting came before the bus and lasted until then, so 'hadn't been waiting' is right."
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-26",
+    "pattern": "past-vs-perfect",
+    "point": "modal-perfect",
+    "b2": true,
+    "context": "Slack message",
+    "wrong": "Good thing you saved a copy yesterday. We could lost the whole presentation!",
+    "correct": "Good thing you saved a copy yesterday. We could have lost the whole presentation!",
+    "error": "could lost",
+    "fix": "could have lost",
+    "distractors": [
+      "could had lost",
+      "could have lose"
+    ],
+    "why": [
+      "After 'could' use the base form 'have', never 'had'.",
+      "After 'could have' you need the past participle: lost."
+    ],
+    "rule": "It was possible but it didn't happen: could have + past participle (lost).",
+    "example": {
+      "wrong": "Lucky you wore a helmet. You could hurt yourself badly yesterday.",
+      "right": "Lucky you wore a helmet. You could have hurt yourself badly yesterday."
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "past-vs-perfect-27",
+    "pattern": "past-vs-perfect",
+    "point": "past-perfect",
+    "b2": true,
+    "context": "Message to a colleague",
+    "sentence": "I missed your call because I had left my phone in the meeting room.",
+    "rule": "Leaving the phone came before missing the call, so 'had left' is right."
   }
 ]

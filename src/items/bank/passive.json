@@ -364,5 +364,33 @@
       "wrong": "The room should have cleaned yesterday.",
       "right": "The room should have been cleaned yesterday."
     }
+  },
+  {
+    "kind": "error",
+    "id": "passive-17",
+    "pattern": "passive",
+    "point": "was-told",
+    "b2": true,
+    "context": "Message to a colleague",
+    "wrong": "We taught how to use the new system by a trainer from Oslo.",
+    "correct": "We were taught how to use the new system by a trainer from Oslo.",
+    "error": "taught",
+    "fix": "were taught",
+    "also": [
+      "by"
+    ],
+    "distractors": [
+      "have taught",
+      "were teaching"
+    ],
+    "why": [
+      "'Have taught' is active, so 'we' would be the teachers. The trainer did the teaching.",
+      "'Were teaching' is active too. After 'were' the passive needs 'taught'."
+    ],
+    "rule": "'By a trainer' shows who did the teaching, so 'we' need the passive: were taught.",
+    "example": {
+      "wrong": "I showed the building by a guide.",
+      "right": "I was shown the building by a guide."
+    }
   }
 ]

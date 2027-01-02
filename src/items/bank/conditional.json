@@ -382,5 +382,30 @@
       "wrong": "If only I listened to you last week!",
       "right": "If only I had listened to you last week!"
     }
+  },
+  {
+    "kind": "error",
+    "id": "conditional-19",
+    "pattern": "conditional",
+    "point": "if-mixed",
+    "b2": true,
+    "context": "Job interview",
+    "wrong": "If I didn't spend 2019 in Spain, I wouldn't speak Spanish so well today.",
+    "correct": "If I hadn't spent 2019 in Spain, I wouldn't speak Spanish so well today.",
+    "error": "didn't spend",
+    "fix": "hadn't spent",
+    "distractors": [
+      "haven't spent",
+      "wouldn't have spent"
+    ],
+    "why": [
+      "The present perfect can't imagine a different past. You need 'had'.",
+      "'Would have' belongs in the result, not after 'if' here."
+    ],
+    "rule": "2019 is over, so a different past needs had + past participle: if I hadn't spent.",
+    "example": {
+      "wrong": "If I didn't break my leg last month, I'd be skiing now.",
+      "right": "If I hadn't broken my leg last month, I'd be skiing now."
+    }
   }
 ]

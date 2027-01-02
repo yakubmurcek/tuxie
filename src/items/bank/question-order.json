@@ -298,5 +298,34 @@
     "context": "Airport chat",
     "sentence": "Not only did they lose my suitcase, but they also charged me for it.",
     "rule": "'Not only' at the start is followed by question order, so 'did they lose' is right."
+  },
+  {
+    "kind": "error",
+    "id": "question-order-15",
+    "pattern": "question-order",
+    "point": "never-have-i",
+    "b2": true,
+    "context": "Job interview",
+    "wrong": "Not only we finished the project early, but we also saved money.",
+    "correct": "Not only did we finish the project early, but we also saved money.",
+    "error": "we finished",
+    "fix": "did we finish",
+    "also": [
+      "Not",
+      "only"
+    ],
+    "distractors": [
+      "we did finish",
+      "did we finished"
+    ],
+    "why": [
+      "After 'not only' at the start, 'did' goes before 'we'.",
+      "After 'did' the verb goes back to its base form: finish."
+    ],
+    "rule": "When 'not only' starts the sentence, use question order: did we finish.",
+    "example": {
+      "wrong": "Not only she sings, but she also dances.",
+      "right": "Not only does she sing, but she also dances."
+    }
   }
 ]
