@@ -57,7 +57,7 @@ export function ExamSet({
         {`Another ${PER_SET}`}
       </button>
       <button className="ghost wide" onClick={onRound}>
-        Spot-the-slip round
+        Try a 90-second round
       </button>
     </section>
   )
