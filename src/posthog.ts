@@ -11,13 +11,19 @@ import type { PostHog } from 'posthog-js'
 const KEY = import.meta.env.VITE_POSTHOG_KEY as string | undefined
 const HOST = 'https://eu.i.posthog.com'
 const CONSENT_KEY = 'tuxie.consent'
+/**
+ * What a yes is saved as. It includes the age the button states, because under 16 a yes may need a parent
+ * (GDPR Art. 8; each country picks 13 to 16, Czechia 15). A plain 'yes' from before the age was asked no longer
+ * counts, so those players are asked again.
+ */
+const YES = 'yes-16'
 
 export type Consent = 'yes' | 'no' | null
 
 export function loadConsent(): Consent {
   try {
     const v = localStorage.getItem(CONSENT_KEY)
-    return v === 'yes' || v === 'no' ? v : null
+    return v === YES ? 'yes' : v === 'no' ? 'no' : null
   } catch {
     return null
   }
@@ -65,7 +71,7 @@ export async function startAnalytics(team: boolean) {
 /** The player's answer to the one-tap ask. A yes switches to the full layer for the rest of this visit too. */
 export function setConsent(answer: 'yes' | 'no') {
   try {
-    localStorage.setItem(CONSENT_KEY, answer)
+    localStorage.setItem(CONSENT_KEY, answer === 'yes' ? YES : 'no')
   } catch {
     // Storage off: we just ask again next visit.
   }
