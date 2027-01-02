@@ -434,3 +434,30 @@ All pages were read through WebFetch, which returns a summary of the page and so
 | disboard.org, gradestatistics.cambridgeenglish.org | Could not be read | Blocked |
 
 Seen in search results only: Forocoches threads on failing the First, itch.io language-game tags, Wordwall's community page.
+
+## 8. Small B2 First teachers to write to, 2027-01-02
+
+Read through WebFetch, some as stored copies. Nobody was contacted. No page showed follower numbers except the Telegram channel in section 7.
+
+| Who and URL | What it showed | Verdict |
+|---|---|---|
+| Gabriela Froes, https://gabrielafroeselt.substack.com/p/how-my-cambridge-preparation-classes | 2026-12-02: B2 First group from 26 January; weekly newsletter for teachers; email on gabrielafroes.com | Write, 2nd |
+| Rocío Denti, https://www.myenglishspotclasses.com/blog | Posts up to 2026-12-23, Part 4 tips on 2026-11-16; email | Write, 3rd |
+| John Hayward, https://breakoutenglish.com/ | Free and paid B2 First materials, modified 2026-12-14; email | Write |
+| Gaby Todorova, https://englishonmylist.com/contact/ | B2 First site, modified 2026-11-12, says it replies in 24 to 48 hours; email | Write |
+| Rory, https://studentlanguages.com/b2-first/ | Newest article 2026-01-12, free newsletter, paid memberships; email | Write |
+| Eva Oros, https://www.evaoros.cz/blog-anglictina/ | Czech, FCE lessons, own grammar game, newest post 2026-02-10; email | Write |
+| Agata Pruszyńska, https://blog-eangielski.pl/ | Polish, B2 First series in March 2026, newest post seen 2026-06-10; form | Write |
+| Broňa Sobotka, https://brona.cz/ | Czech, newsletter every two weeks, FCE tips updated 2025-06-19; no email readable | Reserve |
+| Robert Islam, https://brtschool.co.uk/b2-first-reading-use-of-english-test-1-part-4/ | School in Rome, page modified 2026-11-17; email | Reserve, Italy |
+| Andrea Toušová, https://andreatousova.cz/ | Czech, active, FCE workshops early 2026, now mostly speaking | Reserve |
+| Christine, https://examprepenglish.com/cambridge-b2/ | Spain, group courses; WhatsApp and form | Reserve |
+| Alex Case, https://tefltastic.com/ | Large teacher worksheet site, Part 4 page modified 2026-06-30; no contact found | Reserve |
+| Jamie Gajewski, https://www.eslteacher365.com/10-tips-teaching-cambridgefce/ | Recommends tools to FCE teachers; now mostly about teaching careers; email | Reserve |
+| Kristian's podcast, https://podcasts.apple.com/gb/podcast/cambridge-english-b2-exam-training/id1819551736 | Last episode listed 2025-12-07, "no grammar drills" | Skip |
+| Maya Soto's podcast, https://open.spotify.com/show/5g8wWVviTTjTw8OKIu7mJA | No dates or contact shown | Skip |
+| Inglés Para Perezosos, https://www.inglesparaperezosos.com/useofenglisgbloom/ | Sells its own Use of English workbook | Skip, competes |
+| Ready4Cambridge, https://ready4cambridge.com/cambridge-b2-first-grammar-practice/ | Courses paused, no contact | Skip |
+| https://backlinko.com/email-outreach-study | 2019, 12 million outreach emails: 8.5% answered, one follow-up adds 65.8% | Yes, for expectations |
+
+YouTube pages could not be read (rate limit), so YouTube teachers are still unchecked.

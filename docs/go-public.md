@@ -2,9 +2,9 @@
 
 Written 2026-12-23. Replaces the channel order in `launch-plan.md`; its research is in `launch-channels.md`.
 
-> **Simplified on 2027-01-02: one message, one post, then react.** This replaces the dated steps below; they stay as a store of texts and research.
+> **Simplified on 2027-01-02: a few messages, one post, then react.** This replaces the dated steps below; they stay as a store of texts and research.
 >
-> 0. **First, one message** to the two teachers behind the Telegram channel [@firstcertificatebcn](https://t.me/s/firstcertificatebcn) (about 8,200 B2 First followers), with `?src=tg-getb2first`, after the phone check. Text and limits: [the plan](https://claude.ai/artifact/XychGBWXpqM68KSAT8bs7u). Don't wait for their reply before step 1.
+> 0. **First, personal messages** to eight small B2 First teachers, three of them first, each with its own `?src=` tag, after the phone check. Names, texts and limits: [the plan](https://claude.ai/artifact/XychGBWXpqM68KSAT8bs7u). Don't wait for replies before step 1.
 > 1. **One post without a link** in Učitelé angličtiny: teachers with FCE students who want to try Tuxie name a topic in the comments. Asking for the link is the demand test.
 > 2. **Each teacher who asks gets one link** to their topic (`?topic=…&src=cz-ucitele`), after the phone check in Messenger.
 > 3. **Only if nobody asks:** the same post in Lektoři angličtiny, then paid testers or one Google Search test of at most 1,000 Kč.
