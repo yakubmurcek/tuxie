@@ -3,16 +3,19 @@ import { interludeAfter, type Interlude } from './coach'
 import { ExamCard, ExamSet } from './Exam'
 import type { Item, PatternId } from './items/types'
 import { BANK } from './items/bank'
+import { POINTS } from './items/points'
 import { isNewLink, parseLink } from './links'
 import { CoachMoment, LookSummary } from './LookScreens'
 import { MeaningRound } from './Meaning'
 import { Plan } from './Plan'
 import {
   daysToExam,
+  dueRepeats,
   finishRound,
   isComeback,
   loadProgress,
   isNewcomer,
+  localDay,
   missedBefore,
   neverTapped,
   newcomerOrder,
@@ -27,6 +30,7 @@ import { RoundLook } from './RoundLook'
 import { track } from './track'
 import { clearSteps, loadScreen, saveScreen, type Screen } from './session'
 import { MARKS_EACH, pickSet } from './transform'
+import { rules, SecretCard, TomorrowCard } from './Tomorrow'
 import { Tuxie } from './Tuxie'
 
 const LINK = parseLink(location.search, BANK)
@@ -39,6 +43,10 @@ const SETTLE_MS = 600
 const roundScreen = (items: Item[]): Screen => ({ name: 'round', items, index: 0, results: [] })
 const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.exam?.seen ?? []), index: 0, marks: [] })
 
+/** A finished round or exam set from an earlier day: what was waiting for today is on the start screen. */
+const isOld = (s: Screen, p: Progress) =>
+  (s.name === 'summary' || (s.name === 'exam' && s.index >= s.items.length)) && p.days.at(-1) !== localDay()
+
 function firstScreen(progress: Progress): Screen {
   if (FRESH_LINK) clearSteps()
   if (FRESH_LINK?.kind === 'set') return roundScreen(!isNewcomer(progress) ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items))
@@ -46,13 +54,21 @@ function firstScreen(progress: Progress): Screen {
   if (FRESH_LINK?.kind === 'exam') return examScreen(progress)
   const saved = loadScreen(BANK)
   // New visitors skip the start screen and land straight on their first sentence.
-  return saved.name === 'home' && progress.rounds === 0 ? roundScreen(pickMixedRound(BANK, progress)) : saved
+  return saved.name === 'home' && progress.rounds === 0 ? roundScreen(pickMixedRound(BANK, progress)) : isOld(saved, progress) ? { name: 'home' } : saved
 }
 
 export default function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress())
   const [screen, setScreen] = useState<Screen>(() => firstScreen(progress))
   useEffect(() => saveScreen(screen), [screen])
+  // Phones keep a tab open for days: coming back to it tomorrow must show tomorrow.
+  useEffect(() => {
+    const onShow = () => {
+      if (document.visibilityState === 'visible' && isOld(screen, progress)) setScreen({ name: 'home' })
+    }
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [screen, progress])
 
   const update = (p: Progress) => {
     setProgress(p)
@@ -112,6 +128,12 @@ export default function App() {
       <main>
         <Header />
         <ExamSet items={screen.items} index={screen.index} marks={screen.marks} onMarked={onMarked} onAgain={startExam} onRound={start} />
+        {screen.index >= screen.items.length && (
+          <>
+            <SecretCard progress={progress} />
+            <TomorrowCard progress={progress} />
+          </>
+        )}
       </main>
     )
   }
@@ -189,15 +211,26 @@ export default function App() {
     )
 
   const days = daysToExam(progress)
+  const counting = days !== null && days > 0
+  const back = dueRepeats(BANK, progress)
+  const backLine = `${rules(back.length)} you missed ${back.length === 1 ? 'is' : 'are'} back.`
   return (
     <main>
       <Header />
+      <SecretCard progress={progress} />
       <section className="hero">
         <div className="hero-art">
           <Tuxie mood="happy" size={120} />
         </div>
-        <h1 className="ph-mask">{days !== null && days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : 'Fewer slips on exam day.'}</h1>
-        <p>5 real-world sentences. See what your English really says, and fix the slips examiners mark down. About 90 seconds.</p>
+        <h1 className="ph-mask">{counting ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : back.length ? backLine : 'Fewer slips on exam day.'}</h1>
+        {back.length > 0 ? (
+          <p>
+            {counting && `${backLine} `}Got {back.length === 1 ? 'it' : 'them'} now? 5 sentences, about 90 seconds.
+            <b className="hero-rules">{back.map((i) => POINTS[i.point]).join(' · ')}</b>
+          </p>
+        ) : (
+          <p>5 real-world sentences. See what your English really says, and fix the slips examiners mark down. About 90 seconds.</p>
+        )}
         {progress.rounds === 0 && <Demo />}
         <ol className="steps" aria-label="How it works">
           <li>

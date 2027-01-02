@@ -10,6 +10,7 @@ import { PATTERN_NAMES, type Progress } from './progress'
 import { Plan } from './Plan'
 import { BlindSpots, CountUp } from './Results'
 import { ShareRound } from './ShareRound'
+import { SecretCard, TomorrowCard } from './Tomorrow'
 import type { Pose } from './Tuxie'
 import { Waitlist } from './Waitlist'
 
@@ -153,7 +154,9 @@ export function LookSummary({
             Another 5
           </button>
         )}
-        <RuleNews items={items} results={results} progress={progress} />
+        <SecretCard progress={progress} />
+        <RuleNews items={items} progress={progress} />
+        <TomorrowCard progress={progress} />
         <ShareRound items={items} score={score} />
       </section>
       <BlindSpots progress={progress} onTopic={onTopic} />
@@ -164,30 +167,19 @@ export function LookSummary({
   )
 }
 
-/** What this round changed: rules put right after an earlier miss, and missed ones that will return. */
-function RuleNews({ items, results, progress }: { items: Item[]; results: boolean[]; progress: Progress }) {
+/** What this round changed: rules put right after an earlier miss. */
+function RuleNews({ items, progress }: { items: Item[]; progress: Progress }) {
   const points = [...new Set(items.map((i) => i.point))]
   const fixed = points.filter((p) => progress.fixed?.[p] === progress.rounds)
-  const back = [...new Set(items.filter((i, n) => !results[n] && progress.missed?.[i.id] !== undefined).map((i) => i.point))]
-  if (!fixed.length && !back.length) return null
+  if (!fixed.length) return null
   return (
     <div className="lk-news">
-      {fixed.length > 0 && (
-        <p className="good">
-          <b>You missed this before. Not today:</b>
-          {fixed.map((p) => (
-            <span key={p}>{POINTS[p]}</span>
-          ))}
-        </p>
-      )}
-      {back.length > 0 && (
-        <p>
-          <b>Coming back soon, to check it stuck:</b>
-          {back.map((p) => (
-            <span key={p}>{POINTS[p]}</span>
-          ))}
-        </p>
-      )}
+      <p className="good">
+        <b>You missed this before. Not today:</b>
+        {fixed.map((p) => (
+          <span key={p}>{POINTS[p]}</span>
+        ))}
+      </p>
     </div>
   )
 }
