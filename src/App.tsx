@@ -210,6 +210,7 @@ export default function App() {
           onTopic={startTopic}
           onExam={startExam}
           onExamDate={setExamDate}
+          onFelt={() => update({ ...progress, felt: true })}
         />
       </main>
     )

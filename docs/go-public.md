@@ -2,6 +2,16 @@
 
 Written 2026-12-23. Replaces the channel order in `launch-plan.md`; its research is in `launch-channels.md`.
 
+> **Simplified on 2027-01-02: one post, then react.** This replaces the dated steps below; they stay as a store of texts and research.
+>
+> 1. **One post without a link** in Učitelé angličtiny: teachers with FCE students who want to try Tuxie name a topic in the comments. Asking for the link is the demand test.
+> 2. **Each teacher who asks gets one link** to their topic (`?topic=…&src=cz-ucitele`), after the phone check in Messenger.
+> 3. **Only if nobody asks:** the same post in Lektoři angličtiny, then paid testers or one Google Search test of at most 1,000 Kč.
+>
+> - **Demand:** 3 or more teachers ask within 3 days of the post being visible. **No demand from teachers:** nobody asks in either group. A post that was never approved tests nothing.
+> - **The count starts the day after the first link goes out.** 5 January is the planned day; if the first link goes out later, move `TUXIE_LAUNCH`. `npm run readout` also shows the answers to "Useful for your exam?".
+> - **Who it's for:** people aged 16+ in Czechia with a B2 First exam this spring, reached through their teachers. C1 Advanced waits: every sentence we have is written for B2 First.
+
 **Goal:** 10 strangers who come back on a later day, by **Sunday 17 January 2027**.
 **Your time:** about 10 minutes on each marked day, 9 days in all. Nothing costs money.
 **Who does what:** 👤 is you, 🤖 is an agent. Nothing is sent or posted without you.
@@ -108,7 +118,7 @@ In Tucumán, end the link with `src=fb-tucuman` instead.
 ```text
 Dobrý den, mám pro vás krátkou gramatickou rozcvičku na úrovni B2, klidně si ji vezměte do hodiny.
 
-Studenti dostanou na mobil pět vět a hledají v nich chybu. U každé je krátké pravidlo v angličtině. Trvá to asi minutu a půl, je to zdarma a bez registrace.
+Studenti dostanou na mobil pět krátkých úloh. V některých hledají chybu, v jiných vybírají ze dvou vět tu, která říká, co chtějí říct. U každé je krátké vysvětlení v angličtině. Trvá to asi minutu a půl, je to zdarma a bez registrace.
 
 Každé téma má svůj odkaz, stačí ho poslat třídě:
 
@@ -174,7 +184,7 @@ Expect most posts to do little. A post with no answers is a normal result, not a
 
 - **Cold emails or calls to schools.** Czech law wants consent for the emails, and our two notes disagree on calls.
 - **Reddit.** One B2 First post in ten days, and the English subreddits ban promotion.
-- **Friends as testers, ads, or a price** before 10 people come back.
+- **Friends as testers, ads beyond the one test above, or a price** before 10 people come back.
 - **Fake accounts, fake reviews, or a story that isn't yours.**
 
 ## Watch out for

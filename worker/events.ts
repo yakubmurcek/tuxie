@@ -1,5 +1,5 @@
 /** Anonymous funnel events. Only these names are counted; anything else is dropped. */
-export const EVENT_NAMES = ['visit', 'return', 'comeback', 'round_start', 'round_done', 'signup', 'answer', 'exam_done', 'share', 'reminder', 'report'] as const
+export const EVENT_NAMES = ['visit', 'return', 'comeback', 'round_start', 'round_done', 'signup', 'answer', 'exam_done', 'share', 'reminder', 'report', 'felt'] as const
 export type EventName = (typeof EVENT_NAMES)[number]
 
 export interface FunnelEvent {
@@ -10,6 +10,8 @@ export interface FunnelEvent {
   answer?: AnswerStats
   /** Only for 'report': a player says this item is wrong, and why. */
   report?: { item: string; reason: string }
+  /** Only for 'felt': what a player thought of their first round, one of FELT. */
+  felt?: string
 }
 
 export interface AnswerStats {
@@ -29,6 +31,7 @@ export interface AnswerStats {
 
 const ITEM_ID = /^[a-z0-9-]{1,40}$/
 const REASONS = ['also-right', 'unnatural', 'rule-unclear']
+const FELT = ['useful', 'easy', 'hard', 'no-exam']
 const SPOTS = ['found', 'missed', 'looks-good-wrong', 'clean-ok', 'clean-wrong', 'meant', 'not-meant']
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '')
 const ms = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(v, 600_000)) : 0)
@@ -57,13 +60,14 @@ export function parseEvent(body: string): FunnelEvent | null {
     return null
   }
   if (!data || typeof data !== 'object') return null
-  const { e, src, a, r } = data as { e?: unknown; src?: unknown; a?: unknown; r?: { item?: unknown; reason?: unknown } | null }
+  const { e, src, a, r, o } = data as { e?: unknown; o?: unknown; src?: unknown; a?: unknown; r?: { item?: unknown; reason?: unknown } | null }
   if (typeof e !== 'string' || !(EVENT_NAMES as readonly string[]).includes(e)) return null
   const source = typeof src === 'string' ? src.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) : ''
   if (e === 'report') {
     if (typeof r?.item !== 'string' || !ITEM_ID.test(r.item) || typeof r.reason !== 'string' || !REASONS.includes(r.reason)) return null
     return { name: 'report', source, report: { item: r.item, reason: r.reason } }
   }
+  if (e === 'felt') return typeof o === 'string' && FELT.includes(o) ? { name: 'felt', source, felt: o } : null
   if (e !== 'answer') return { name: e as EventName, source }
   const answer = parseAnswer(a)
   return answer ? { name: 'answer', source, answer } : null
@@ -82,6 +86,7 @@ export function eventPoint(event: FunnelEvent, country: string) {
   const a = event.answer
   if (event.report)
     return { indexes: ['report'], blobs: ['report', event.source, country.slice(0, 2), event.report.item, event.report.reason], doubles: [1] }
+  if (event.felt) return { indexes: ['felt'], blobs: ['felt', event.source, country.slice(0, 2), event.felt], doubles: [1] }
   if (!a) return { indexes: [event.name], blobs: [event.name, event.source, country.slice(0, 2)], doubles: [1] }
   return {
     indexes: [event.name],

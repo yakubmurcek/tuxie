@@ -60,6 +60,14 @@ const reports = await sql(`SELECT blob4 AS item, blob5 AS reason, SUM(_sample_in
 FROM tuxie_events WHERE blob1 = 'report' AND ${window} AND ${notUs}
 GROUP BY item, reason ORDER BY reports DESC LIMIT 20`)
 
+const felt = await sql(`SELECT blob2 AS source,
+  sumIf(_sample_interval, blob4 = 'useful') AS useful,
+  sumIf(_sample_interval, blob4 = 'easy') AS too_easy,
+  sumIf(_sample_interval, blob4 = 'hard') AS too_hard,
+  sumIf(_sample_interval, blob4 = 'no-exam') AS no_exam
+FROM tuxie_events WHERE blob1 = 'felt' AND ${window} AND ${notUs}
+GROUP BY source ORDER BY useful DESC`)
+
 // The target counts from launch day for 14 days, whatever window the funnel uses.
 let headline = `Tuxie: not launched yet, so no target count (set TUXIE_LAUNCH)`
 if (launch) {
@@ -75,6 +83,9 @@ console.log(`\nStrangers only, ${since ? `since ${since}` : 'last 7 days'}.\n`)
 console.log('Funnel per source (started, finished = rounds; part4_sets = Part 4 sets finished, not in those two; comebacks = practised on a later day):')
 if (!funnel.length) console.log('  no visits yet')
 else console.table(funnel.map((r) => ({ ...r, source: r.source || '(none)' })))
+console.log('"Useful for your exam?" after the first round:')
+if (felt.length) console.table(felt.map((r) => ({ ...r, source: r.source || '(none)' })))
+else console.log('  no answers yet')
 console.log('Most-missed sentences (at least 10 answers):')
 if (missed.length) console.table(missed)
 else console.log('  not enough answers yet')
