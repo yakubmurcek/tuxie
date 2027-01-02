@@ -127,6 +127,7 @@ function Question({ t, n, total, onNext }: { t: Transformation; n: number; total
             <span className={fits ? 'ok' : ''}>{fits && '✓ '}{words} of 2–5 words</span>
             <span className={keyed ? 'ok' : ''}>{keyed ? `✓ ${t.key} used` : `${t.key} still missing`}</span>
           </p>
+          {words > answer.trim().split(/\s+/).length && <p className="exam-short">Short forms like “haven't” count as two words, as in the exam.</p>}
           <button className="primary wide" disabled={!ready}>
             Check
           </button>

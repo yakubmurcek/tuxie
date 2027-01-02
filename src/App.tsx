@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { interludeAfter, type Interlude } from './coach'
 import { ExamCard, ExamSet } from './Exam'
 import type { PatternId } from './items/types'
@@ -34,6 +34,9 @@ const LINK = parseLink(location.search, BANK)
 /** Set only when this tab opens the link for the first time; a reload continues where the player was. */
 const FRESH_LINK = LINK && isNewLink(location.search) ? LINK : null
 
+/** How long the next sentence ignores taps after Tuxie's moment closes. */
+const SETTLE_MS = 600
+
 const roundScreen = (r: Round): Screen => ({ name: 'round', ...r, index: 0, results: [] })
 const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.exam?.seen ?? []), index: 0, marks: [] })
 
@@ -61,6 +64,18 @@ export default function App() {
   const [interlude, setInterlude] = useState<Interlude | null>(null)
   // The last moment shown this round, kept after it closes so two tips never come back to back.
   const lastMoment = useRef<Interlude['kind'] | null>(null)
+
+  // His moment closes by itself, so a tap meant for it can land just after: the sentence behind waits a beat.
+  const [settling, setSettling] = useState(false)
+  const closeMoment = useCallback(() => {
+    setInterlude(null)
+    setSettling(true)
+  }, [])
+  useEffect(() => {
+    if (!settling) return
+    const t = setTimeout(() => setSettling(false), SETTLE_MS)
+    return () => clearTimeout(t)
+  }, [settling])
 
   const go = (next: Screen) => {
     lastMoment.current = null
@@ -136,7 +151,7 @@ export default function App() {
             index={screen.index}
             total={screen.items.length}
             streak={streakOf(screen.results)}
-            paused={!!interlude}
+            paused={!!interlude || settling}
             onDone={onDone}
           />
         ) : (
@@ -149,11 +164,11 @@ export default function App() {
             index={screen.index}
             total={screen.items.length}
             streak={streakOf(screen.results)}
-            paused={!!interlude}
+            paused={!!interlude || settling}
             onDone={onDone}
           />
         )}
-        {interlude && <CoachMoment moment={interlude} onClose={() => setInterlude(null)} />}
+        {interlude && <CoachMoment moment={interlude} onClose={closeMoment} />}
       </main>
     )
   }

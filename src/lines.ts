@@ -37,7 +37,7 @@ export const LINES: Record<Moment, string[]> = {
     'One word here could cost a mark.',
     'Slip, or all fine? You decide.',
     'Slow eyes, quick finger.',
-    'Trust your ear. What sounds off?',
+    'Trust your ear. Does it sound right?',
     'Every slip you catch here counts.',
   ],
   spotStreak: ["You're on a roll. Stay sharp.", 'Nice run. Examiner hat on.', 'Hot streak. This one is sneakier.'],

@@ -95,7 +95,7 @@ export function hintFor(item: Item): string {
 export function examLine(items: Item[], results: boolean[]): string {
   const caught = items.filter((it, i) => it.kind === 'error' && results[i]).length
   const errors = items.filter((it) => it.kind === 'error').length
-  if (caught === 0) return 'Each slip you saw now, you know for the exam.'
+  if (caught === 0) return 'Better to meet these slips here than in the exam.'
   if (caught === errors && errors > 1) return `Caught ${caught === 2 ? 'both' : `all ${caught}`} slips an examiner would mark.`
   return `Caught ${caught} of ${errors} ${errors === 1 ? 'slip' : 'slips'} an examiner would mark.`
 }

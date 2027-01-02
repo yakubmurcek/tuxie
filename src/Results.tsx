@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Icon } from './Icons'
 import { BANK } from './items/bank'
 import type { PatternId } from './items/types'
-import { daysThisWeek, PATTERN_NAMES, spotOf, type Progress } from './progress'
+import { daysThisWeek, FEW_TRIES, PATTERN_NAMES, spotOf, type Progress } from './progress'
 
 const WEEK_GOAL = 4
 
@@ -49,7 +49,7 @@ export function BlindSpots({ progress, onTopic }: { progress: Progress; onTopic:
   const [all, setAll] = useState(false)
   const ids = [...new Set(BANK.map((i) => i.pattern))] as PatternId[]
   const rows = ids
-    .map((id) => ({ id, ...spotOf(progress.patterns[id]) }))
+    .map((id) => ({ id, stat: progress.patterns[id], ...spotOf(progress.patterns[id]) }))
     .sort((a, b) => (a.rate ?? 2) - (b.rate ?? 2))
   return (
     <section className="card spots">
@@ -67,7 +67,7 @@ export function BlindSpots({ progress, onTopic }: { progress: Progress; onTopic:
             aria-label={`Practise ${PATTERN_NAMES[r.id]}, ${r.label}`}
           >
             <span className="spot-top">
-              <span className="spot-pct">{r.rate === null ? 'New' : `${Math.round(r.rate * 100)}%`}</span>
+              <span className="spot-pct">{r.rate === null ? 'New' : r.stat && r.stat.tries < FEW_TRIES ? `${r.stat.right}/${r.stat.tries}` : `${Math.round(r.rate * 100)}%`}</span>
               <Icon name="arrow" size={18} />
             </span>
             <span className="spot-name">{PATTERN_NAMES[r.id]}</span>
