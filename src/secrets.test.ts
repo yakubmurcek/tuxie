@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyProgress, finishRound } from './progress'
+import { countWords } from './transform'
 import { SECRETS, secretToday, secretTomorrow } from './secrets'
 
 const day = (d: number) => new Date(2027, 0, d, 18)
@@ -24,6 +25,14 @@ describe('one secret exam tip a day', () => {
     expect(secretTomorrow(p, day(SECRETS.length))).toBe(SECRETS.at(-1))
     p = finishRound(p, day(SECRETS.length + 1))
     expect(secretTomorrow(p, day(SECRETS.length + 1))).toBeNull()
+  })
+  it('shows every tip in two or three short lines', () => {
+    for (const s of SECRETS) {
+      expect(s.rows.length, s.title).toBeGreaterThanOrEqual(2)
+      expect(s.rows.length, s.title).toBeLessThanOrEqual(3)
+      for (const r of s.rows) expect(r.text.length + r.verdict.length, r.text).toBeLessThanOrEqual(46)
+      for (const r of s.rows) if (r.limit) expect(countWords(r.text) <= r.limit, r.text).toBe(r.tone === 'good')
+    }
   })
   it('names a source for every tip', () => {
     for (const s of SECRETS) expect(s.url).toMatch(/^https:\/\/www\.cambridgeenglish\.org\//)

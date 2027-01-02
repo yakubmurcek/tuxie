@@ -51,12 +51,8 @@ export function RichScene({ context, reply, children }: { context: string; reply
     return (
       <div className="rs rs-mail">
         <div className="rs-mail-bar" aria-hidden>
-          <Icon name="mail" size={16} />
-          New email
-        </div>
-        <div className="rs-field">
-          <span>To</span>
-          <b>{s.who}</b>
+          <Icon name="mail" size={20} />
+          To: <b>{s.who}</b>
         </div>
         <div className="rs-field">
           <span>Subject</span>
@@ -79,7 +75,10 @@ export function RichScene({ context, reply, children }: { context: string; reply
           <i />
           <i />
           <i />
-          <span>Team chat</span>
+          <b>
+            <Icon name="hash" size={14} />
+            team
+          </b>
         </div>
         <div className="rs-team-body">
           <div className="rs-rail" aria-hidden>
@@ -89,13 +88,6 @@ export function RichScene({ context, reply, children }: { context: string; reply
             <i />
           </div>
           <div className="rs-channel">
-            <div className="rs-channel-head" aria-hidden>
-              <b>
-                <Icon name="hash" size={14} />
-                team
-              </b>
-              <small>8 members</small>
-            </div>
             <div className="rs-msg">
               <span className="rs-avatar sq" aria-hidden>
                 Y
@@ -133,7 +125,10 @@ export function RichScene({ context, reply, children }: { context: string; reply
           <span className="rs-plate">{teacher ? 'Teacher' : interview ? 'Interviewer' : 'Shop assistant'}</span>
         </div>
         <div className="rs-you">
-          <div className="rs-said">{children}</div>
+          <div className="rs-said">
+            {children}
+            <Tail />
+          </div>
           <span className="rs-you-tag" aria-hidden>
             You
           </span>
@@ -164,15 +159,32 @@ export function RichScene({ context, reply, children }: { context: string; reply
         <span className="rs-day" aria-hidden>
           Today
         </span>
-        <div className="rs-out">{children}</div>
-        <span className="rs-receipt" aria-hidden>
-          Delivered
-        </span>
-        {answer && <div className="rs-in">{answer}</div>}
+        <div className="rs-out">
+          {children}
+          <span className="rs-sent" aria-hidden>
+            9:41 <Icon name="ticks" size={16} />
+          </span>
+          <Tail />
+        </div>
+        {answer && (
+          <div className="rs-in">
+            {answer}
+            <Tail />
+          </div>
+        )}
+        <span className="rs-homebar" aria-hidden />
       </div>
     </div>
   )
 }
+
+/** The corner of a message or speech bubble that points at who says it. */
+const Tail = () => (
+  <svg className="rs-tail" viewBox="0 0 24 22" width="24" height="22" aria-hidden>
+    <path d="M0 0H13C13 9 16 16 23 20.5C14 22.5 5 20 0 14z" />
+    <path className="edge" d="M13 0C13 9 16 16 23 20.5C14 22.5 5 20 0 16" />
+  </svg>
+)
 
 /** What the other person answers, or three dots while they write it. */
 function Reply({ text }: { text: string }) {
