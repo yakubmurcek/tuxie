@@ -9,6 +9,7 @@ Live now:
 - `visit`, `round_start` (answered sentence 1), `round_done`, `comeback` (see the target below), `signup`; each with source (`?src=` or `?utm_source=`, read from the address, never stored) and country.
 - `answer` per sentence: item id, outcome (found / missed / looks-good-wrong / clean-ok / clean-wrong, or meant / not-meant for a choice of meaning), tapped word, picked option, right or wrong, ms to first tap, ms to answer.
 - `exam_done` (a Part 4 set finished), `share`, `reminder` (calendar reminder asked for), `report` per sentence: item id + one of three fixed reasons, never free text.
+- `felt`: one tap after a player's very first round, "Useful for your exam?" (`useful`, `easy`, `hard`, `no-exam`), never free text. It shows whether the visitors are B2 First candidates at all, and whether those who are find it useful. The device keeps only that it was answered.
 - `return` is still accepted by the worker but no longer sent (d9ba400); old rows count return visits, not people.
 
 Planned (add to `answer` or new events when the redesign lands):

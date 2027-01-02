@@ -2,13 +2,15 @@
 
 Written 2026-12-23. Replaces the channel order in `launch-plan.md`; its research is in `launch-channels.md`.
 
-> **Order and dates changed on 2027-01-02.** Where this page and the list below differ, the list wins.
+> **Simplified on 2027-01-02: one post, then react.** This replaces the dated steps below; they stay as a store of texts and research.
 >
-> - **First link: Saturday 2 January**, in Success With Cambridge English (was 5 January). Comebacks count from 3 January, so the 14 days end on 16 January and we read them on the 17th: `npm run readout -- --since 2027-01-02 --launch 2027-01-03`.
+> 1. **One post without a link** in Učitelé angličtiny: teachers with FCE students who want to try Tuxie name a topic in the comments. Asking for the link is the demand test.
+> 2. **Each teacher who asks gets one link** to their topic (`?topic=…&src=cz-ucitele`), after the phone check in Messenger.
+> 3. **Only if nobody asks:** the same post in Lektoři angličtiny, then paid testers or one Google Search test of at most 1,000 Kč.
+>
+> - **Demand:** 3 or more teachers ask within 3 days of the post being visible. **No demand from teachers:** nobody asks in either group. A post that was never approved tests nothing.
+> - **The count starts the day after the first link goes out.** 5 January is the planned day; if the first link goes out later, move `TUXIE_LAUNCH`. `npm run readout` also shows the answers to "Useful for your exam?".
 > - **Who it's for:** people aged 16+ in Czechia with a B2 First exam this spring, reached through their teachers. C1 Advanced waits: every sentence we have is written for B2 First.
-> - **Ads:** one Google Search test, at most 1,000 Kč in total over 7 days, run by Jakub. It tests whether people who search for FCE practice finish a round. Ads beyond that still wait for 10 comebacks.
-> - **Tucumán is off the list:** it is outside Czechia, and private.
-> - **The class text for teachers** must say that some tasks are a choice between two sentences; a topic link is no longer five mistakes to find.
 
 **Goal:** 10 strangers who come back on a later day, by **Sunday 17 January 2027**.
 **Your time:** about 10 minutes on each marked day, 9 days in all. Nothing costs money.

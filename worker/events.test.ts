@@ -42,4 +42,11 @@ describe('funnel events', () => {
     expect(parseEvent('{"e":"report","r":{"item":"sva-03","reason":"free text"}}')).toBeNull()
     expect(parseEvent('{"e":"report","r":null}')).toBeNull()
   })
+
+  it('counts what a player thought of a round, only from the fixed answers', () => {
+    const e = parseEvent('{"e":"felt","src":"cz-ucitele","o":"hard","note":"me@x.cz"}')
+    expect(eventPoint(e!, 'CZ').blobs).toEqual(['felt', 'cz-ucitele', 'CZ', 'hard'])
+    expect(parseEvent('{"e":"felt","o":"I am Jana"}')).toBeNull()
+    expect(parseEvent('{"e":"felt"}')).toBeNull()
+  })
 })

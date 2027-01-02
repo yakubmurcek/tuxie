@@ -29,6 +29,15 @@ export const trackReport = (item: string, reason: ReportReason) => {
   phCapture('report', { item, reason, src: visitSource() })
 }
 
+/** What a player thought of their first round; 'no-exam' = they aren't taking B2 First. */
+export type Felt = 'useful' | 'easy' | 'hard' | 'no-exam'
+
+/** Counts that one tap (anonymous). */
+export const trackFelt = (o: Felt) => {
+  send({ e: 'felt', src: visitSource(), o })
+  phCapture('felt', { answer: o, src: visitSource() })
+}
+
 /** Set on Jakub's and the agents' own browsers by opening the app once with ?team=1 (?team=0 clears it). */
 const TEAM_KEY = 'tuxie.team'
 

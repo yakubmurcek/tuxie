@@ -30,6 +30,8 @@ export interface Progress {
   examDate?: string
   /** Part 4 questions already done, and the marks collected on them. */
   exam?: { seen: string[]; marks: number; outOf: number }
+  /** Said once what they thought of the first round, so it isn't asked again. What they said is not kept. */
+  felt?: true
 }
 
 const KEY = 'tuxie.progress.v1'

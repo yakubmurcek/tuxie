@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { closesMoment, type Interlude } from './coach'
+import { FeltAsk } from './Felt'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import { ExamCard } from './Exam'
@@ -78,6 +79,7 @@ export function LookSummary({
   onTopic,
   onExam,
   onExamDate,
+  onFelt,
 }: {
   items: Item[]
   results: boolean[]
@@ -88,13 +90,24 @@ export function LookSummary({
   onTopic: (pattern: PatternId) => void
   onExam: () => void
   onExamDate: (date: string | undefined) => void
+  onFelt: () => void
 }) {
+  // Decided when the summary opens, so the thank-you stays after the answer is saved.
+  const [asks] = useState(progress.rounds === 1 && !progress.felt)
   const score = results.filter(Boolean).length
   // A round on one topic (a teacher's link, or a blind spot) goes on with that topic.
   const topic = items.length > 1 && items.every((i) => i.pattern === items[0].pattern) ? items[0].pattern : null
   const best = results.reduce((acc, ok) => ({ run: ok ? acc.run + 1 : 0, max: Math.max(acc.max, ok ? acc.run + 1 : 0) }), { run: 0, max: 0 }).max
   const popped = score >= results.length - 1
   const pose: Pose = score === results.length ? 'cheer' : popped ? 'jump' : 'watch'
+  const coach = (says: string) => (
+    <div className="lk-coach talk">
+      <Bubble say="summary" className="lk-bubble">
+        {says}
+      </Bubble>
+      <Guide pose={pose} size={GUIDE_SIZE} className="lk-guide" />
+    </div>
+  )
   return (
     <>
       <section className={`lk-sum ${popped ? 'popped' : ''}`}>
@@ -133,12 +146,7 @@ export function LookSummary({
             ))}
           </ol>
         </div>
-        <div className="lk-coach talk">
-          <Bubble say="summary" className="lk-bubble">
-            {lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join())}
-          </Bubble>
-          <Guide pose={pose} size={GUIDE_SIZE} className="lk-guide" />
-        </div>
+        {asks ? <FeltAsk onAnswer={onFelt} after={coach('Thanks, that helps!')} /> : coach(lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join()))}
         {topic ? (
           <>
             <button className="primary wide" onClick={() => onTopic(topic)}>

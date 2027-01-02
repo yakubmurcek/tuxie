@@ -440,6 +440,13 @@ label.plan-row { align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .exam-done { align-items: center; text-align: center; }
 .exam-done .lk-score { margin-block: 8px; line-height: 0.9; }
 .exam-done .tag { align-self: center; }
+/* One question after the first round, as tall as Tuxie, whose place it takes */
+.felt { background: #fff; border-radius: 20px; padding: 10px 12px 12px; box-shadow: 0 0 0 1.5px var(--line); text-align: center; }
+.felt b { font-family: var(--display); font-weight: 900; }
+.felt div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.felt button { border: 2px solid var(--line); border-radius: 99px; background: #fff; color: var(--ink); min-height: 44px; padding: 4px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.felt-after { outline: none; }
+@media (max-width: 350px) { .felt div { grid-template-columns: 1fr 1fr; } }
 .share .ic { color: var(--brand); }
 .foot { text-align: center; color: var(--muted); font-size: 13px; }
 .foot a { color: var(--brand); font-weight: 700; }
