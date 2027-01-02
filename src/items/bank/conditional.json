@@ -461,5 +461,32 @@
     "context": "Chat with a classmate",
     "sentence": "I wish we didn't have a test on my birthday.",
     "rule": "'Wish' about a present fact you don't like takes the past form: didn't have."
+  },
+  {
+    "kind": "error",
+    "id": "conditional-23",
+    "pattern": "conditional",
+    "point": "if-first",
+    "context": "Message to a classmate",
+    "wrong": "I'll send you my notes if you will miss the lesson tomorrow.",
+    "correct": "I'll send you my notes if you miss the lesson tomorrow.",
+    "error": "will miss",
+    "fix": "miss",
+    "also": [
+      "if"
+    ],
+    "distractors": [
+      "would miss",
+      "missed"
+    ],
+    "why": [
+      "'Would' doesn't go in the 'if' part here. For a real chance, use the present: miss.",
+      "'Missed' makes it imagined, but 'I'll send' is a real offer."
+    ],
+    "rule": "After 'if', use the present for a real future chance: if you miss.",
+    "example": {
+      "wrong": "We'll get wet if it will rain.",
+      "right": "We'll get wet if it rains."
+    }
   }
 ]

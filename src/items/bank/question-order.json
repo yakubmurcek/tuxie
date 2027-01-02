@@ -352,5 +352,29 @@
       "wrong": "She asked where had I put it.",
       "right": "She asked where I had put it."
     }
+  },
+  {
+    "kind": "error",
+    "id": "question-order-17",
+    "pattern": "question-order",
+    "point": "indirect",
+    "context": "Chat with a classmate",
+    "wrong": "Do you know what page are we on?",
+    "correct": "Do you know what page we are on?",
+    "error": "are we",
+    "fix": "we are",
+    "distractors": [
+      "do we",
+      "is we"
+    ],
+    "why": [
+      "The verb here is 'be', so 'do' has no place.",
+      "'We' never goes with 'is'."
+    ],
+    "rule": "After 'Do you know', the second part keeps normal word order: we are.",
+    "example": {
+      "wrong": "Do you know where is room 12?",
+      "right": "Do you know where room 12 is?"
+    }
   }
 ]

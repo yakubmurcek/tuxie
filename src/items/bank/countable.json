@@ -517,5 +517,29 @@
     "context": "Chat with a classmate",
     "sentence": "Physics is my favourite subject, but maths is easier.",
     "rule": "'Physics' and 'maths' end in -s but are singular, so 'is' is right."
+  },
+  {
+    "kind": "error",
+    "id": "countable-25",
+    "pattern": "countable",
+    "point": "much-many",
+    "context": "Chat with a classmate",
+    "wrong": "How much pages does the essay have to be?",
+    "correct": "How many pages does the essay have to be?",
+    "error": "much",
+    "fix": "many",
+    "distractors": [
+      "long",
+      "a lot"
+    ],
+    "why": [
+      "'How long' asks about length, not number, so it can't go before 'pages'.",
+      "'A lot' never goes after 'how' to ask about a number."
+    ],
+    "rule": "You can count pages, so ask 'how many'.",
+    "example": {
+      "wrong": "How much lessons do we have today?",
+      "right": "How many lessons do we have today?"
+    }
   }
 ]

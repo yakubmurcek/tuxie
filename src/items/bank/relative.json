@@ -449,5 +449,29 @@
       "wrong": "I found a letter writing in French.",
       "right": "I found a letter written in French."
     }
+  },
+  {
+    "kind": "error",
+    "id": "relative-21",
+    "pattern": "relative",
+    "point": "who-which",
+    "context": "Chat with a classmate",
+    "wrong": "The student which won the science prize is only fourteen.",
+    "correct": "The student who won the science prize is only fourteen.",
+    "error": "which",
+    "fix": "who",
+    "distractors": [
+      "whose",
+      "what"
+    ],
+    "why": [
+      "'Whose' shows that something belongs to someone: 'the student whose bag…'",
+      "'What' can't come after a noun like 'student'."
+    ],
+    "rule": "A student is a person, so use 'who'.",
+    "example": {
+      "wrong": "The teacher which helped me was kind.",
+      "right": "The teacher who helped me was kind."
+    }
   }
 ]

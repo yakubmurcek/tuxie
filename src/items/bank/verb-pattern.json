@@ -623,5 +623,32 @@
     "context": "Message to the class chat",
     "sentence": "I suggest meeting in the library after the last lesson.",
     "rule": "'Suggest' takes -ing when you say what to do: suggest meeting."
+  },
+  {
+    "kind": "error",
+    "id": "verb-pattern-29",
+    "pattern": "verb-pattern",
+    "point": "verb-bare",
+    "context": "Chat with a classmate",
+    "wrong": "Our teacher never lets us to use our phones in class.",
+    "correct": "Our teacher never lets us use our phones in class.",
+    "error": "to use",
+    "fix": "use",
+    "also": [
+      "lets"
+    ],
+    "distractors": [
+      "using",
+      "used"
+    ],
+    "why": [
+      "After 'let someone' the verb has no -ing.",
+      "After 'let someone' you need the base verb, not the past."
+    ],
+    "rule": "Let + person + verb without 'to': lets us use.",
+    "example": {
+      "wrong": "My parents let me to stay out late.",
+      "right": "My parents let me stay out late."
+    }
   }
 ]

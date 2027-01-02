@@ -596,5 +596,29 @@
       "wrong": "I was tired because I have slept badly.",
       "right": "I was tired because I had slept badly."
     }
+  },
+  {
+    "kind": "error",
+    "id": "past-vs-perfect-29",
+    "pattern": "past-vs-perfect",
+    "point": "finished-time",
+    "context": "Email to a teacher",
+    "wrong": "I have handed in my project last Thursday, but it isn't on your list.",
+    "correct": "I handed in my project last Thursday, but it isn't on your list.",
+    "error": "have handed",
+    "fix": "handed",
+    "distractors": [
+      "had handed",
+      "hand"
+    ],
+    "why": [
+      "'Had handed' needs a later moment in the past to look back from, and there isn't one.",
+      "'Hand' is the present, but last Thursday is over."
+    ],
+    "rule": "'Last Thursday' is a finished time, so use the past simple: handed in.",
+    "example": {
+      "wrong": "I have lost my bag last week.",
+      "right": "I lost my bag last week."
+    }
   }
 ]

@@ -292,5 +292,29 @@
     "context": "Message to a classmate",
     "sentence": "I can't talk now. I'm at school until three.",
     "rule": "When you're there as a student, it's 'at school', without 'the'."
+  },
+  {
+    "kind": "error",
+    "id": "article-14",
+    "pattern": "article",
+    "point": "a-needed",
+    "context": "Chat with a classmate",
+    "wrong": "Do we have test on Monday or just the presentation?",
+    "correct": "Do we have a test on Monday or just the presentation?",
+    "error": "have test",
+    "fix": "have a test",
+    "distractors": [
+      "have an test",
+      "have one tests"
+    ],
+    "why": [
+      "'Test' starts with a consonant sound, so it takes 'a', not 'an'.",
+      "'One' needs a singular noun: one test."
+    ],
+    "rule": "'Test' is one countable thing, so it needs 'a'.",
+    "example": {
+      "wrong": "I have question about the homework.",
+      "right": "I have a question about the homework."
+    }
   }
 ]
