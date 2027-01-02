@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Tuxie } from './Tuxie'
 import { daysToExam, localDay, type Progress } from './progress'
-import { googleUrl } from './reminder'
+import { packPlace } from './carry'
+import { Remind } from './Remind'
 import { Week } from './Results'
-import { track } from './track'
 
 const TIMES = ['07:00', '08:00', '12:30', '16:00', '18:00', '20:00', '21:30']
 /** Without an exam date the reminder stops by itself after this many days. */
@@ -16,13 +16,10 @@ export function Plan({ progress, onExamDate }: { progress: Progress; onExamDate:
   const days = daysToExam(progress)
   const ahead = days !== null && days >= 0
 
-  const remind = () => {
+  const reminder = () => {
     const last = new Date()
     last.setDate(last.getDate() + DEFAULT_DAYS)
-    const r = { from: today, until: ahead ? progress.examDate! : localDay(last), time }
-    track('reminder')
-    if (/android/i.test(navigator.userAgent)) window.open(googleUrl(r, location.origin), '_blank', 'noopener')
-    else location.assign(`/api/reminder?${new URLSearchParams({ ...r })}`)
+    return { from: today, until: ahead ? progress.examDate! : localDay(last), time, back: packPlace(progress) }
   }
 
   return (
@@ -45,11 +42,9 @@ export function Plan({ progress, onExamDate }: { progress: Progress; onExamDate:
             ))}
           </select>
         </label>
-        <button className="ghost" onClick={remind}>
-          Remind me
-        </button>
+        <Remind reminder={reminder}>Remind me</Remind>
       </div>
-      <small>Adds a reminder to your own calendar{ahead ? ' until your exam' : ` for ${DEFAULT_DAYS} days`}. No email needed.</small>
+      <small>In your own calendar, {ahead ? 'until your exam' : `for ${DEFAULT_DAYS} days`}.</small>
     </section>
   )
 }

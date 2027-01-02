@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
  */
 const PATHS = {
   check: <path d="M5 12.5 10 17.5 19 7" />,
+  ticks: <path d="M1.5 12.5 6 17 15 7.5M11 16l1 1L21.5 7.5" />,
   cross: <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />,
   ok: (
     <>
@@ -29,12 +30,7 @@ const PATHS = {
       <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6" />
     </>
   ),
-  crystal: (
-    <>
-      <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
-      <path d="m9.5 4.5 2.5 2.5 2.5-2.5M9.5 19.5l2.5-2.5 2.5 2.5" />
-    </>
-  ),
+  bolt: <path d="M13.5 2.5 5 13.5h5.5L9.5 21.5 19 10h-6z" fill="currentColor" />,
   smile: (
     <>
       <path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z" className="ic-tint" />
@@ -42,9 +38,23 @@ const PATHS = {
     </>
   ),
   chevron: <path d="M6.5 9.5 12 15l5.5-5.5" />,
+  play: <path d="M7.5 5v14l11-7z" fill="currentColor" />,
   arrow: <path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" />,
   share: <path d="M12 15V4M7.5 8 12 3.5 16.5 8M5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-5.5" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  lock: (
+    <>
+      <rect className="ic-tint" x="5" y="10.5" width="14" height="10" rx="3" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+    </>
+  ),
+  bell: (
+    <>
+      <path className="ic-tint" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" />
+      <path d="M10 20.5h4" />
+    </>
+  ),
+  again: <path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4.5 4.5v4h4" />,
   more: <path d="M6 12h.01M12 12h.01M18 12h.01" />,
 } satisfies Record<string, ReactNode>
 

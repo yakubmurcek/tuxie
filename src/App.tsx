@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Icon } from './Icons'
 import { interludeAfter, type Interlude } from './coach'
 import { ExamCard, ExamSet } from './Exam'
-import type { PatternId } from './items/types'
+import type { Item, PatternId } from './items/types'
 import { BANK } from './items/bank'
 import { isNewLink, parseLink } from './links'
 import { CoachMoment, LookSummary } from './LookScreens'
@@ -9,48 +10,68 @@ import { MeaningRound } from './Meaning'
 import { Plan } from './Plan'
 import {
   daysToExam,
+  dueRepeats,
   finishRound,
   isComeback,
   loadProgress,
   isNewcomer,
+  localDay,
   missedBefore,
   neverTapped,
   newcomerOrder,
-  pickThemedRound,
+  pickMixedRound,
   pickTopicRound,
   recordAnswer,
   saveProgress,
   type Progress,
-  type Round,
 } from './progress'
 import { BlindSpots } from './Results'
 import { RoundLook } from './RoundLook'
 import { track } from './track'
 import { clearSteps, loadScreen, saveScreen, type Screen } from './session'
 import { MARKS_EACH, pickSet } from './transform'
+import { missedRules } from './reminder'
+import { RemindTomorrow, SecretCard, TomorrowCard } from './Tomorrow'
 import { Tuxie } from './Tuxie'
 
 const LINK = parseLink(location.search, BANK)
 /** Set only when this tab opens the link for the first time; a reload continues where the player was. */
 const FRESH_LINK = LINK && isNewLink(location.search) ? LINK : null
 
-const roundScreen = (r: Round): Screen => ({ name: 'round', ...r, index: 0, results: [] })
+/** How long the next sentence ignores taps after Tuxie's moment closes. */
+const SETTLE_MS = 600
+
+const roundScreen = (items: Item[]): Screen => ({ name: 'round', items, index: 0, results: [] })
 const examScreen = (p: Progress): Screen => ({ name: 'exam', items: pickSet(p.exam?.seen ?? []), index: 0, marks: [] })
+
+/** A finished round or exam set from an earlier day: what was waiting for today is on the start screen. */
+const isOld = (s: Screen, p: Progress) =>
+  (s.name === 'summary' || (s.name === 'exam' && s.index >= s.items.length)) && p.days.at(-1) !== localDay()
 
 function firstScreen(progress: Progress): Screen {
   if (FRESH_LINK) clearSteps()
-  if (FRESH_LINK?.kind === 'set') return roundScreen({ theme: null, items: !isNewcomer(progress) ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items) })
+  if (FRESH_LINK?.kind === 'set') return roundScreen(!isNewcomer(progress) ? FRESH_LINK.items : newcomerOrder(FRESH_LINK.items))
   if (FRESH_LINK?.kind === 'topic') return roundScreen(pickTopicRound(BANK, progress, FRESH_LINK.pattern))
   if (FRESH_LINK?.kind === 'exam') return examScreen(progress)
   const saved = loadScreen(BANK)
   // New visitors skip the start screen and land straight on their first sentence.
-  return saved.name === 'home' && progress.rounds === 0 ? roundScreen(pickThemedRound(BANK, progress)) : saved
+  return saved.name === 'home' && progress.rounds === 0 ? roundScreen(pickMixedRound(BANK, progress)) : isOld(saved, progress) ? { name: 'home' } : saved
 }
 
 export default function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress())
   const [screen, setScreen] = useState<Screen>(() => firstScreen(progress))
   useEffect(() => saveScreen(screen), [screen])
+  // Phones keep a tab open for days: coming back to it tomorrow must show tomorrow.
+  useEffect(() => {
+    const onShow = () => {
+      if (document.visibilityState !== 'visible' || !isOld(screen, progress)) return
+      scrollTo(0, 0) // the tip that opened is at the top
+      setScreen({ name: 'home' })
+    }
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [screen, progress])
 
   const update = (p: Progress) => {
     setProgress(p)
@@ -62,12 +83,24 @@ export default function App() {
   // The last moment shown this round, kept after it closes so two tips never come back to back.
   const lastMoment = useRef<Interlude['kind'] | null>(null)
 
+  // His moment closes by itself, so a tap meant for it can land just after: the sentence behind waits a beat.
+  const [settling, setSettling] = useState(false)
+  const closeMoment = useCallback(() => {
+    setInterlude(null)
+    setSettling(true)
+  }, [])
+  useEffect(() => {
+    if (!settling) return
+    const t = setTimeout(() => setSettling(false), SETTLE_MS)
+    return () => clearTimeout(t)
+  }, [settling])
+
   const go = (next: Screen) => {
     lastMoment.current = null
     scrollTo(0, 0)
     setScreen(next)
   }
-  const start = () => go(roundScreen(pickThemedRound(BANK, progress)))
+  const start = () => go(roundScreen(pickMixedRound(BANK, progress)))
   const startTopic = (pattern: PatternId) => go(roundScreen(pickTopicRound(BANK, progress, pattern)))
   const startExam = () => go(examScreen(progress))
   const setExamDate = (examDate: string | undefined) => update({ ...progress, examDate })
@@ -98,6 +131,13 @@ export default function App() {
       <main>
         <Header />
         <ExamSet items={screen.items} index={screen.index} marks={screen.marks} onMarked={onMarked} onAgain={startExam} onRound={start} />
+        {screen.index >= screen.items.length && (
+          <>
+            <SecretCard progress={progress} />
+            <TomorrowCard progress={progress} />
+            <RemindTomorrow progress={progress} />
+          </>
+        )}
       </main>
     )
   }
@@ -126,7 +166,7 @@ export default function App() {
     // How to answer is said once, on the first sentence that is tapped rather than sent.
     const firstTap = item.kind !== 'meaning' && neverTapped(progress)
     return (
-      <main className={screen.theme ? `in-${screen.theme.id}` : ''}>
+      <main>
         {item.kind === 'meaning' ? (
           <MeaningRound
             key={item.id}
@@ -136,7 +176,7 @@ export default function App() {
             index={screen.index}
             total={screen.items.length}
             streak={streakOf(screen.results)}
-            paused={!!interlude}
+            paused={!!interlude || settling}
             onDone={onDone}
           />
         ) : (
@@ -149,11 +189,11 @@ export default function App() {
             index={screen.index}
             total={screen.items.length}
             streak={streakOf(screen.results)}
-            paused={!!interlude}
+            paused={!!interlude || settling}
             onDone={onDone}
           />
         )}
-        {interlude && <CoachMoment moment={interlude} onClose={() => setInterlude(null)} />}
+        {interlude && <CoachMoment moment={interlude} onClose={closeMoment} />}
       </main>
     )
   }
@@ -175,31 +215,42 @@ export default function App() {
     )
 
   const days = daysToExam(progress)
+  const counting = days !== null && days > 0
+  const back = dueRepeats(BANK, progress)
+  const backLine = `${missedRules(back.length)} ${back.length === 1 ? 'is' : 'are'} back.`
+  const newHere = progress.rounds === 0
   return (
     <main>
       <Header />
+      <SecretCard progress={progress} />
       <section className="hero">
         <div className="hero-art">
           <Tuxie mood="happy" size={120} />
         </div>
-        <h1 className="ph-mask">{days !== null && days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : 'Fewer slips on exam day.'}</h1>
-        <p>5 real-world sentences. See what your English really says, and fix the slips examiners mark down. About 90 seconds.</p>
-        {progress.rounds === 0 && <Demo />}
-        <ol className="steps" aria-label="How it works">
-          <li>
-            <b>1</b> Send
-          </li>
-          <li>
-            <b>2</b> Fix
-          </li>
-          <li>
-            <b>3</b> Learn
-          </li>
-        </ol>
-        <button className="primary wide dock" onClick={start}>
-          {progress.rounds ? '▶ Next round' : '▶ Start'}
-        </button>
-        <small>For Cambridge B2 First candidates · free · no account</small>
+        <h1 className="ph-mask">{counting ? `${days} ${days === 1 ? 'day' : 'days'} to your exam.` : back.length ? backLine : 'Fewer slips on exam day.'}</h1>
+        <p>{newHere ? '5 sentences, 90 seconds. Fix the slips examiners mark down.' : counting && back.length ? backLine : '5 sentences, 90 seconds.'}</p>
+        {newHere && (
+          <>
+            <Demo />
+            <ol className="steps" aria-label="How it works">
+              <li>
+                <b>1</b> Send
+              </li>
+              <li>
+                <b>2</b> Fix
+              </li>
+              <li>
+                <b>3</b> Learn
+              </li>
+            </ol>
+          </>
+        )}
+        <div className="hero-go">
+          <button className="primary wide" onClick={start}>
+            <Icon name="play" size={18} /> {newHere ? 'Start' : 'Next round'}
+          </button>
+        </div>
+        {newHere && <small>For Cambridge B2 First candidates · free · no account</small>}
       </section>
       <ExamCard progress={progress} onStart={startExam} />
       {progress.rounds > 0 && <BlindSpots progress={progress} onTopic={startTopic} />}

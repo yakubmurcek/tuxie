@@ -392,5 +392,79 @@
       "wrong": "I showed the building by a guide.",
       "right": "I was shown the building by a guide."
     }
+  },
+  {
+    "kind": "error",
+    "id": "passive-18",
+    "pattern": "passive",
+    "point": "have-done",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "wrong": "I had the lock replace this morning, so your old key won't work any more.",
+    "correct": "I had the lock replaced this morning, so your old key won't work any more.",
+    "error": "replace",
+    "fix": "replaced",
+    "distractors": [
+      "replacing",
+      "been replaced"
+    ],
+    "why": [
+      "'Replacing' would mean the lock was doing the replacing.",
+      "'Have something done' takes the past participle on its own, without 'been'."
+    ],
+    "rule": "Someone else did the job for you: had + the lock + past participle (replaced).",
+    "example": {
+      "wrong": "I had my hair cutting yesterday.",
+      "right": "I had my hair cut yesterday."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-19",
+    "pattern": "passive",
+    "point": "passive-be",
+    "b2": true,
+    "context": "Email to a landlord",
+    "wrong": "The boiler should have serviced in the autumn, but nobody came.",
+    "correct": "The boiler should have been serviced in the autumn, but nobody came.",
+    "error": "have serviced",
+    "fix": "have been serviced",
+    "distractors": [
+      "had been serviced",
+      "have being serviced"
+    ],
+    "why": [
+      "After 'should' use the base form 'have', never 'had'.",
+      "After 'have' you need 'been', not 'being'."
+    ],
+    "rule": "A boiler can't service itself, so use the passive: should have been + past participle.",
+    "example": {
+      "wrong": "The bill should have paid on Monday.",
+      "right": "The bill should have been paid on Monday."
+    }
+  },
+  {
+    "kind": "error",
+    "id": "passive-20",
+    "pattern": "passive",
+    "point": "passive-be",
+    "context": "Message to the class chat",
+    "wrong": "Our maths lesson was move to room 12 this morning.",
+    "correct": "Our maths lesson was moved to room 12 this morning.",
+    "error": "was move",
+    "fix": "was moved",
+    "distractors": [
+      "were moved",
+      "has move"
+    ],
+    "why": [
+      "It's one lesson, so it takes 'was', not 'were'.",
+      "After 'has' you need the past participle, 'moved', not 'move'."
+    ],
+    "rule": "Somebody moved the lesson, so it's passive: was + past participle.",
+    "example": {
+      "wrong": "The window was broke last night.",
+      "right": "The window was broken last night."
+    }
   }
 ]

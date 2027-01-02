@@ -7,7 +7,7 @@ const store = () => {
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) }
 }
 const HOUR = 60 * 60 * 1000
-const at = (index: number): Screen => ({ name: 'round', theme: null, items: BANK.slice(0, 5), index, results: Array(index).fill(true) })
+const at = (index: number): Screen => ({ name: 'round', items: BANK.slice(0, 5), index, results: Array(index).fill(true) })
 
 /** A closed tab loses sessionStorage; only the device's storage is left. */
 const reopen = (screen: Screen, later = HOUR) => {

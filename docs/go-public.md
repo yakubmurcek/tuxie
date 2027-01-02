@@ -168,7 +168,7 @@ which Use of English point do your followers argue with you about? I'm making a 
 | What we see | What it means | What we do |
 |---|---|---|
 | Under 50 visitors | nobody saw it | same product, new places: the clips below |
-| 50+ visitors, under half finish a round | the first minute loses them | stop posting, watch recordings, fix the start |
+| 50+ visitors, under half finish a round | the first minute loses them | stop posting, see which sentence they leave at, fix the start |
 | They finish, fewer than 1 in 20 come back | nice, but no reason to return | ask 3 teachers and 3 players why; fix that first |
 | **10 or more came back** | it works | keep the best channel, then try the €9 exam pass |
 
@@ -187,7 +187,7 @@ Expect most posts to do little. A post with no answers is a normal result, not a
 
 ## Watch out for
 
-- **Under 15s:** Czech law wants a parent's OK for the recordings we ask about after a round. B2 students are mostly older, so post only where secondary teachers and adults are. Don't offer it to lower-school classes yet.
+- **Under 15s:** Players under 15 need a parent's OK for the waitlist, so the form says 16 or over. Nobody is recorded. B2 students are mostly older, so post only where secondary teachers and adults are. Don't offer it to lower-school classes yet.
 - **A teacher says a sentence is wrong:** thank them, fix it the same day, reply with the fix. That earns more trust than the post did.
 - **Facebook hides your post:** don't repost. Message the group's admin and ask.
 

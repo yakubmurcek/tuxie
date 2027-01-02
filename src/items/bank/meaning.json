@@ -1157,5 +1157,119 @@
       "means": "Two people are coming."
     },
     "rule": "Is: both words describe one person. Are: they are two people."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-8",
+    "pattern": "phrasal-verb",
+    "point": "pv-hand",
+    "context": "Talking to your teacher",
+    "setup": "You want to help before the test starts. Every student needs a copy.",
+    "right": {
+      "text": "I can hand out the tests.",
+      "reply": "Lovely. One for each desk, please.",
+      "means": "You give a test to everybody."
+    },
+    "other": {
+      "text": "I can hand in the tests.",
+      "reply": "Already? Nobody has started yet!",
+      "means": "You give the finished tests to the teacher."
+    },
+    "rule": "'Hand out' is giving things to everybody. 'Hand in' is giving your work to the teacher."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-countable-5",
+    "pattern": "countable",
+    "point": "few-little",
+    "context": "Email to a teacher",
+    "setup": "The exam is tomorrow. Three or four things still confuse you, and you need help.",
+    "right": {
+      "text": "I have a few questions.",
+      "reply": "Of course. What are they?",
+      "means": "You have some questions."
+    },
+    "other": {
+      "text": "I have few questions.",
+      "reply": "Great, then you're ready!",
+      "means": "You have almost no questions."
+    },
+    "rule": "'A few' means some. 'Few' without 'a' means almost none."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-question-order-5",
+    "pattern": "question-order",
+    "point": "who-subject",
+    "context": "Chat with a classmate",
+    "setup": "Somebody told Ms Green about the surprise party. You want to know which person it was.",
+    "right": {
+      "text": "Who told Ms Green?",
+      "reply": "It was Jonas. He's really sorry!",
+      "means": "You ask which person talked to her."
+    },
+    "other": {
+      "text": "Who did Ms Green tell?",
+      "reply": "Nobody. She can keep a secret.",
+      "means": "You ask which person she talked to."
+    },
+    "rule": "When 'who' is the person who did it, there's no 'did': Who told her?"
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-past-vs-perfect-6",
+    "pattern": "past-vs-perfect",
+    "point": "modal-perfect",
+    "context": "Message to a classmate",
+    "setup": "There was a free revision class last night. Your classmate stayed at home and missed it.",
+    "right": {
+      "text": "You should have come to the class.",
+      "reply": "I know. I fell asleep on the sofa.",
+      "means": "It's over, and they missed it."
+    },
+    "other": {
+      "text": "You should come to the class.",
+      "reply": "Oh, is there another one?",
+      "means": "The class is still going to happen."
+    },
+    "rule": "'Should have come' is about the past: it didn't happen. 'Should come' is about now or the future."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-verb-pattern-7",
+    "pattern": "verb-pattern",
+    "point": "tell-not-to",
+    "context": "Message to the class chat",
+    "setup": "Ms Green is late. She sent you a message for the class: 'Start without me.' Tell the others what she wants.",
+    "right": {
+      "text": "She told us not to wait.",
+      "reply": "OK, let's start then.",
+      "means": "She wants you all to start without her."
+    },
+    "other": {
+      "text": "She didn't tell us to wait.",
+      "reply": "So what did she say?",
+      "means": "She said nothing about waiting."
+    },
+    "rule": "'Told us not to wait' means she said: don't wait. 'Didn't tell us to wait' means she never said: wait."
+  },
+  {
+    "kind": "meaning",
+    "id": "mean-phrasal-verb-9",
+    "pattern": "phrasal-verb",
+    "point": "pv-look",
+    "context": "Chat with a classmate",
+    "setup": "There's a word in your book you don't know. You have a dictionary on your phone.",
+    "right": {
+      "text": "I'll look it up.",
+      "reply": "Good idea. What does it mean?",
+      "means": "You find out what it means."
+    },
+    "other": {
+      "text": "I'll look after it.",
+      "reply": "It's a word, not a puppy!",
+      "means": "You take care of it."
+    },
+    "rule": "'Look up' a word is finding its meaning. 'Look after' is taking care of someone or something."
   }
 ]

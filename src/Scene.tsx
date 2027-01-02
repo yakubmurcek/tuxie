@@ -18,7 +18,7 @@ export function sceneOf(context: string): SceneInfo {
   const who = target ? cap(target) : cap(c)
   if (c.includes('slack')) return { kind: 'slack', who: '#team' }
   if (c.includes('email')) return { kind: 'email', who: target ? who : cap(c.replace(/ ?email/, '').trim() || 'reception') }
-  if (/interview|complaint|said|spoken|call/.test(c)) return { kind: 'spoken', who: cap(context) }
+  if (/interview|complaint|talking|said|spoken|call/.test(c)) return { kind: 'spoken', who: cap(context) }
   return { kind: 'chat', who }
 }
 
@@ -29,6 +29,7 @@ const initial = (who: string) => who.replace(/^#/, '').charAt(0).toUpperCase()
 function subjectFor(who: string) {
   const w = who.toLowerCase()
   if (w.includes('landlord')) return 'Our flat'
+  if (w.includes('teacher')) return 'Our class'
   if (w.includes('members')) return 'News for members'
   if (w.includes('gym')) return 'Membership'
   if (w.includes('hotel')) return 'Booking'
@@ -50,12 +51,8 @@ export function RichScene({ context, reply, children }: { context: string; reply
     return (
       <div className="rs rs-mail">
         <div className="rs-mail-bar" aria-hidden>
-          <Icon name="mail" size={16} />
-          New email
-        </div>
-        <div className="rs-field">
-          <span>To</span>
-          <b>{s.who}</b>
+          <Icon name="mail" size={20} />
+          To: <b>{s.who}</b>
         </div>
         <div className="rs-field">
           <span>Subject</span>
@@ -78,7 +75,10 @@ export function RichScene({ context, reply, children }: { context: string; reply
           <i />
           <i />
           <i />
-          <span>Team chat</span>
+          <b>
+            <Icon name="hash" size={14} />
+            team
+          </b>
         </div>
         <div className="rs-team-body">
           <div className="rs-rail" aria-hidden>
@@ -88,13 +88,6 @@ export function RichScene({ context, reply, children }: { context: string; reply
             <i />
           </div>
           <div className="rs-channel">
-            <div className="rs-channel-head" aria-hidden>
-              <b>
-                <Icon name="hash" size={14} />
-                team
-              </b>
-              <small>8 members</small>
-            </div>
             <div className="rs-msg">
               <span className="rs-avatar sq" aria-hidden>
                 Y
@@ -123,15 +116,19 @@ export function RichScene({ context, reply, children }: { context: string; reply
     )
 
   if (s.kind === 'spoken') {
-    const interview = /interview/i.test(context)
+    const teacher = /teacher/i.test(context)
+    const interview = teacher || /interview/i.test(context) // both sit at a desk by a window
     return (
       <div className={`rs rs-spoken ${interview ? 'interview' : 'shop'}`}>
         <div className="rs-room" aria-hidden>
           <Listener interview={interview} />
-          <span className="rs-plate">{interview ? 'Interviewer' : 'Shop assistant'}</span>
+          <span className="rs-plate">{teacher ? 'Teacher' : interview ? 'Interviewer' : 'Shop assistant'}</span>
         </div>
         <div className="rs-you">
-          <div className="rs-said">{children}</div>
+          <div className="rs-said">
+            {children}
+            <Tail />
+          </div>
           <span className="rs-you-tag" aria-hidden>
             You
           </span>
@@ -162,15 +159,32 @@ export function RichScene({ context, reply, children }: { context: string; reply
         <span className="rs-day" aria-hidden>
           Today
         </span>
-        <div className="rs-out">{children}</div>
-        <span className="rs-receipt" aria-hidden>
-          Delivered
-        </span>
-        {answer && <div className="rs-in">{answer}</div>}
+        <div className="rs-out">
+          {children}
+          <span className="rs-sent" aria-hidden>
+            9:41 <Icon name="ticks" size={16} />
+          </span>
+          <Tail />
+        </div>
+        {answer && (
+          <div className="rs-in">
+            {answer}
+            <Tail />
+          </div>
+        )}
+        <span className="rs-homebar" aria-hidden />
       </div>
     </div>
   )
 }
+
+/** The corner of a message or speech bubble that points at who says it. */
+const Tail = () => (
+  <svg className="rs-tail" viewBox="0 0 24 22" width="24" height="22" aria-hidden>
+    <path d="M0 0H13C13 9 16 16 23 20.5C14 22.5 5 20 0 14z" />
+    <path className="edge" d="M13 0C13 9 16 16 23 20.5C14 22.5 5 20 0 16" />
+  </svg>
+)
 
 /** What the other person answers, or three dots while they write it. */
 function Reply({ text }: { text: string }) {
@@ -199,8 +213,8 @@ function Listener({ interview }: { interview: boolean }) {
           {/* window and wall clock behind the interviewer */}
           <rect className="ill-tint" x="18" y="14" width="64" height="52" rx="6" />
           <path className="ill-line" d="M50 14v52M18 40h64" />
-          <circle className="ill-paper ill-line" cx="270" cy="34" r="16" />
-          <path className="ill-line" d="M270 25v9l6 4" />
+          <circle className="ill-paper ill-line" cx="108" cy="42" r="12" />
+          <path className="ill-line" d="M108 35v7l5 3" />
         </>
       ) : (
         <>
@@ -220,8 +234,8 @@ function Listener({ interview }: { interview: boolean }) {
       <circle className="ill-dot" cx="152" cy="58" r="2.4" />
       <circle className="ill-dot" cx="168" cy="58" r="2.4" />
       <path className="ill-line" d="M154 67q6 4 12 0" />
-      {/* desk or counter in front */}
-      <rect className="ill-desk" x="0" y="104" width="320" height="24" />
+      {/* desk or counter in front, drawn wider than the picture so it reaches both walls */}
+      <rect className="ill-desk" x="-120" y="104" width="560" height="24" />
       {interview ? (
         <>
           <path className="ill-paper ill-line" d="M62 104l8-26h44l-8 26z" />

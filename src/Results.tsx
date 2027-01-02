@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Icon } from './Icons'
 import { BANK } from './items/bank'
 import type { PatternId } from './items/types'
-import { daysThisWeek, PATTERN_NAMES, spotOf, type Progress } from './progress'
+import { daysThisWeek, FEW_TRIES, PATTERN_NAMES, spotOf, type Progress } from './progress'
 
 const WEEK_GOAL = 4
 
@@ -31,12 +31,7 @@ export function Week({ progress }: { progress: Progress }) {
           </text>
         )}
       </svg>
-      <span>
-        <b className="week-title">Weekly goal</b>
-        <span>
-          This week: <b>{Math.min(n, 7)}</b> of {WEEK_GOAL} days
-        </span>
-      </span>
+      <b className="week-title">{share >= 1 ? 'Weekly goal reached' : 'days this week'}</b>
     </div>
   )
 }
@@ -49,14 +44,11 @@ export function BlindSpots({ progress, onTopic }: { progress: Progress; onTopic:
   const [all, setAll] = useState(false)
   const ids = [...new Set(BANK.map((i) => i.pattern))] as PatternId[]
   const rows = ids
-    .map((id) => ({ id, ...spotOf(progress.patterns[id]) }))
+    .map((id) => ({ id, stat: progress.patterns[id], ...spotOf(progress.patterns[id]) }))
     .sort((a, b) => (a.rate ?? 2) - (b.rate ?? 2))
   return (
     <section className="card spots">
-      <div className="spots-head">
-        <h2>Your blind spots</h2>
-        <small>Tap to practise</small>
-      </div>
+      <h2>Your blind spots</h2>
       <div className="spot-grid">
         {(all ? rows : rows.slice(0, TOP_SPOTS)).map((r, n) => (
           <button
@@ -67,14 +59,13 @@ export function BlindSpots({ progress, onTopic }: { progress: Progress; onTopic:
             aria-label={`Practise ${PATTERN_NAMES[r.id]}, ${r.label}`}
           >
             <span className="spot-top">
-              <span className="spot-pct">{r.rate === null ? 'New' : `${Math.round(r.rate * 100)}%`}</span>
+              <span className="spot-pct">{r.rate === null ? 'New' : r.stat && r.stat.tries < FEW_TRIES ? `${r.stat.right}/${r.stat.tries}` : `${Math.round(r.rate * 100)}%`}</span>
               <Icon name="arrow" size={18} />
             </span>
             <span className="spot-name">{PATTERN_NAMES[r.id]}</span>
             <span className={`meter ${r.tone}`}>
               <i style={{ width: `${Math.max(r.rate === null ? 0 : 6, (r.rate ?? 0) * 100)}%` }} />
             </span>
-            <small>{r.label}</small>
           </button>
         ))}
       </div>

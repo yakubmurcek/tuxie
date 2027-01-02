@@ -407,5 +407,86 @@
       "wrong": "If I didn't break my leg last month, I'd be skiing now.",
       "right": "If I hadn't broken my leg last month, I'd be skiing now."
     }
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-20",
+    "pattern": "conditional",
+    "point": "unless",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "sentence": "I've left a spare key under the mat in case you get home before me.",
+    "rule": "After 'in case', the present simple talks about the future, so 'get' is right without 'will'."
+  },
+  {
+    "kind": "error",
+    "id": "conditional-21",
+    "pattern": "conditional",
+    "point": "wish",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "wrong": "If only we measured the sofa before we bought it! It doesn't fit through the door.",
+    "correct": "If only we had measured the sofa before we bought it! It doesn't fit through the door.",
+    "error": "measured",
+    "fix": "had measured",
+    "distractors": [
+      "would measure",
+      "have measured"
+    ],
+    "why": [
+      "'Would' after 'if only' is about now or the future, but you've already bought it.",
+      "After 'if only', a regret about the past needs 'had', not 'have'."
+    ],
+    "rule": "You already bought the sofa, so the regret is about the past: if only + had measured.",
+    "example": {
+      "wrong": "If only I brought an umbrella yesterday!",
+      "right": "If only I had brought an umbrella yesterday!"
+    }
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-22",
+    "pattern": "conditional",
+    "point": "if-mixed",
+    "b2": true,
+    "context": "Text to a flatmate",
+    "sentence": "If you had told me you were cooking, I wouldn't be full of pizza now.",
+    "rule": "'Had told' imagines a different past and 'wouldn't be' gives the result now, so both are right."
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-24",
+    "pattern": "conditional",
+    "point": "wish",
+    "context": "Chat with a classmate",
+    "sentence": "I wish we didn't have a test on my birthday.",
+    "rule": "'Wish' about a present fact you don't like takes the past form: didn't have."
+  },
+  {
+    "kind": "error",
+    "id": "conditional-23",
+    "pattern": "conditional",
+    "point": "if-first",
+    "context": "Message to a classmate",
+    "wrong": "I'll send you my notes if you will miss the lesson tomorrow.",
+    "correct": "I'll send you my notes if you miss the lesson tomorrow.",
+    "error": "will miss",
+    "fix": "miss",
+    "also": [
+      "if"
+    ],
+    "distractors": [
+      "would miss",
+      "missed"
+    ],
+    "why": [
+      "'Would' doesn't go in the 'if' part here. For a real chance, use the present: miss.",
+      "'Missed' makes it imagined, but 'I'll send' is a real offer."
+    ],
+    "rule": "After 'if', use the present for a real future chance: if you miss.",
+    "example": {
+      "wrong": "We'll get wet if it will rain.",
+      "right": "We'll get wet if it rains."
+    }
   }
 ]

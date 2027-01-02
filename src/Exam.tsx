@@ -15,8 +15,7 @@ export function ExamCard({ progress, onStart }: { progress: Progress; onStart: (
       <span className="tag">Use of English · Part 4</span>
       <h2>Key word transformations</h2>
       <p>
-        Type the answer, like in the real paper. {PER_SET} questions, {PER_SET * MARKS_EACH} marks.
-        {done && ` So far: ${done.marks} of ${done.outOf} marks.`}
+        {done ? `${done.marks} of ${done.outOf} marks so far.` : `${PER_SET} questions, ${PER_SET * MARKS_EACH} marks.`}
       </p>
       <button className="ghost" onClick={onStart}>
         {done ? `Next ${PER_SET} questions` : 'Try Part 4'}
@@ -57,7 +56,7 @@ export function ExamSet({
         {`Another ${PER_SET}`}
       </button>
       <button className="ghost wide" onClick={onRound}>
-        Spot-the-slip round
+        Try a 90-second round
       </button>
     </section>
   )
@@ -127,6 +126,7 @@ function Question({ t, n, total, onNext }: { t: Transformation; n: number; total
             <span className={fits ? 'ok' : ''}>{fits && '✓ '}{words} of 2–5 words</span>
             <span className={keyed ? 'ok' : ''}>{keyed ? `✓ ${t.key} used` : `${t.key} still missing`}</span>
           </p>
+          {words > answer.trim().split(/\s+/).length && <p className="exam-short">Short forms like “haven't” count as two words, as in the exam.</p>}
           <button className="primary wide" disabled={!ready}>
             Check
           </button>

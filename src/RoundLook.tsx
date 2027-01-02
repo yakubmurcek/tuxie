@@ -15,6 +15,8 @@ import { useRound } from './useRound'
 
 const CONFETTI = Array.from({ length: 14 }, (_, i) => i)
 export const LEAVE_MS = 360
+/** Small enough that the sentence, the rule and the button fit one phone screen. */
+export const GUIDE_SIZE = 84
 
 interface Props {
   item: ErrorItem | CleanItem
@@ -149,7 +151,7 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
         <Bubble say={`${item.id}.${say}`} className="lk-bubble">
           {line}
         </Bubble>
-        <Guide pose={pose} size={132} className="lk-guide" peek={!out} />
+        <Guide pose={pose} size={GUIDE_SIZE} className="lk-guide" peek={!out} />
       </div>
 
       <div className="lk-table">
@@ -215,23 +217,12 @@ export function RoundLook({ item, firstEver, firstTap, again, index, total, stre
           <div className={`lk-reveal ${phase.ok ? 'good' : 'bad'}`}>
             <span className="tag">{PATTERN_NAMES[item.pattern]}</span>
             <p className="lk-rule">{item.rule}</p>
-            {item.kind === 'error' && phase.picked && <YourPick item={item} picked={phase.picked} foundIt={!!phase.foundIt} />}
-            {item.kind === 'error' && (
-              <div className="pair">
-                <p className="pair-wrong">
-                  <i>
-                    <Icon name="cross" size={12} label="wrong" />
-                  </i>
-                  {item.example.wrong}
-                </p>
-                <p className="pair-right">
-                  <i>
-                    <Icon name="check" size={12} label="right" />
-                  </i>
-                  {item.example.right}
-                </p>
-              </div>
+            {item.kind === 'clean' && !phase.ok && tapped !== null && (
+              <p className="yours">
+                You tapped <b>{words[tapped].replace(/[.,!?;:]+$/, '')}</b>. It's right as it is.
+              </p>
             )}
+            {item.kind === 'error' && phase.picked && <YourPick item={item} picked={phase.picked} foundIt={!!phase.foundIt} />}
             <div className="lk-next">
               <button className="primary" onClick={next} ref={focusStill}>
                 {index === total - 1 ? 'See my round' : 'Next'}
@@ -281,7 +272,6 @@ const showAll = (el: HTMLElement | null) => el?.scrollIntoView({ block: 'nearest
 /** Progress through the round, and the run of right answers. `ok` is null until this sentence is answered. */
 export function Hud({ index, total, streak, ok }: { index: number; total: number; streak: number; ok: boolean | null }) {
   const combo = ok === null ? streak : ok ? streak + 1 : 0
-  const broke = ok === false
   return (
     <div className="meta lk-hud">
       <span className="dots" aria-label={`Sentence ${index + 1} of ${total}`}>
@@ -289,16 +279,16 @@ export function Hud({ index, total, streak, ok }: { index: number; total: number
           <i key={i} className={i < index ? 'done' : i === index ? 'now' : ''} />
         ))}
       </span>
-      {(combo >= 2 || (broke && streak >= 2)) && <Combo n={combo} broke={broke} />}
+      {combo >= 2 && <Combo n={combo} />}
     </div>
   )
 }
 
-/** Right answers in a row, shown next to the progress bar; it pops on a hit and cracks on a miss. */
-function Combo({ n, broke }: { n: number; broke: boolean }) {
+/** Right answers in a row, shown next to the progress bar; it pops on a hit and goes on a miss. */
+function Combo({ n }: { n: number }) {
   return (
-    <span className={`combo ${broke ? 'broke' : ''} ${n >= 2 ? 'hot' : ''}`} aria-label={`${n} in a row`} key={n}>
-      <Icon name="crystal" size={22} />
+    <span className="combo hot" aria-label={`${n} in a row`} key={n}>
+      <Icon name="bolt" size={20} />
       <b>×{n}</b>
     </span>
   )

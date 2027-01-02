@@ -56,6 +56,9 @@ body::before {
 }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 60%, transparent); outline-offset: 2px; }
+/* no single word left alone on the last line */
+h1, h2, .hero p, .exam-done p { text-wrap-style: balance; }
+:where(p:not(.sentence)) { text-wrap-style: pretty; }
 h1, h2, .logo, .big, .primary, .ghost, .pill, .sentence, .tag, .summary-title { font-family: var(--display); }
 main {
   max-width: 480px;
@@ -93,7 +96,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 }
 .primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-deep), 0 6px 14px -8px rgba(255, 110, 40, 0.7); }
 .primary:focus-visible { outline: none; box-shadow: 0 5px 0 var(--accent-deep), 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
-.primary:disabled { filter: saturate(0.4); opacity: 0.75; }
+.primary:disabled { background: #e6eef5; color: var(--muted); text-shadow: none; box-shadow: 0 5px 0 #d3dfea; cursor: default; }
 @media (hover: hover) { .primary:hover:not(:disabled) { filter: brightness(1.06); } }
 .wide { width: 100%; }
 .ghost {
@@ -109,8 +112,6 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 }
 .ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 @media (hover: hover) { .ghost:hover { border-color: var(--good); } }
-/* Main action stays reachable under the thumb on a phone. */
-.dock { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; }
 
 /* ───────────── Home ───────────── */
 .hero { text-align: center; display: flex; flex-direction: column; gap: 16px; padding-top: 2vh; }
@@ -215,7 +216,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .meta .dots i { flex: 1; height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--line) 80%, var(--card)); overflow: hidden; position: relative; }
 .meta .dots i.done { background: var(--grad-brand); }
 .meta .dots i.now { background: var(--grad-brand); animation: dot-bounce 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-.meta .dots i.now::after { content: ''; position: absolute; inset: 2px 6px auto; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.45); }
+.meta .dots i::after { content: ''; position: absolute; inset: 2px 6px auto; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.45); }
 .theme {
   flex: none;
   font-size: 13px;
@@ -272,7 +273,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .word:disabled { cursor: default; color: inherit; }
 .word.hit { background: var(--good-bg); color: var(--good); animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .word.miss { background: var(--bad-bg); color: var(--bad); text-decoration: underline wavy; text-underline-offset: 4px; animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.word.wrongtap { opacity: 0.45; text-decoration: line-through; }
+.word.wrongtap { opacity: 0.7; text-decoration: underline dotted; text-underline-offset: 4px; }
 
 .pills { display: flex; flex-direction: column; gap: 10px; }
 .pill {
@@ -331,14 +332,6 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .fixed-line s { color: var(--bad); font-weight: 600; text-decoration-thickness: 2px; }
 .fixed-line b { color: var(--good); background: var(--good-bg); border-radius: 8px; padding: 0 6px; display: inline-block; animation: pop 0.5s 0.1s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
 .rule { font-weight: 700; font-size: 17px; }
-.pair { display: flex; flex-direction: column; gap: 6px; background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
-.pair-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.pair p { display: flex; gap: 10px; align-items: baseline; }
-.pair i { font-style: normal; font-weight: 900; width: 18px; height: 18px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; font-size: 11px; color: #fff; transform: translateY(-1px); }
-.pair-wrong { color: var(--bad); }
-.pair-wrong i { background: var(--bad); }
-.pair-right { color: var(--good); font-weight: 700; }
-.pair-right i { background: var(--good); }
 
 /* Right: confetti burst. Wrong: a gentle shake. */
 .is-wrong .scene { animation: shake 0.45s ease-in-out; }
@@ -467,9 +460,7 @@ header { display: flex; justify-content: space-between; align-items: center; pad
   border-radius: 20px;
   padding: 12px 14px;
 }
-.week > span { display: flex; flex-direction: column; gap: 2px; }
 .week-title { font-family: var(--display); font-size: 18px; font-weight: 900; color: var(--ink); }
-.week b { color: var(--ink); }
 .ring { flex: none; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 8; }
 .ring-track { stroke: var(--line); }
@@ -477,9 +468,8 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .ring text { transform: rotate(90deg); transform-origin: 36px 36px; font-family: var(--display); font-weight: 900; font-size: 17px; fill: var(--ink); }
 
 /* Blind-spot map: one tile per topic, weakest first, red / amber / green. */
-.spots-head { display: flex; justify-content: space-between; align-items: baseline; }
+.spots-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .spots h2 { margin: 0; font-size: 22px; font-weight: 900; }
-.spots-head small { color: var(--muted); font-weight: 700; font-size: 13px; }
 .spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .spot {
   --tone: var(--muted);
@@ -499,7 +489,6 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .spot.none { border-style: dashed; }
 .spot-pct { font-family: var(--display); font-size: 30px; font-weight: 900; line-height: 1; color: var(--tone); }
 .spot-name { font-weight: 800; font-size: 14px; line-height: 1.25; min-height: 2.5em; }
-.spot small { color: var(--muted); font-size: 12px; font-weight: 600; }
 .meter { height: 10px; background: color-mix(in srgb, var(--tone) 18%, var(--card)); border-radius: 99px; overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 99px; background: var(--bad); transform-origin: left; animation: grow 0.8s 0.3s cubic-bezier(0.3, 1, 0.4, 1) both; }
 .meter.mid i { background: var(--brand); }
@@ -608,26 +597,6 @@ header { display: flex; justify-content: space-between; align-items: center; pad
   .confetti { display: none; }
 }
 
-/* ───────────── Round setting: each theme has its own world behind the cards ───────────── */
-main.in-work { --scene-a: #f3f8fc; --scene-b: #e4eef7; }
-main.in-friends { --scene-a: #f1f8fe; --scene-b: #eaf5fc; }
-main.in-home { --scene-a: #f2f9fb; --scene-b: #ecf5f9; }
-main.in-out { --scene-a: #eaf8fd; --scene-b: #f6fbff; }
-main[class^='in-'] { position: relative; isolation: isolate; }
-main[class^='in-']::before {
-  content: ''; position: fixed; inset: 0; z-index: -2;
-  background: var(--scene-a);
-}
-.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.backdrop span {
-  position: absolute; color: var(--brand); opacity: 0.16;
-  left: calc(4% + mod(var(--i) * 37%, 84%)); top: calc(30% + var(--i) * 11%);
-  transform: rotate(calc(-14deg + var(--i) * 9deg));
-  animation: drift 9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.4s);
-}
-@keyframes drift { to { translate: 0 -14px; rotate: 4deg; } }
-@media (prefers-reduced-motion: reduce) { .backdrop span { animation: none; } }
-
 /* Faint ice grid behind everything, as on the original Tuxie waitlist */
 body {
   background:
@@ -644,7 +613,6 @@ body {
 .fixed { display: flex; align-items: center; gap: 8px; }
 .fixed .ic { color: var(--good); }
 .big-dots i .ic { stroke-width: 3; }
-.pair i .ic { stroke-width: 3.4; }
 .ring-done { fill: none; stroke: var(--brand); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 /* Word chips keep clear of the bubble edge */
 .scene .sentence { gap: 4px 0; line-height: 1.35; }

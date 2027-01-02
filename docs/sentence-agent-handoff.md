@@ -94,14 +94,15 @@ Two real items:
 ]
 ```
 
-### Contexts (use these wordings: the app draws each one differently and groups rounds by them)
+### Contexts (use these wordings: the app draws each one differently, and each round mixes them)
 
 - Friends: `Text to a friend`, `Chat with a friend`, `Message to a gym buddy`, `Message to a group chat`
 - Work: `Slack message`, `Message to a colleague`, `Email to a colleague`, `Email to a client`, `Email to a team`, `Job interview`
+- School: `Message to a classmate`, `Chat with a classmate`, `Message to the class chat`, `Email to a teacher`, `Talking to your teacher`, `Message about a school trip`
 - Home: `Text to a flatmate`, `Email to a landlord`, `Message to a neighbour`
 - Out and about: `Airport chat`, `Hotel booking email`, `Email to a shop`, `Message about a trip`, `Email to a gym`
 
-Spread each file across all four groups, at least 3 items per group, and at least one clean item in two different groups.
+Spread each file across all five groups, at least 3 items per group, and at least one clean item in two different groups.
 
 ## Rules for a good item
 

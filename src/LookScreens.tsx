@@ -1,6 +1,5 @@
-import { ConsentAsk } from './ConsentAsk'
 import { useEffect } from 'react'
-import { closesMoment, examLine, type Interlude } from './coach'
+import { closesMoment, type Interlude } from './coach'
 import { Bubble, Guide } from './Guide'
 import { Icon } from './Icons'
 import { ExamCard } from './Exam'
@@ -10,7 +9,9 @@ import { lineFor, summaryMoment } from './lines'
 import { PATTERN_NAMES, type Progress } from './progress'
 import { Plan } from './Plan'
 import { BlindSpots, CountUp } from './Results'
+import { GUIDE_SIZE } from './RoundLook'
 import { ShareRound } from './ShareRound'
+import { RemindTomorrow, SecretCard, TomorrowCard } from './Tomorrow'
 import type { Pose } from './Tuxie'
 import { Waitlist } from './Waitlist'
 
@@ -53,7 +54,7 @@ export function CoachMoment({ moment, onClose }: { moment: Interlude; onClose: (
           <Bubble say={moment.text} className="lk-bubble">
             {moment.text}
           </Bubble>
-          <Guide pose={MOMENT_POSE[moment.kind]} size={150} className="lk-moment-guide" />
+          <Guide pose={MOMENT_POSE[moment.kind]} size={108} className="lk-moment-guide" />
         </div>
         {moment.kind === 'slump' ? (
           <button className="primary lk-moment-go" autoFocus onClick={onClose}>
@@ -89,6 +90,8 @@ export function LookSummary({
   onExamDate: (date: string | undefined) => void
 }) {
   const score = results.filter(Boolean).length
+  // A round on one topic (a teacher's link, or a blind spot) goes on with that topic.
+  const topic = items.length > 1 && items.every((i) => i.pattern === items[0].pattern) ? items[0].pattern : null
   const best = results.reduce((acc, ok) => ({ run: ok ? acc.run + 1 : 0, max: Math.max(acc.max, ok ? acc.run + 1 : 0) }), { run: 0, max: 0 }).max
   const popped = score >= results.length - 1
   const pose: Pose = score === results.length ? 'cheer' : popped ? 'jump' : 'watch'
@@ -102,7 +105,7 @@ export function LookSummary({
           </p>
           {best > 0 && (
             <p className="combo hot lk-best">
-              <Icon name="crystal" size={18} /> Best run <b>×{best}</b>
+              <Icon name="bolt" size={18} /> Best run <b>×{best}</b>
             </p>
           )}
           {friendScore !== null && (
@@ -110,7 +113,6 @@ export function LookSummary({
               Your friend got <b>{friendScore}/{results.length}</b> on these.
             </p>
           )}
-          <p className="lk-res-hint">Tap a line to see the sentence and its rule.</p>
           <ol className="lk-results">
             {items.map((it, i) => (
               <li key={it.id} className={results[i] ? 'ok' : 'no'} style={{ '--n': i } as React.CSSProperties}>
@@ -120,7 +122,7 @@ export function LookSummary({
                       <Icon name={results[i] ? 'check' : 'cross'} size={16} label={results[i] ? 'right' : 'missed'} />
                     </span>
                     <b>
-                      {PATTERN_NAMES[it.pattern]}{' '}
+                      {topic ? POINTS[it.point] : PATTERN_NAMES[it.pattern]}{' '}
                       {it.b2 && <span className="lk-b2">B2 level</span>}
                     </b>
                     <Icon name="chevron" size={20} className="lk-res-more" />
@@ -133,17 +135,32 @@ export function LookSummary({
         </div>
         <div className="lk-coach talk">
           <Bubble say="summary" className="lk-bubble">
-            <b className="bubble-react">{lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join())}</b>
-            <span className="bubble-rule">{examLine(items, results)}</span>
+            {lineFor(summaryMoment(score, results.length), items.map((i) => i.id).join())}
           </Bubble>
-          <Guide pose={pose} size={132} className="lk-guide" />
+          <Guide pose={pose} size={GUIDE_SIZE} className="lk-guide" />
         </div>
-        <button className="primary wide" onClick={onAgain}>
-          Another 5
-        </button>
-        <RuleNews items={items} results={results} progress={progress} />
+        {topic ? (
+          <>
+            <button className="primary wide" onClick={() => onTopic(topic)}>
+              Another 5: {PATTERN_NAMES[topic]}
+            </button>
+            <RemindTomorrow progress={progress} />
+            <button className="ghost wide" onClick={onAgain}>
+              Mix all topics
+            </button>
+          </>
+        ) : (
+          <>
+            <button className="primary wide" onClick={onAgain}>
+              Another 5
+            </button>
+            <RemindTomorrow progress={progress} />
+          </>
+        )}
+        <SecretCard progress={progress} />
+        <RuleNews items={items} progress={progress} />
+        <TomorrowCard progress={progress} />
         <ShareRound items={items} score={score} />
-        <ConsentAsk />
       </section>
       <BlindSpots progress={progress} onTopic={onTopic} />
       <ExamCard progress={progress} onStart={onExam} />
@@ -153,30 +170,19 @@ export function LookSummary({
   )
 }
 
-/** What this round changed: rules put right after an earlier miss, and missed ones that will return. */
-function RuleNews({ items, results, progress }: { items: Item[]; results: boolean[]; progress: Progress }) {
+/** What this round changed: rules put right after an earlier miss. */
+function RuleNews({ items, progress }: { items: Item[]; progress: Progress }) {
   const points = [...new Set(items.map((i) => i.point))]
   const fixed = points.filter((p) => progress.fixed?.[p] === progress.rounds)
-  const back = [...new Set(items.filter((i, n) => !results[n] && progress.missed?.[i.id] !== undefined).map((i) => i.point))]
-  if (!fixed.length && !back.length) return null
+  if (!fixed.length) return null
   return (
     <div className="lk-news">
-      {fixed.length > 0 && (
-        <p className="good">
-          <b>You missed this before. Not today:</b>
-          {fixed.map((p) => (
-            <span key={p}>{POINTS[p]}</span>
-          ))}
-        </p>
-      )}
-      {back.length > 0 && (
-        <p>
-          <b>Coming back soon, to check it stuck:</b>
-          {back.map((p) => (
-            <span key={p}>{POINTS[p]}</span>
-          ))}
-        </p>
-      )}
+      <p className="good">
+        <b>You missed this before. Not today:</b>
+        {fixed.map((p) => (
+          <span key={p}>{POINTS[p]}</span>
+        ))}
+      </p>
     </div>
   )
 }

@@ -5,8 +5,12 @@ import '@fontsource-variable/nunito'
 import './index.css'
 import './looks.css'
 import App from './App.tsx'
+import { carryOver } from './carry.ts'
 import { startAnalytics } from './posthog.ts'
 import { isTeam, track } from './track.ts'
+
+// Before anything is counted: this also takes the player's place out of the address.
+carryOver()
 
 // Anonymous count of a visit. Coming back is counted by 'comeback' in App.tsx, from the progress the app
 // already keeps for the weekly goal; nothing is stored on the device only for counting.

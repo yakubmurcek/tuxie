@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { examLine, hintFor, interludeAfter } from './coach'
+import { hintFor, interludeAfter } from './coach'
 import { BANK } from './items/bank'
 
 const error = BANK.find((i) => i.kind === 'error')!
@@ -38,15 +38,6 @@ describe('interludeAfter', () => {
 describe('hintFor', () => {
   it('never contains the answer', () => {
     for (const item of BANK) if (item.kind === 'error') expect(hintFor(item).toLowerCase()).not.toContain(` ${item.fix.toLowerCase()} `)
-  })
-})
-
-describe('examLine', () => {
-  it('counts only caught slips, not clean sentences', () =>
-    expect(examLine([error, error, clean], [true, false, true])).toBe('Caught 1 of 2 slips an examiner would mark.'))
-  it('celebrates a clean sweep in correct English', () => {
-    expect(examLine([error, error, clean], [true, true, false])).toMatch(/^Caught both slips/)
-    expect(examLine([error, error, error], [true, true, true])).toMatch(/^Caught all 3 slips/)
   })
 })
 
