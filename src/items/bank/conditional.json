@@ -452,5 +452,14 @@
     "context": "Text to a flatmate",
     "sentence": "If you had told me you were cooking, I wouldn't be full of pizza now.",
     "rule": "'Had told' imagines a different past and 'wouldn't be' gives the result now, so both are right."
+  },
+  {
+    "kind": "clean",
+    "id": "conditional-24",
+    "pattern": "conditional",
+    "point": "wish",
+    "context": "Chat with a classmate",
+    "sentence": "I wish we didn't have a test on my birthday.",
+    "rule": "'Wish' about a present fact you don't like takes the past form: didn't have."
   }
 ]

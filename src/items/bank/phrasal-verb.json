@@ -366,5 +366,29 @@
       "wrong": "I can't put up to this heat.",
       "right": "I can't put up with this heat."
     }
+  },
+  {
+    "kind": "error",
+    "id": "phrasal-verb-18",
+    "pattern": "phrasal-verb",
+    "point": "pv-hand",
+    "context": "Message to the class chat",
+    "wrong": "Don't forget to hand out your essays by Friday, or you'll lose marks.",
+    "correct": "Don't forget to hand in your essays by Friday, or you'll lose marks.",
+    "error": "hand out",
+    "fix": "hand in",
+    "distractors": [
+      "hand off",
+      "hand on"
+    ],
+    "why": [
+      "'Hand off' isn't used for giving work to a teacher.",
+      "'Hand on' means pass something to the next person."
+    ],
+    "rule": "Giving finished work to a teacher is 'hand in'. 'Hand out' is giving things to everybody.",
+    "example": {
+      "wrong": "I handed out my homework late, so I lost a mark.",
+      "right": "I handed in my homework late, so I lost a mark."
+    }
   }
 ]

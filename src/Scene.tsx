@@ -18,7 +18,7 @@ export function sceneOf(context: string): SceneInfo {
   const who = target ? cap(target) : cap(c)
   if (c.includes('slack')) return { kind: 'slack', who: '#team' }
   if (c.includes('email')) return { kind: 'email', who: target ? who : cap(c.replace(/ ?email/, '').trim() || 'reception') }
-  if (/interview|complaint|said|spoken|call/.test(c)) return { kind: 'spoken', who: cap(context) }
+  if (/interview|complaint|talking|said|spoken|call/.test(c)) return { kind: 'spoken', who: cap(context) }
   return { kind: 'chat', who }
 }
 
@@ -29,6 +29,7 @@ const initial = (who: string) => who.replace(/^#/, '').charAt(0).toUpperCase()
 function subjectFor(who: string) {
   const w = who.toLowerCase()
   if (w.includes('landlord')) return 'Our flat'
+  if (w.includes('teacher')) return 'Our class'
   if (w.includes('members')) return 'News for members'
   if (w.includes('gym')) return 'Membership'
   if (w.includes('hotel')) return 'Booking'
@@ -123,12 +124,13 @@ export function RichScene({ context, reply, children }: { context: string; reply
     )
 
   if (s.kind === 'spoken') {
-    const interview = /interview/i.test(context)
+    const teacher = /teacher/i.test(context)
+    const interview = teacher || /interview/i.test(context) // both sit at a desk by a window
     return (
       <div className={`rs rs-spoken ${interview ? 'interview' : 'shop'}`}>
         <div className="rs-room" aria-hidden>
           <Listener interview={interview} />
-          <span className="rs-plate">{interview ? 'Interviewer' : 'Shop assistant'}</span>
+          <span className="rs-plate">{teacher ? 'Teacher' : interview ? 'Interviewer' : 'Shop assistant'}</span>
         </div>
         <div className="rs-you">
           <div className="rs-said">{children}</div>

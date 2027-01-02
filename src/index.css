@@ -608,26 +608,6 @@ header { display: flex; justify-content: space-between; align-items: center; pad
   .confetti { display: none; }
 }
 
-/* ───────────── Round setting: each theme has its own world behind the cards ───────────── */
-main.in-work { --scene-a: #f3f8fc; --scene-b: #e4eef7; }
-main.in-friends { --scene-a: #f1f8fe; --scene-b: #eaf5fc; }
-main.in-home { --scene-a: #f2f9fb; --scene-b: #ecf5f9; }
-main.in-out { --scene-a: #eaf8fd; --scene-b: #f6fbff; }
-main[class^='in-'] { position: relative; isolation: isolate; }
-main[class^='in-']::before {
-  content: ''; position: fixed; inset: 0; z-index: -2;
-  background: var(--scene-a);
-}
-.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.backdrop span {
-  position: absolute; color: var(--brand); opacity: 0.16;
-  left: calc(4% + mod(var(--i) * 37%, 84%)); top: calc(30% + var(--i) * 11%);
-  transform: rotate(calc(-14deg + var(--i) * 9deg));
-  animation: drift 9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.4s);
-}
-@keyframes drift { to { translate: 0 -14px; rotate: 4deg; } }
-@media (prefers-reduced-motion: reduce) { .backdrop span { animation: none; } }
-
 /* Faint ice grid behind everything, as on the original Tuxie waitlist */
 body {
   background:

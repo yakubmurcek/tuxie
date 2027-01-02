@@ -166,3 +166,9 @@ Date: 2027-01-02. Work scenes had 5 B2 sentences and home scenes 3, against 25 f
 | verb-pattern-28 | Message to a neighbour | We had trouble to get the wardrobe up the stairs, so it's still in the hall. (to get -> getting) | no-point | EGP B2: increasing range of verbs + -ing | Changed: "trouble" added to `also` ("nobody to get"), and the sofa became a wardrobe. "In getting" is right too and is not an option. |
 
 Dropped: "There is a strange smell in the room in that we keep our bikes". Same mistake, fix and wrong options as relative-14.
+
+# 22 for school
+
+Date: 2027-01-02. Work had about 92 of 302 sentences and school had no scene, although most players are students. Written by one AI agent and judged by a fresh AI reader who did not write them: 12 kept, 10 changed as the reader asked, none dropped. The changed wording was not read a second time, and no human has read them yet. None carries `b2: true`, because no level evidence was looked up.
+
+The change that mattered most: in passive-20, "Our maths lesson was moving to room 12" was offered as wrong, but it is acceptable English.

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { THEMES, themeOf } from '../themes'
 import { BANK } from './bank'
 import { POINTS } from './points'
 import { bankProblems, findsMistake, problems, spanOf, tokenize } from './validate'
@@ -43,10 +42,9 @@ describe('tapping another word that also repairs the sentence', () => {
 describe('shipped bank', () => {
   it('has no problems', () => expect(bankProblems(BANK)).toEqual([]))
   it('has enough items for a demo', () => expect(BANK.length).toBeGreaterThanOrEqual(40))
-  it('has a choice of meaning for every topic and every scene, enough for two in each round', () => {
+  it('has a choice of meaning for every topic', () => {
     const meaning = BANK.filter((i) => i.kind === 'meaning')
     for (const p of new Set(BANK.map((i) => i.pattern))) expect(meaning.filter((i) => i.pattern === p).length, p).toBeGreaterThanOrEqual(2)
-    for (const t of THEMES) expect(meaning.filter((i) => themeOf(i.context) === t.id).length, t.id).toBeGreaterThanOrEqual(15)
   })
   it('has at least two sentences for every named rule, so a missed one can return in new words', () => {
     for (const point of Object.keys(POINTS)) expect(BANK.filter((i) => i.point === point).length, point).toBeGreaterThanOrEqual(2)

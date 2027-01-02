@@ -457,7 +457,7 @@ label.plan-row { align-items: center; }
 
 /* Next stays in reach while a long explanation scrolls behind it.
    Its bar is filled down to the screen edge, so no half line of text shows around or under the button. */
-.lk-next { --under: calc(12px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 4; display: grid; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: var(--scene-a, var(--bg)); }
+.lk-next { --under: calc(12px + env(safe-area-inset-bottom)); position: sticky; bottom: 0; z-index: 4; display: grid; padding-bottom: var(--under); margin-bottom: calc(-1 * var(--under)); background: var(--bg); }
 .lk-reveal .report-open, .lk-reveal .report { position: relative; z-index: 5; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

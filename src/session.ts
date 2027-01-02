@@ -1,6 +1,5 @@
 import type { Item } from './items/types'
 import { TRANSFORMATIONS, type Transformation } from './transform'
-import { THEMES, type Theme } from './themes'
 
 /**
  * Where the learner is right now (screen, round, sentence, answer step), kept in sessionStorage
@@ -10,7 +9,7 @@ import { THEMES, type Theme } from './themes'
  */
 export type Screen =
   | { name: 'home' }
-  | { name: 'round'; theme: Theme | null; items: Item[]; index: number; results: boolean[] }
+  | { name: 'round'; items: Item[]; index: number; results: boolean[] }
   | { name: 'summary'; items: Item[]; results: boolean[] }
   | { name: 'exam'; items: Transformation[]; index: number; marks: number[] }
 
@@ -20,7 +19,7 @@ const KEEP_OPEN_MS = 24 * 60 * 60 * 1000
 
 type Stored =
   | { name: 'home' }
-  | { name: 'round'; theme: string | null; ids: string[]; index: number; results: boolean[] }
+  | { name: 'round'; ids: string[]; index: number; results: boolean[] }
   | { name: 'summary'; ids: string[]; results: boolean[] }
   | { name: 'exam'; ids: string[]; index: number; marks: number[] }
 
@@ -29,7 +28,7 @@ export function saveScreen(s: Screen, storage: Pick<Storage, 'setItem'> = sessio
     s.name === 'home'
       ? s
       : s.name === 'round'
-        ? { name: 'round', theme: s.theme?.id ?? null, ids: s.items.map((i) => i.id), index: s.index, results: s.results }
+        ? { name: 'round', ids: s.items.map((i) => i.id), index: s.index, results: s.results }
         : s.name === 'exam'
           ? { name: 'exam', ids: s.items.map((i) => i.id), index: s.index, marks: s.marks }
           : { name: 'summary', ids: s.items.map((i) => i.id), results: s.results }
@@ -65,7 +64,6 @@ export function loadScreen(bank: Item[], storage: Pick<Storage, 'getItem'> = ses
     if (s.index >= items.length) return { name: 'home' }
     return {
       name: 'round',
-      theme: THEMES.find((t) => t.id === s.theme) ?? null,
       items: items as Item[],
       index: s.index,
       results: s.results,
